@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "perfil": "apple",
+  "peso": 10,
+  "capacidades_efectivas": [
+    "alac",
+    "wav"
+  ],
+  "pcm_bytes": 58385000,
+  "pcm_sha256": "2a1cbe965441aa328fdaf369e415cd6c8d643d1102ecb900500476dfdad28253",
+  "wav_sha256": "ff11bd191c80179b0e3cc08a9a8fe0ce95e95bfcffdc7650c1b4c11630e59a0f",
+  "vida_f_sha256": "bd6c30571951b1a00f09c0b5f1317554ec0f58efa8d6c5c5b89c273b1a98d992",
+  "wav_bytes": 58385078,
+  "entropia_bytes_pcm_bits": 6.860107873906005,
+  "hz": 48000,
+  "bits": 16,
+  "canales": 2,
+  "tramas": 14596250,
+  "coste_definicion": "peso*bytes + (10-peso)*pasos*pcm_bytes",
+  "pasos_modelados": {
+    "wav": 0,
+    "flac": 1,
+    "alac": 1,
+    "flow": 2
+  },
+  "desempate": [
+    "bytes",
+    "wav",
+    "flac",
+    "alac",
+    "flow"
+  ],
+  "candidatos": [
+    {
+      "id": "wav",
+      "pasos": 0,
+      "archivo": "audio.wav",
+      "estado": "verificado",
+      "bytes": 58385078,
+      "ruta": "pcm",
+      "pcm_exacto": true,
+      "coste": 583850780,
+      "archivo_wav_exacto": true,
+      "codificar_s": 0.5698006000020541,
+      "verificar_s": 1.014743300009286
+    },
+    {
+      "id": "flac",
+      "pasos": 1,
+      "archivo": "audio.flac",
+      "estado": "incompatible"
+    },
+    {
+      "id": "alac",
+      "pasos": 1,
+      "archivo": "audio.m4a",
+      "estado": "verificado",
+      "bytes": 17732307,
+      "ruta": "alac",
+      "pcm_exacto": true,
+      "coste": 177323070,
+      "archivo_wav_exacto": false,
+      "codificar_s": 1.9420549000060419,
+      "verificar_s": 1.205572699996992
+    },
+    {
+      "id": "flow",
+      "pasos": 2,
+      "archivo": "audio.flow",
+      "estado": "incompatible"
+    }
+  ],
+  "ganador": "alac",
+  "archivo": "audio.m4a",
+  "coste": 177323070,
+  "archivo_sha256": "99707fe144a81b3192178e6c878983df3fdba2f40778417f3a165eae64ea8d2d",
+  "entropia_condicional_pcm_dado_decodificado_bits": 0
+}

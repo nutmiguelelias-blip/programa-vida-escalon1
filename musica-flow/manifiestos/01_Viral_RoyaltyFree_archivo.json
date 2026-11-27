@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "perfil": "archivo",
+  "peso": 10,
+  "capacidades_efectivas": [
+    "alac",
+    "flac",
+    "flow",
+    "wav"
+  ],
+  "pcm_bytes": 5760000,
+  "pcm_sha256": "4ff57355e1cef139a9e5cb055d637df056a03122d265168e241730394e8270ef",
+  "wav_sha256": "fab563ecca87413750559ad79e4f8e0eb389a6186a0c72d16dc7f00e581fc007",
+  "vida_f_sha256": "e3b68a0438085227338e0338af300b3e0c01e9a5981dab6f66e8d68b4c6ab0b3",
+  "wav_bytes": 5760078,
+  "entropia_bytes_pcm_bits": 7.341822300498839,
+  "hz": 48000,
+  "bits": 16,
+  "canales": 2,
+  "tramas": 1440000,
+  "coste_definicion": "peso*bytes + (10-peso)*pasos*pcm_bytes",
+  "pasos_modelados": {
+    "wav": 0,
+    "flac": 1,
+    "alac": 1,
+    "flow": 2
+  },
+  "desempate": [
+    "bytes",
+    "wav",
+    "flac",
+    "alac",
+    "flow"
+  ],
+  "candidatos": [
+    {
+      "id": "wav",
+      "pasos": 0,
+      "archivo": "audio.wav",
+      "estado": "verificado",
+      "bytes": 5760078,
+      "ruta": "pcm",
+      "pcm_exacto": true,
+      "coste": 57600780,
+      "archivo_wav_exacto": true,
+      "codificar_s": 0.0032586000015726313,
+      "verificar_s": 0.11125609998998698
+    },
+    {
+      "id": "flac",
+      "pasos": 1,
+      "archivo": "audio.flac",
+      "estado": "verificado",
+      "bytes": 1943239,
+      "ruta": "flac",
+      "pcm_exacto": true,
+      "coste": 19432390,
+      "archivo_wav_exacto": false,
+      "codificar_s": 2.563292000006186,
+      "verificar_s": 0.1824787999939872
+    },
+    {
+      "id": "alac",
+      "pasos": 1,
+      "archivo": "audio.m4a",
+      "estado": "verificado",
+      "bytes": 2123823,
+      "ruta": "alac",
+      "pcm_exacto": true,
+      "coste": 21238230,
+      "archivo_wav_exacto": false,
+      "codificar_s": 0.26530149999598507,
+      "verificar_s": 0.2186587000032887
+    },
+    {
+      "id": "flow",
+      "pasos": 2,
+      "archivo": "audio.flow",
+      "estado": "verificado",
+      "bytes": 1943401,
+      "ruta": "pcm_flac",
+      "pcm_exacto": true,
+      "coste": 19434010,
+      "archivo_wav_exacto": true,
+      "codificar_s": 9.099476999996114,
+      "verificar_s": 0.21773980000580195
+    }
+  ],
+  "ganador": "flac",
+  "archivo": "audio.flac",
+  "coste": 19432390,
+  "archivo_sha256": "45621ef028014f021b27370934d2cf64f17684f58b8909a3fd83bf92aaaad086",
+  "entropia_condicional_pcm_dado_decodificado_bits": 0
+}

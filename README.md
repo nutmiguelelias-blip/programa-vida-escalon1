@@ -62,6 +62,7 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 | [`LEEME-VERIFICACION.md`](LEEME-VERIFICACION.md) | Quick reproduction instructions |
 | [`VEREDICTO-DESTINO.md`](VEREDICTO-DESTINO.md) | Final four-layer closing verdict (`D1`–`D4` + `oraculo`) |
 | [`HUELLAS-sobres.txt`](HUELLAS-sobres.txt) | SHA-256 chain of custody log for all sealed `.zip` archives |
+| [`musica-flow/`](musica-flow/README.md) | FLOW V.I.D.A. lossless audio showcase (4 tracks, manifests, `C-4` hashes & Release links) |
 
 ---
 
@@ -74,3 +75,9 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 - **Proposed License:** `CC BY 4.0`, subject to the author's governance condition below:
 
 > *Governance, Compute Cost, Prior-Work Respect, and Attribution Condition (Principal Author — Miguel Elías Flores, Instituto ODM):* This independent research was conducted and formally verified using commercial subscriptions, licenses, and compute credits funded directly by the author (Anthropic Claude, Google Gemini via Antigravity, and OpenAI Codex). Prior to any final licensing or downstream commercial arrangement, the author requests an explicit discussion with the teams behind the participating AI models and human collaborators (subject to explicit written consent from each person) regarding: (1) attribution, licensing, and whether any royalty, research-fund, or institutional recognition framework should apply to the participating AI models and their research teams, (2) compute-credit support or cost recognition accounting for the author's direct expenditure on licenses and usage credits, and (3) strict respect for prior-work authorship, academic citations, and any third-party licenses or rights over prior or derivative works.
+
+---
+
+## 6. FLOW V.I.D.A. Audio Showcase (Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow))
+
+A companion demonstration applying the lossless `FLOW V.I.D.A.` codec (`0` bit errors, verified `SHA-256` WAV roundtrip) and Toroide `C-4` (`R_16` + `{1, 36, 221, 250}`) fingerprint to 4 legally cleared / original tracks—featuring *Clair de lune* (Debussy PD / Laurens Goedhart `CC BY 3.0`) and an original orchestral piece (*Regalo V.I.D.A. para la Humanidad*, `CC BY 4.0`)—is documented in [`musica-flow/README.md`](musica-flow/README.md) with playable `.mp3`, `.m4a` (ALAC), `.flac`, and `.flow` binaries hosted in Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow).
