@@ -1,0 +1,113 @@
+{
+  "referencia_hz": 1000,
+  "tipo": "respuesta_relativa_db",
+  "revision": "7ae0f56d53074872b028649617a22bbb4232feb7",
+  "atribucion": "Mediciones oratory1990 compiladas por Jaakko Pasanen en AutoEq.",
+  "metodo": "Puntos de frecuencia interpolados linealmente en dB sobre log2(f) y centrados en 1 kHz.",
+  "perfiles": {
+    "akg-k371": {
+      "modelo": "AKG K371",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/AKG%20K371.csv",
+      "bandas_db": {
+        "60_hz": 1.8927,
+        "250_hz": -1.3446,
+        "1000_hz": 0.0,
+        "3000_hz": 6.9328,
+        "6000_hz": 4.7306
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "e5d208596342552ac87aff3867be0d9baef59d9f4065888d5042ba3bcbd1efa9"
+    },
+    "sony-mdr-7506": {
+      "modelo": "Sony MDR-7506",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sony%20MDR-7506.csv",
+      "bandas_db": {
+        "60_hz": 4.51,
+        "250_hz": -2.8527,
+        "1000_hz": 0.0,
+        "3000_hz": 12.914,
+        "6000_hz": 10.1758
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "2d21f8d9f32659c0d2344de1e80d6c5af4b6aaff6facb45c0755b71e7eb951f3"
+    },
+    "sennheiser-hd-650": {
+      "modelo": "Sennheiser HD 650",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sennheiser%20HD%20650.csv",
+      "bandas_db": {
+        "60_hz": -1.3289,
+        "250_hz": -0.696,
+        "1000_hz": 0.0,
+        "3000_hz": 9.0746,
+        "6000_hz": 3.0663
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "1b25db04d0a93068a5f3a6ac007ca116bed6083021fd8fabd1a85db3ed842044"
+    },
+    "audio-technica-ath-m50x": {
+      "modelo": "Audio-Technica ATH-M50x",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Audio-Technica%20ATH-M50x.csv",
+      "bandas_db": {
+        "60_hz": 2.912,
+        "250_hz": -2.0423,
+        "1000_hz": 0.0,
+        "3000_hz": 7.7338,
+        "6000_hz": 3.7438
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "97e418a41a3d725705993fe5d1bb6f8d9e289b3ba697662bb0a71b78d8a8af7c"
+    },
+    "sennheiser-hd-800-s": {
+      "modelo": "Sennheiser HD 800 S",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sennheiser%20HD%20800%20S.csv",
+      "bandas_db": {
+        "60_hz": -1.6963,
+        "250_hz": -0.19,
+        "1000_hz": 0.0,
+        "3000_hz": 6.7161,
+        "6000_hz": 8.1372
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "3935b046f3051ae3519a90c841a069daa93b0a0ee16784e400d46b0a7d5c8d59"
+    },
+    "focal-clear": {
+      "modelo": "Focal Clear",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Focal%20Clear.csv",
+      "bandas_db": {
+        "60_hz": -2.4045,
+        "250_hz": -2.7343,
+        "1000_hz": 0.0,
+        "3000_hz": 6.3317,
+        "6000_hz": 2.6013
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "bdb8a73ea3293f08afefbb780be02ed7b2bf1797a16da8b74f8c5aadb1a3f30b"
+    },
+    "akg-k702": {
+      "modelo": "AKG K702",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/AKG%20K702.csv",
+      "bandas_db": {
+        "60_hz": 0.3607,
+        "250_hz": 0.854,
+        "1000_hz": 0.0,
+        "3000_hz": 8.7047,
+        "6000_hz": 8.2773
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "c366bcf086ba1314146a98e7bb1a2ccd077ac4b1864bce5978ca960cbbdf36eb"
+    },
+    "sony-wh-1000xm4": {
+      "modelo": "Sony WH-1000XM4",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sony%20WH-1000XM4.csv",
+      "bandas_db": {
+        "60_hz": 8.0577,
+        "250_hz": 2.1809,
+        "1000_hz": 0.0,
+        "3000_hz": 6.306,
+        "6000_hz": 5.4296
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "ef4c58f55935930a0a69eb8f50d25cee5ec474c329deb3c15e8d48d365d512c5"
+    }
+  }
+}

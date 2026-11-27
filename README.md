@@ -61,8 +61,9 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 | [`verificar_rapido.py`](verificar_rapido.py) | Zero-dependency Python 3 verification script |
 | [`LEEME-VERIFICACION.md`](LEEME-VERIFICACION.md) | Quick reproduction instructions |
 | [`VEREDICTO-DESTINO.md`](VEREDICTO-DESTINO.md) | Final four-layer closing verdict (`D1`–`D4` + `oraculo`) |
+| [`VEREDICTO-INCERTIDUMBRE.md`](VEREDICTO-INCERTIDUMBRE.md) | Sealed double-blind verdict on exhaustive bijective $(a,c)$ pairs ($k=2..8$) & Shannon limit |
 | [`HUELLAS-sobres.txt`](HUELLAS-sobres.txt) | SHA-256 chain of custody log for all sealed `.zip` archives |
-| [`musica-flow/`](musica-flow/README.md) | FLOW V.I.D.A. lossless audio showcase (4 tracks, manifests, `C-4` hashes & Release links) |
+| [`musica-flow/`](musica-flow/README.md) | FLOW V.I.D.A. lossless audio showcase (4 tracks, manifests, `C-4` hashes & native Windows/Mac/iOS player + universal codec adapter) |
 
 ---
 
@@ -78,6 +79,8 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 
 ---
 
-## 6. FLOW V.I.D.A. Audio Showcase (Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow))
+## 6. FLOW V.I.D.A. Audio Showcase & Adaptive Player (Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow))
 
 A companion demonstration applying the lossless `FLOW V.I.D.A.` codec (`0` bit errors, verified `SHA-256` WAV roundtrip) and Toroide `C-4` (`R_16` + `{1, 36, 221, 250}`) fingerprint to 4 legally cleared / original tracks—featuring *Clair de lune* (Debussy PD / Laurens Goedhart `CC BY 3.0`) and an original orchestral piece (*Regalo V.I.D.A. para la Humanidad*, `CC BY 4.0`)—is documented in [`musica-flow/README.md`](musica-flow/README.md) with playable `.mp3`, `.m4a` (ALAC), `.flac`, and `.flow` binaries hosted in Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow).
+
+Native cross-platform playback (**Windows + macOS + iOS/iPadOS Safari PWA** in [`musica-flow/reproductor/`](musica-flow/reproductor/LEEME-REPRODUCTOR.md) and [`FLOW_Player_Windows_Mac_iOS.zip`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/download/v1.1-musica-flow/FLOW_Player_Windows_Mac_iOS.zip)) includes hardware-adaptive speaker/headphone DSP (`Auto`, `Estudio Bit-Exact`, `Enhancer`, `Laptop`, `Audífonos`, `Bluetooth`, `Monitor`, `Mono`) plus the universal reversible formula & cross-codec converter [`adaptador_universal.py`](musica-flow/reproductor/adaptador_universal.py).

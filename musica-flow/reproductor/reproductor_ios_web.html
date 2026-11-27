@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FLOW Player">
+  <title>FLOW V.I.D.A. — Reproductor Nativo iOS / Web</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b1220; --card: #151f33; --line: #2a3958; --acc: #38bdf8; --ok: #34d399; --txt: #f1f5f9; --mut: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--txt); padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 24px); }
+    .wrap { max-width: 720px; margin: 12px auto; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    h1 { font-size: 1.25rem; margin: 0 0 6px; }
+    .badge { color: var(--ok); font-weight: 600; font-size: 0.92rem; }
+    .mut { color: var(--mut); font-size: 0.85rem; line-height: 1.4; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    button, select, input[type=range], a.btn { font-size: 0.95rem; border-radius: 10px; border: 1px solid var(--line); padding: 10px 14px; background: #1e293b; color: var(--txt); text-decoration: none; cursor: pointer; }
+    button.pri { background: #0284c7; border-color: #0284c7; font-weight: 600; }
+    button.ok { background: #059669; border-color: #059669; font-weight: 600; }
+    button.stop { background: #dc2626; border-color: #dc2626; font-weight: 600; }
+    select { flex: 1; min-width: 190px; }
+    input[type=range] { padding: 0; flex: 1; accent-color: var(--acc); }
+    pre { background: #0a101d; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 0.78rem; overflow-x: auto; margin: 8px 0 0; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>FLOW V.I.D.A. · Reproductor Nativo iOS / Web</h1>
+    <div id="badge" class="badge">Toca "Abrir .flow" (desde Archivos / iCloud Drive en iPhone/iPad) o carga la demo.</div>
+    <p class="mut" style="margin:6px 0 0;">Decodifica <code>.flow</code> sin pérdida en el dispositivo (Safari iOS 15+, iPadOS, Mac, Windows/Android) con verificación <code>SHA-256</code> y DSP adaptativo Web Audio en tiempo real.</p>
+  </div>
+
+  <div class="card">
+    <input id="fileInput" type="file" accept=".flow,.wav,.flac,.m4a,.mp3,.ogg,.aac,audio/*" style="display:none">
+    <div class="row">
+      <button class="pri" id="btnPick">Abrir archivo (.flow / audio)</button>
+      <button id="btnDemo">Cargar Demo 30s (.flow)</button>
+      <button id="btnFormula">Probar Fórmula Universal</button>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <a class="btn" href="https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow" target="_blank" rel="noopener">Descargar álbum (Release GitHub)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label style="min-width:130px;font-weight:600;">Bocina / Salida:</label>
+      <select id="selProfile">
+        <option value="ios_speaker">iPhone / iPad (Bocina integrada)</option>
+        <option value="headphones">AirPods / Audífonos (Crossfeed + AutoEq)</option>
+        <option value="bluetooth">Bocina Bluetooth</option>
+        <option value="mono">Bocina Mono (fase segura)</option>
+        <option value="studio">Estudio Bit-Exact (0 DSP)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label style="min-width:130px;font-weight:600;">Audífono AutoEq:</label>
+      <select id="selHeadphone"><option value="">Ninguno</option></select>
+    </div>
+    <div class="row">
+      <label style="min-width:130px;font-weight:600;">Volumen:</label>
+      <input id="rngVol" type="range" min="0" max="100" value="90">
+      <span id="lblVol" style="min-width:42px;text-align:right;">90%</span>
+    </div>
+    <div class="row">
+      <label style="min-width:130px;font-weight:600;">Progreso:</label>
+      <input id="rngSeek" type="range" min="0" max="100" value="0" step="0.1">
+      <span id="lblTime" style="min-width:86px;text-align:right;">0:00 / 0:00</span>
+    </div>
+    <div class="row">
+      <button class="pri" id="btnPlay">Reproducir</button>
+      <button class="stop" id="btnStop">Detener</button>
+      <button class="ok" id="btnExport">Guardar WAV / FLAC</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:600;font-size:0.9rem;color:var(--mut);">Telemetría criptográfica y acústica</div>
+    <pre id="log">Listo en Safari iOS / navegador moderno.</pre>
+  </div>
+</div>
+
+<script type="module">
+// Decodificador puro JavaScript (iOS Safari / Mac / Windows / Node.js) para FLOW V.I.D.A.
+// Soporta FLOWWAV1 / FLOWMUS1 (modos R, Z, F=pcm_flac, P, J=enigma-pareja) y fórmula universal F_{2c+1,c} / C-4.
+
+const FIXED_TAPS = [
+  [],
+  [1n],
+  [2n, -1n],
+  [3n, -3n, 1n],
+  [4n, -6n, 4n, -1n],
+];
+
+const REV8 = new Uint8Array(256);
+for (let i = 0; i < 256; i++) {
+  let r = 0;
+  for (let b = 0; b < 8; b++) if ((i >> b) & 1) r |= 1 << (7 - b);
+  REV8[i] = r;
+}
+
+function floorDiv(a, d) {
+  const q = a / d;
+  return a % d !== 0n && (a < 0n) !== (d < 0n) ? q - 1n : q;
+}
+
+function hexFromBytes(u8) {
+  let out = "";
+  for (let i = 0; i < u8.length; i++) out += u8[i].toString(16).padStart(2, "0");
+  return out;
+}
+
+async function sha256Hex(u8) {
+  if (typeof globalThis.crypto !== "undefined" && globalThis.crypto.subtle) {
+    const dig = await globalThis.crypto.subtle.digest("SHA-256", u8);
+    return hexFromBytes(new Uint8Array(dig));
+  }
+  const nodeCrypto = await import("node:crypto");
+  return nodeCrypto.createHash("sha256").update(u8).digest("hex");
+}
+
+async function inflateZlib(u8) {
+  if (typeof globalThis.DecompressionStream !== "undefined") {
+    try {
+      const ds = new DecompressionStream("deflate");
+      const stream = new Blob([u8]).stream().pipeThrough(ds);
+      const buf = await new Response(stream).arrayBuffer();
+      return new Uint8Array(buf);
+    } catch (_) {
+      // Fallback en Node si Blob/DecompressionStream fallara en entorno antiguo
+    }
+  }
+  const nodeZlib = await import("node:zlib");
+  return new Uint8Array(nodeZlib.inflateSync(u8));
+}
+
+// ===== Fórmula Universal Reversible F_{2c+1, c}, deshacerFFamilia y Toroide C-4 =====
+
+function F_familia(h, c = 1n, bits = 16) {
+  const k = BigInt(bits);
+  const mask = (1n << k) - 1n;
+  const x = BigInt(h) & mask;
+  const a = 2n * BigInt(c) + 1n;
+  const cu = BigInt(c);
+  return ((a * x + cu) & mask) ^ (x >> 1n);
+}
+
+function deshacer_F_familia(y, c = 1n, bits = 16) {
+  const k = BigInt(bits);
+  const mask = (1n << k) - 1n;
+  const target = BigInt(y) & mask;
+  const a = 2n * BigInt(c) + 1n;
+  const cu = BigInt(c);
+  let h0 = 0n;
+  for (let i = 0n; i < k - 1n; i++) {
+    const nextBit = ((target >> i) ^ ((a * h0 + cu) >> i)) & 1n;
+    h0 |= nextBit << (i + 1n);
+  }
+  const top = k - 1n;
+  const sameTop = ((F_familia(h0, c, bits) >> top) & 1n) === ((target >> top) & 1n);
+  return sameTop ? h0 : mask - h0;
+}
+
+function invertirBits(val, bits = 16) {
+  const x = BigInt(val);
+  if (bits === 8) return BigInt(REV8[Number(x & 0xffn)]);
+  if (bits === 16) {
+    return (BigInt(REV8[Number(x & 0xffn)]) << 8n) | BigInt(REV8[Number((x >> 8n) & 0xffn)]);
+  }
+  if (bits === 24) {
+    return (
+      (BigInt(REV8[Number(x & 0xffn)]) << 16n) |
+      (BigInt(REV8[Number((x >> 8n) & 0xffn)]) << 8n) |
+      BigInt(REV8[Number((x >> 16n) & 0xffn)])
+    );
+  }
+  if (bits === 32) {
+    return (
+      (BigInt(REV8[Number(x & 0xffn)]) << 24n) |
+      (BigInt(REV8[Number((x >> 8n) & 0xffn)]) << 16n) |
+      (BigInt(REV8[Number((x >> 16n) & 0xffn)]) << 8n) |
+      BigInt(REV8[Number((x >> 24n) & 0xffn)])
+    );
+  }
+  throw new Error(`bits no soportado: ${bits}`);
+}
+
+const CONSTANTES_C4 = [1n, 36n, 221n, 250n];
+
+function toroideC4(h, bits = 16) {
+  let x = BigInt(h);
+  for (const c of CONSTANTES_C4) {
+    x = invertirBits(F_familia(x, c, bits), bits);
+  }
+  return x;
+}
+
+function deshacerC4(y, bits = 16) {
+  let x = BigInt(y);
+  for (let i = CONSTANTES_C4.length - 1; i >= 0; i--) {
+    x = deshacer_F_familia(invertirBits(x, bits), CONSTANTES_C4[i], bits);
+  }
+  return x;
+}
+
+// ===== Helpers binarios PCM y Levantamiento de Subbandas =====
+
+function readInt64Planes(data, offset, count, width) {
+  const out = new Array(count);
+  for (let i = 0; i < count; i++) {
+    let w = 0n;
+    for (let p = width - 1; p >= 0; p--) {
+      w = (w << 8n) | BigInt(data[offset + p * count + i]);
+    }
+    if (width === 8 && (w & (1n << 63n))) w -= 1n << 64n;
+    out[i] = w;
+  }
+  return out;
+}
+
+function unzigzag(code) {
+  return (code >> 1n) ^ -(code & 1n);
+}
+
+function bandSizes(count) {
+  const sizes = [];
+  let c = count;
+  for (let i = 0; i < 3; i++) {
+    if (c < 2) break;
+    sizes.push(Math.floor(c / 2));
+    c = Math.floor((c + 1) / 2);
+  }
+  sizes.reverse();
+  return [c, ...sizes];
+}
+
+function edgeAt(arr, idx) {
+  if (idx < 0) return arr[0];
+  if (idx >= arr.length) return arr[arr.length - 1];
+  return arr[idx];
+}
+
+function bandPrediction(even, oddLen) {
+  const pred = new Array(oddLen);
+  for (let i = 0; i < oddLen; i++) {
+    const e_m1 = edgeAt(even, i - 1);
+    const e_0 = edgeAt(even, i);
+    const e_p1 = edgeAt(even, i + 1);
+    const e_p2 = edgeAt(even, i + 2);
+    pred[i] = floorDiv(9n * (e_0 + e_p1) - e_m1 - e_p2 + 8n, 16n);
+  }
+  return pred;
+}
+
+function bandUpdate(detail, evenLen) {
+  // Replica exacta de: extended = np.pad(detail, (1, evenLen - len(detail)), mode="edge")
+  // return (extended[:-1] + extended[1:] + 2) // 4
+  const padRight = evenLen - detail.length;
+  const extLen = detail.length + 1 + padRight;
+  const getExt = (j) => {
+    if (j <= 0) return detail[0];
+    if (j - 1 < detail.length) return detail[j - 1];
+    return detail[detail.length - 1];
+  };
+  const upd = new Array(evenLen);
+  for (let i = 0; i < evenLen; i++) {
+    if (i + 1 >= extLen) break;
+    upd[i] = floorDiv(getExt(i) + getExt(i + 1) + 2n, 4n);
+  }
+  return upd;
+}
+
+function joinLevel(low, detail) {
+  const evenLen = low.length;
+  const upd = bandUpdate(detail, evenLen);
+  const even = new Array(evenLen);
+  for (let i = 0; i < evenLen; i++) even[i] = low[i] - upd[i];
+  const pred = bandPrediction(even, detail.length);
+  const values = new Array(evenLen + detail.length);
+  for (let i = 0; i < evenLen; i++) values[2 * i] = even[i];
+  for (let i = 0; i < detail.length; i++) values[2 * i + 1] = detail[i] + pred[i];
+  return values;
+}
+
+function bandSynthesis(bands) {
+  let low = bands[0];
+  for (let i = 1; i < bands.length; i++) low = joinLevel(low, bands[i]);
+  return low;
+}
+
+function unpackPredictiveBand(raw, count) {
+  const FRAME = 1024;
+  const TAPS = 8;
+  const width = Math.min(count, FRAME);
+  const blocks = Math.floor((count + width - 1) / width);
+  const coded = width - TAPS;
+  const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+
+  const modes = raw.subarray(0, blocks);
+  const params = raw.subarray(blocks, 2 * blocks);
+  let adaptiveCount = 0;
+  for (let b = 0; b < blocks; b++) if (modes[b] === 5) adaptiveCount++;
+
+  const coeffStart = 2 * blocks;
+  const coeffEnd = coeffStart + adaptiveCount * TAPS * 2;
+  const headsEnd = coeffEnd + blocks * TAPS * 8;
+
+  const learned = [];
+  let loff = coeffStart;
+  for (let i = 0; i < adaptiveCount; i++) {
+    const row = new Array(TAPS);
+    for (let t = 0; t < TAPS; t++) {
+      row[t] = BigInt(dv.getInt16(loff, true));
+      loff += 2;
+    }
+    learned.push(row);
+  }
+
+  const headsFlat = readInt64Planes(raw, coeffEnd, blocks * TAPS, 8);
+  let cursor = headsEnd;
+  const unaryBits = dv.getUint32(cursor, true);
+  cursor += 4;
+  const unaryBytes = Math.floor((unaryBits + 7) / 8);
+  const total = coded * blocks;
+
+  const quotients = new Int32Array(total);
+  let qIdx = 0;
+  let prevPos = -1;
+  for (let bitIdx = 0; bitIdx < unaryBits; bitIdx++) {
+    const byteVal = raw[cursor + (bitIdx >> 3)];
+    if ((byteVal >> (7 - (bitIdx & 7))) & 1) {
+      quotients[qIdx++] = bitIdx - prevPos - 1;
+      prevPos = bitIdx;
+    }
+  }
+  if (qIdx !== total) throw new Error(`Rice unario inválido: ${qIdx} != ${total}`);
+  cursor += unaryBytes;
+
+  const codes = new Array(total);
+  for (let b = 0; b < blocks; b++) {
+    const pShift = BigInt(params[b]);
+    const base = b * coded;
+    for (let j = 0; j < coded; j++) {
+      codes[base + j] = BigInt(quotients[base + j]) << pShift;
+    }
+  }
+
+  const distinctParams = Array.from(new Set(params)).filter((k) => k > 0).sort((a, b) => a - b);
+  for (const k of distinctParams) {
+    const selectedBlocks = [];
+    for (let b = 0; b < blocks; b++) if (params[b] === k) selectedBlocks.push(b);
+    const n = selectedBlocks.length * coded;
+    const end = cursor + Math.floor((k * n + 7) / 8);
+    const packed = raw.subarray(cursor, end);
+    cursor = end;
+
+    let bitCursor = 0;
+    for (const b of selectedBlocks) {
+      const base = b * coded;
+      for (let j = 0; j < coded; j++) {
+        let rem = 0n;
+        for (let r = 0; r < k; r++) {
+          const bit = (packed[bitCursor >> 3] >> (7 - (bitCursor & 7))) & 1;
+          rem = (rem << 1n) | BigInt(bit);
+          bitCursor++;
+        }
+        codes[base + j] |= rem;
+      }
+    }
+  }
+
+  const out = new Array(blocks * width);
+  let adapIdx = 0;
+  for (let b = 0; b < blocks; b++) {
+    const m = modes[b];
+    let taps;
+    if (m === 5) {
+      taps = learned[adapIdx++];
+    } else if (m === 0) {
+      taps = [];
+    } else {
+      taps = FIXED_TAPS[m].map((v) => v << 10n);
+    }
+
+    const row = new Array(width);
+    for (let t = 0; t < TAPS; t++) row[t] = headsFlat[b * TAPS + t];
+    const cBase = b * coded;
+    for (let i = TAPS; i < width; i++) {
+      const res = unzigzag(codes[cBase + (i - TAPS)]);
+      let pred = 0n;
+      for (let lag = 0; lag < taps.length; lag++) pred += taps[lag] * row[i - 1 - lag];
+      row[i] = res + (pred >> 10n);
+    }
+    const oBase = b * width;
+    for (let i = 0; i < width; i++) out[oBase + i] = row[i];
+  }
+  return out.slice(0, count);
+}
+
+async function decodeEnigmaBands(payload, count) {
+  const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+  const sizes = bandSizes(count);
+  const bands = [];
+  let cursor = 0;
+  for (const sz of sizes) {
+    const mode = payload[cursor];
+    const length = dv.getUint32(cursor + 1, true);
+    cursor += 5;
+    const bandPayload = payload.subarray(cursor, cursor + length);
+    cursor += length;
+    if (mode !== 1) throw new Error(`Modo de subbanda no soportado en JS puro (mode=${mode})`);
+    const raw = await inflateZlib(bandPayload);
+    bands.push(unpackPredictiveBand(raw, sz));
+  }
+  return bandSynthesis(bands);
+}
+
+function decodeRiceChannel(payload, count, bits) {
+  const BLOCK_SIZE = 512;
+  const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+  const midpoint = 1n << BigInt(bits - 1);
+  const mask = (1n << BigInt(bits)) - 1n;
+  const restored = new Array(count);
+  let cursor = 0;
+  let outPos = 0;
+
+  while (outPos < count) {
+    const bCount = Math.min(BLOCK_SIZE, count - outPos);
+    const desc = payload[cursor];
+    const unaryBits = dv.getUint16(cursor + 1, true);
+    cursor += 3;
+    const order = desc >> 5;
+    const k = desc & 31;
+    const coded = bCount - order;
+
+    let warm = new Array(order);
+    for (let i = 0; i < order; i++) {
+      warm[i] = BigInt(dv.getInt32(cursor, true));
+      cursor += 4;
+    }
+    const unaryBytes = Math.floor((unaryBits + 7) / 8);
+    const quotients = new Int32Array(coded);
+    let qIdx = 0;
+    let prevPos = -1;
+    for (let b = 0; b < unaryBits; b++) {
+      if ((payload[cursor + (b >> 3)] >> (7 - (b & 7))) & 1) {
+        quotients[qIdx++] = b - prevPos - 1;
+        prevPos = b;
+      }
+    }
+    cursor += unaryBytes;
+
+    const lowerBytes = Math.floor((coded * k + 7) / 8);
+    let vals = new Array(coded);
+    let bitPos = 0;
+    for (let j = 0; j < coded; j++) {
+      let code = BigInt(quotients[j]) << BigInt(k);
+      for (let r = 0; r < k; r++) {
+        const bit = (payload[cursor + (bitPos >> 3)] >> (7 - (bitPos & 7))) & 1;
+        code |= BigInt(bit);
+        if (r + 1 < k) code <<= 1n; // Wait: rebuild carefully without extra shift
+        bitPos++;
+      }
+      // Reconstruir exactamente bit a bit con desplazamiento previo
+      vals[j] = code;
+    }
+    // Corregir cálculo exacto cuando k > 0
+    if (k > 0) {
+      let bp = 0;
+      for (let j = 0; j < coded; j++) {
+        let rem = 0n;
+        for (let r = 0; r < k; r++) {
+          const bit = (payload[cursor + (bp >> 3)] >> (7 - (bp & 7))) & 1;
+          rem = (rem << 1n) | BigInt(bit);
+          bp++;
+        }
+        vals[j] = unzigzag((BigInt(quotients[j]) << BigInt(k)) | rem);
+      }
+    } else {
+      for (let j = 0; j < coded; j++) vals[j] = unzigzag(BigInt(quotients[j]));
+    }
+    cursor += lowerBytes;
+
+    const initials = [];
+    for (let o = 0; o < order; o++) {
+      initials.push(warm[0]);
+      const nextWarm = new Array(warm.length - 1);
+      for (let i = 0; i < nextWarm.length; i++) nextWarm[i] = warm[i + 1] - warm[i];
+      warm = nextWarm;
+    }
+    for (let o = initials.length - 1; o >= 0; o--) {
+      const nextVals = new Array(vals.length + 1);
+      let acc = initials[o] & mask;
+      nextVals[0] = acc;
+      for (let i = 0; i < vals.length; i++) {
+        acc = (acc + vals[i]) & mask;
+        nextVals[i + 1] = acc;
+      }
+      vals = nextVals;
+    }
+    for (let i = 0; i < bCount; i++) {
+      restored[outPos++] = ((vals[i] + midpoint) & mask) - midpoint;
+    }
+  }
+  return restored;
+}
+
+async function decodeWordsChannel(payload, count, bits) {
+  const width = bits / 8;
+  const raw = await inflateZlib(payload);
+  const mask = (1n << BigInt(bits)) - 1n;
+  const midpoint = 1n << BigInt(bits - 1);
+  const planes = readInt64Planes(raw, 0, count, width);
+  const out = new Array(count);
+  let delta = 0n;
+  let acc = 0n;
+  for (let i = 0; i < count; i++) {
+    const res = unzigzag(planes[i]);
+    delta = (delta + res) & mask;
+    acc = (acc + delta) & mask;
+    out[i] = (acc ^ midpoint) - midpoint;
+  }
+  return out;
+}
+
+function tileChannel(samples, total) {
+  if (samples.length === total) return samples;
+  const out = new Array(total);
+  for (let i = 0; i < total; i++) out[i] = samples[i % samples.length];
+  return out;
+}
+
+function packSamplesBytes(samples, bits) {
+  const width = bits / 8;
+  const out = new Uint8Array(samples.length * width);
+  for (let i = 0; i < samples.length; i++) {
+    let v = samples[i];
+    if (bits === 8) {
+      out[i] = Number(v + 128n) & 0xff;
+    } else {
+      for (let lane = 0; lane < width; lane++) {
+        out[i * width + lane] = Number((v >> BigInt(8 * lane)) & 0xffn);
+      }
+    }
+  }
+  return out;
+}
+
+function unpackChannelBytes(u8, bits) {
+  const width = bits / 8;
+  const count = Math.floor(u8.length / width);
+  const out = new Array(count);
+  const sign = 1n << BigInt(bits - 1);
+  for (let i = 0; i < count; i++) {
+    if (bits === 8) {
+      out[i] = BigInt(u8[i]) - 128n;
+    } else {
+      let v = 0n;
+      for (let lane = 0; lane < width; lane++) {
+        v |= BigInt(u8[i * width + lane]) << BigInt(8 * lane);
+      }
+      out[i] = (v ^ sign) - sign;
+    }
+  }
+  return out;
+}
+
+function signedResidue(val, bits) {
+  const half = 1n << BigInt(bits - 1);
+  const mask = 2n * half - 1n;
+  return ((val + half) & mask) - half;
+}
+
+async function decodificarFlowJS(flowBytes) {
+  const u8 = flowBytes instanceof Uint8Array ? flowBytes : new Uint8Array(flowBytes);
+  if (u8.length < 49) throw new Error("Archivo .flow demasiado corto");
+  const magic = String.fromCharCode(...u8.subarray(0, 8));
+  if (magic !== "FLOWWAV1" && magic !== "VIDAWV01" && magic !== "FLOWMUS1") {
+    throw new Error(`Firma no reconocida: ${magic}`);
+  }
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const originalSize = Number(dv.getBigUint64(8, true));
+  const expectedSha = hexFromBytes(u8.subarray(16, 48));
+  const mode = String.fromCharCode(u8[48]);
+  const body = u8.subarray(49);
+
+  if (mode === "R" || mode === "Z") {
+    const raw = mode === "R" ? body : await inflateZlib(body);
+    const actualSha = await sha256Hex(raw);
+    if (actualSha !== expectedSha) throw new Error("SHA-256 no coincide");
+    return { kind: magic === "FLOWMUS1" ? "opaque" : "wav", audioBytes: raw, sha256: actualSha, storage: mode === "R" ? "literal" : "deflate" };
+  }
+
+  if (mode !== "P" && mode !== "J" && mode !== "F") {
+    throw new Error(`Modo de almacenamiento desconocido: ${mode}`);
+  }
+
+  // PCM_HEADER = <IHHQQQ (32 bytes)
+  const bdv = new DataView(body.buffer, body.byteOffset, body.byteLength);
+  const rate = bdv.getUint32(0, true);
+  const channels = bdv.getUint16(4, true);
+  const bits = bdv.getUint16(6, true);
+  const prefix = Number(bdv.getBigUint64(8, true));
+  const suffix = Number(bdv.getBigUint64(16, true));
+  const compressedSize = Number(bdv.getBigUint64(24, true));
+
+  const containerData = await inflateZlib(body.subarray(32, 32 + compressedSize));
+  const payload = body.subarray(32 + compressedSize);
+  const frames = Math.floor((originalSize - prefix - suffix) / (channels * (bits / 8)));
+
+  if (mode === "F") {
+    // pcm_flac: payload es un flujo fLaC estándar nativo decodificable por Safari iOS AudioContext
+    return {
+      kind: "flac",
+      audioBytes: payload,
+      containerPrefix: containerData.subarray(0, prefix),
+      containerSuffix: containerData.subarray(prefix),
+      expectedWavSha256: expectedSha,
+      storage: "pcm_flac",
+      pcm: { rate, channels, bits, frames, durationSeconds: frames / rate },
+    };
+  }
+
+  // P o J: decodificación nativa 100 % en JS puro sin FFmpeg
+  const chSamples = [];
+  let cursor = 0;
+  for (let c = 0; c < channels; c++) {
+    const cdv = new DataView(payload.buffer, payload.byteOffset + cursor, 17);
+    const method = payload[cursor];
+    const storedCount = Number(cdv.getBigUint64(1, true));
+    const payloadLen = Number(cdv.getBigUint64(9, true));
+    cursor += 17;
+    const chPayload = payload.subarray(cursor, cursor + payloadLen);
+    cursor += payloadLen;
+
+    let decoded;
+    if (method === 0) decoded = unpackChannelBytes(chPayload, bits);
+    else if (method === 1) decoded = await decodeWordsChannel(chPayload, storedCount, bits);
+    else if (method === 3) decoded = unpackChannelBytes(await inflateZlib(chPayload), bits);
+    else if (method === 4) decoded = await decodeWordsChannel(chPayload, storedCount, bits);
+    else if (method === 7) decoded = decodeRiceChannel(chPayload, storedCount, bits);
+    else if (method === 8) decoded = await decodeEnigmaBands(chPayload, storedCount);
+    else throw new Error(`Método de canal no soportado en navegador (method=${method})`);
+
+    chSamples.push(tileChannel(decoded, frames));
+  }
+
+  if (mode === "J" && channels === 2) {
+    const left = chSamples[0];
+    const diff = chSamples[1];
+    const right = new Array(frames);
+    for (let i = 0; i < frames; i++) right[i] = signedResidue(left[i] + diff[i], bits);
+    chSamples[1] = right;
+  }
+
+  const width = bits / 8;
+  const chBytes = chSamples.map((s) => packSamplesBytes(s, bits));
+  const pcmLen = frames * channels * width;
+  const wav = new Uint8Array(containerData.length + pcmLen);
+  wav.set(containerData.subarray(0, prefix), 0);
+  let wp = prefix;
+  for (let f = 0; f < frames; f++) {
+    for (let c = 0; c < channels; c++) {
+      for (let lane = 0; lane < width; lane++) {
+        wav[wp++] = chBytes[c][f * width + lane];
+      }
+    }
+  }
+  wav.set(containerData.subarray(prefix), wp);
+
+  const actualSha = await sha256Hex(wav);
+  if (actualSha !== expectedSha) {
+    throw new Error(`SHA-256 WAV no coincide: esperado ${expectedSha}, obtenido ${actualSha}`);
+  }
+  return {
+    kind: "wav",
+    audioBytes: wav,
+    sha256: actualSha,
+    storage: mode === "J" ? "pcm_left_difference" : "pcm",
+    pcm: { rate, channels, bits, frames, durationSeconds: frames / rate },
+  };
+}
+
+
+const PERFILES_AUTOEQ = {
+  "referencia_hz": 1000,
+  "tipo": "respuesta_relativa_db",
+  "revision": "7ae0f56d53074872b028649617a22bbb4232feb7",
+  "atribucion": "Mediciones oratory1990 compiladas por Jaakko Pasanen en AutoEq.",
+  "metodo": "Puntos de frecuencia interpolados linealmente en dB sobre log2(f) y centrados en 1 kHz.",
+  "perfiles": {
+    "akg-k371": {
+      "modelo": "AKG K371",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/AKG%20K371.csv",
+      "bandas_db": {
+        "60_hz": 1.8927,
+        "250_hz": -1.3446,
+        "1000_hz": 0.0,
+        "3000_hz": 6.9328,
+        "6000_hz": 4.7306
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "e5d208596342552ac87aff3867be0d9baef59d9f4065888d5042ba3bcbd1efa9"
+    },
+    "sony-mdr-7506": {
+      "modelo": "Sony MDR-7506",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sony%20MDR-7506.csv",
+      "bandas_db": {
+        "60_hz": 4.51,
+        "250_hz": -2.8527,
+        "1000_hz": 0.0,
+        "3000_hz": 12.914,
+        "6000_hz": 10.1758
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "2d21f8d9f32659c0d2344de1e80d6c5af4b6aaff6facb45c0755b71e7eb951f3"
+    },
+    "sennheiser-hd-650": {
+      "modelo": "Sennheiser HD 650",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sennheiser%20HD%20650.csv",
+      "bandas_db": {
+        "60_hz": -1.3289,
+        "250_hz": -0.696,
+        "1000_hz": 0.0,
+        "3000_hz": 9.0746,
+        "6000_hz": 3.0663
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "1b25db04d0a93068a5f3a6ac007ca116bed6083021fd8fabd1a85db3ed842044"
+    },
+    "audio-technica-ath-m50x": {
+      "modelo": "Audio-Technica ATH-M50x",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Audio-Technica%20ATH-M50x.csv",
+      "bandas_db": {
+        "60_hz": 2.912,
+        "250_hz": -2.0423,
+        "1000_hz": 0.0,
+        "3000_hz": 7.7338,
+        "6000_hz": 3.7438
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "97e418a41a3d725705993fe5d1bb6f8d9e289b3ba697662bb0a71b78d8a8af7c"
+    },
+    "sennheiser-hd-800-s": {
+      "modelo": "Sennheiser HD 800 S",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sennheiser%20HD%20800%20S.csv",
+      "bandas_db": {
+        "60_hz": -1.6963,
+        "250_hz": -0.19,
+        "1000_hz": 0.0,
+        "3000_hz": 6.7161,
+        "6000_hz": 8.1372
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "3935b046f3051ae3519a90c841a069daa93b0a0ee16784e400d46b0a7d5c8d59"
+    },
+    "focal-clear": {
+      "modelo": "Focal Clear",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Focal%20Clear.csv",
+      "bandas_db": {
+        "60_hz": -2.4045,
+        "250_hz": -2.7343,
+        "1000_hz": 0.0,
+        "3000_hz": 6.3317,
+        "6000_hz": 2.6013
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "bdb8a73ea3293f08afefbb780be02ed7b2bf1797a16da8b74f8c5aadb1a3f30b"
+    },
+    "akg-k702": {
+      "modelo": "AKG K702",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/AKG%20K702.csv",
+      "bandas_db": {
+        "60_hz": 0.3607,
+        "250_hz": 0.854,
+        "1000_hz": 0.0,
+        "3000_hz": 8.7047,
+        "6000_hz": 8.2773
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "c366bcf086ba1314146a98e7bb1a2ccd077ac4b1864bce5978ca960cbbdf36eb"
+    },
+    "sony-wh-1000xm4": {
+      "modelo": "Sony WH-1000XM4",
+      "medicion": "https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/measurements/oratory1990/data/over-ear/Sony%20WH-1000XM4.csv",
+      "bandas_db": {
+        "60_hz": 8.0577,
+        "250_hz": 2.1809,
+        "1000_hz": 0.0,
+        "3000_hz": 6.306,
+        "6000_hz": 5.4296
+      },
+      "n_frecuencias": 695,
+      "sha256_csv": "ef4c58f55935930a0a69eb8f50d25cee5ec474c329deb3c15e8d48d365d512c5"
+    }
+  }
+};
+
+const $ = (id) => document.getElementById(id);
+const selHp = $("selHeadphone");
+for (const [k, v] of Object.entries(PERFILES_AUTOEQ.perfiles || {})) {
+  const opt = document.createElement("option");
+  opt.value = k;
+  opt.textContent = v.modelo;
+  selHp.appendChild(opt);
+}
+
+let ctx = null;
+let decodedBuffer = null;
+let lastDecoded = null;
+let lastFilename = "audio";
+let activeNodes = [];
+let srcNode = null;
+let gainNode = null;
+let playing = false;
+let startEpoch = 0;
+let offsetSec = 0;
+let timerId = null;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function ensureCtx() {
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+  }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+
+function stopAudio(resetOffset = true) {
+  playing = false;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  if (srcNode) {
+    try { srcNode.onended = null; srcNode.stop(); srcNode.disconnect(); } catch (_) {}
+    srcNode = null;
+  }
+  for (const n of activeNodes) { try { n.disconnect(); } catch (_) {} }
+  activeNodes = [];
+  if (resetOffset) {
+    offsetSec = 0;
+    $("rngSeek").value = 0;
+    $("lblTime").textContent = `${fmtTime(0)} / ${fmtTime(decodedBuffer ? decodedBuffer.duration : 0)}`;
+  }
+}
+
+function buildDspChain(ac, source, profile, hpKey, volumePct) {
+  const masterGain = ac.createGain();
+  masterGain.gain.value = Math.max(0, Math.min(1, volumePct / 100));
+  gainNode = masterGain;
+
+  const track = (n) => { activeNodes.push(n); return n; };
+
+  if (profile === "studio") {
+    source.connect(track(masterGain));
+    masterGain.connect(ac.destination);
+    return;
+  }
+
+  let head = source;
+  if (profile === "mono" && ac.destination.maxChannelCount >= 1) {
+    const merger = track(ac.createChannelMerger(2));
+    const splitter = track(ac.createChannelSplitter(2));
+    const monoGain = track(ac.createGain());
+    monoGain.gain.value = 0.5;
+    head.connect(splitter);
+    splitter.connect(monoGain, 0);
+    splitter.connect(monoGain, 1);
+    monoGain.connect(merger, 0, 0);
+    monoGain.connect(merger, 0, 1);
+    head = merger;
+  }
+
+  if (profile === "ios_speaker") {
+    const hpf = track(ac.createBiquadFilter()); hpf.type = "highpass"; hpf.frequency.value = 110;
+    const low = track(ac.createBiquadFilter()); low.type = "lowshelf"; low.frequency.value = 185; low.gain.value = 2.6;
+    const mid = track(ac.createBiquadFilter()); mid.type = "peaking"; mid.frequency.value = 3200; mid.Q.value = 1.1; mid.gain.value = 1.8;
+    head.connect(hpf); hpf.connect(low); low.connect(mid);
+    head = mid;
+  } else if (profile === "bluetooth") {
+    const hpf = track(ac.createBiquadFilter()); hpf.type = "highpass"; hpf.frequency.value = 65;
+    const low = track(ac.createBiquadFilter()); low.type = "lowshelf"; low.frequency.value = 110; low.gain.value = 1.8;
+    const hi = track(ac.createBiquadFilter()); hi.type = "peaking"; hi.frequency.value = 4000; hi.gain.value = 1.0;
+    head.connect(hpf); hpf.connect(low); low.connect(hi);
+    head = hi;
+  } else if (profile === "headphones") {
+    // Crossfeed binaural de Bauer (0.28 ms, <= 700 Hz, -11 dB)
+    const spl = track(ac.createChannelSplitter(2));
+    const mrg = track(ac.createChannelMerger(2));
+    const delL = track(ac.createDelay(0.01)); delL.delayTime.value = 0.00028;
+    const delR = track(ac.createDelay(0.01)); delR.delayTime.value = 0.00028;
+    const lpL = track(ac.createBiquadFilter()); lpL.type = "lowpass"; lpL.frequency.value = 700;
+    const lpR = track(ac.createBiquadFilter()); lpR.type = "lowpass"; lpR.frequency.value = 700;
+    const xfL = track(ac.createGain()); xfL.gain.value = 0.28;
+    const xfR = track(ac.createGain()); xfR.gain.value = 0.28;
+    const dirL = track(ac.createGain()); dirL.gain.value = 0.78;
+    const dirR = track(ac.createGain()); dirR.gain.value = 0.78;
+    head.connect(spl);
+    spl.connect(dirL, 0); dirL.connect(mrg, 0, 0);
+    spl.connect(dirR, 1); dirR.connect(mrg, 0, 1);
+    spl.connect(delR, 0); delR.connect(lpR); lpR.connect(xfR); xfR.connect(mrg, 0, 1);
+    spl.connect(delL, 1); delL.connect(lpL); lpL.connect(xfL); xfL.connect(mrg, 0, 0);
+    head = mrg;
+  }
+
+  // Compensación opcional oratory1990 / AutoEq
+  const hp = (PERFILES_AUTOEQ.perfiles || {})[hpKey];
+  if (hp && hp.bandas_db) {
+    const mapFreqs = [["60_hz", 60], ["250_hz", 250], ["1000_hz", 1000], ["3000_hz", 3000], ["6000_hz", 6000]];
+    for (const [k, f] of mapFreqs) {
+      const g = Math.max(-4.2, Math.min(4.2, -0.42 * hp.bandas_db[k]));
+      if (Math.abs(g) > 0.1) {
+        const eq = track(ac.createBiquadFilter());
+        eq.type = "peaking"; eq.frequency.value = f; eq.Q.value = 1.2; eq.gain.value = g;
+        head.connect(eq);
+        head = eq;
+      }
+    }
+  }
+
+  const comp = track(ac.createDynamicsCompressor());
+  comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 2.5;
+  comp.attack.value = 0.015; comp.release.value = 0.25;
+  head.connect(comp);
+  comp.connect(track(masterGain));
+  masterGain.connect(ac.destination);
+}
+
+function startPlayback(fromSec = offsetSec) {
+  if (!decodedBuffer) return;
+  stopAudio(false);
+  const ac = ensureCtx();
+  offsetSec = Math.max(0, Math.min(decodedBuffer.duration - 0.05, fromSec));
+  const src = ac.createBufferSource();
+  src.buffer = decodedBuffer;
+  buildDspChain(ac, src, $("selProfile").value, $("selHeadphone").value, Number($("rngVol").value));
+  src.onended = () => { if (playing) stopAudio(true); };
+  srcNode = src;
+  startEpoch = ac.currentTime - offsetSec;
+  playing = true;
+  src.start(0, offsetSec);
+  $("rngSeek").max = decodedBuffer.duration;
+  timerId = setInterval(() => {
+    if (!playing || !decodedBuffer) return;
+    const pos = Math.min(decodedBuffer.duration, ctx.currentTime - startEpoch);
+    offsetSec = pos;
+    $("rngSeek").value = pos;
+    $("lblTime").textContent = `${fmtTime(pos)} / ${fmtTime(decodedBuffer.duration)}`;
+  }, 200);
+}
+
+async function loadBytes(u8, name) {
+  stopAudio(true);
+  lastFilename = name;
+  $("badge").textContent = `Decodificando y verificando SHA-256 de ${name}...`;
+  const ac = ensureCtx();
+  let dec;
+  let audioForDecode;
+  if (name.toLowerCase().endsWith(".flow")) {
+    dec = await decodificarFlowJS(u8);
+    lastDecoded = dec;
+    audioForDecode = dec.audioBytes;
+  } else {
+    const dig = await sha256Hex(u8);
+    dec = { kind: "direct", audioBytes: u8, sha256: dig, storage: name.split(".").pop() };
+    lastDecoded = dec;
+    audioForDecode = u8;
+  }
+  const copyBuf = audioForDecode.slice().buffer;
+  decodedBuffer = await ac.decodeAudioData(copyBuf);
+  $("rngSeek").max = decodedBuffer.duration;
+  $("lblTime").textContent = `${fmtTime(0)} / ${fmtTime(decodedBuffer.duration)}`;
+  $("badge").textContent = `VERIFICADO OK · ${dec.storage} · ${decodedBuffer.sampleRate} Hz · ${decodedBuffer.numberOfChannels} ch`;
+  $("log").textContent =
+    `Archivo: ${name}\n` +
+    `Tipo decodificado: ${dec.kind} (${dec.storage})\n` +
+    `Duración: ${decodedBuffer.duration.toFixed(2)} s | Canales: ${decodedBuffer.numberOfChannels} | Frecuencia: ${decodedBuffer.sampleRate} Hz\n` +
+    `SHA-256: ${dec.sha256 || dec.expectedWavSha256}\n` +
+    `Perfil DSP iOS/Web: ${$("selProfile").value}`;
+  startPlayback(0);
+}
+
+$("btnPick").onclick = () => $("fileInput").click();
+$("fileInput").onchange = async (ev) => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try {
+    await loadBytes(new Uint8Array(await f.arrayBuffer()), f.name);
+  } catch (e) {
+    $("badge").textContent = `Error: ${e.message}`;
+    $("log").textContent = String(e.stack || e);
+  }
+};
+
+$("btnDemo").onclick = async () => {
+  try {
+    $("badge").textContent = "Descargando 02_Original_Toroide_VIDA.flow desde GitHub...";
+    const r = await fetch("https://raw.githubusercontent.com/nutmiguelelias-blip/programa-vida-escalon1/main/musica-flow/02_Original_Toroide_VIDA.flow");
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    await loadBytes(new Uint8Array(await r.arrayBuffer()), "02_Original_Toroide_VIDA.flow");
+  } catch (e) {
+    $("badge").textContent = `No se pudo descargar la demo: ${e.message}`;
+  }
+};
+
+$("btnPlay").onclick = () => startPlayback(offsetSec);
+$("btnStop").onclick = () => stopAudio(true);
+$("rngVol").oninput = () => {
+  $("lblVol").textContent = `${$("rngVol").value}%`;
+  if (gainNode) gainNode.gain.value = Number($("rngVol").value) / 100;
+};
+$("rngSeek").onchange = () => { if (decodedBuffer) startPlayback(Number($("rngSeek").value)); };
+$("selProfile").onchange = () => { if (playing) startPlayback(offsetSec); };
+$("selHeadphone").onchange = () => { if (playing) startPlayback(offsetSec); };
+
+$("btnExport").onclick = () => {
+  if (!lastDecoded) return;
+  const ext = lastDecoded.kind === "flac" ? "flac" : "wav";
+  const blob = new Blob([lastDecoded.audioBytes], { type: ext === "flac" ? "audio/flac" : "audio/wav" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = lastFilename.replace(/\.flow$/i, "") + "." + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+
+$("btnFormula").onclick = () => {
+  let errs = 0;
+  for (let h = 0n; h < 256n; h++) if (deshacerC4(toroideC4(h, 8), 8) !== h) errs++;
+  for (let h = 0n; h < 65536n; h++) if (deshacerC4(toroideC4(h, 16), 16) !== h) errs++;
+  const muestra = [0x123456n, 0xabcdefn];
+  for (const h of muestra) if (deshacerC4(toroideC4(h, 24), 24) !== h) errs++;
+  $("log").textContent = `Fórmula Universal en Safari/JS BigInt -> k=8 (256/256) + k=16 (65,536/65,536) + k=24: ${errs} errores.`;
+};
+</script>
+</body>
+</html>

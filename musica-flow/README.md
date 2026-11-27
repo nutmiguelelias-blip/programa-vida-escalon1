@@ -7,7 +7,14 @@
 
 ## Escuchar y descargar (GitHub Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow))
 
-Todos los archivos de audio reproducibles (`.mp3`, `.m4a` ALAC, `.flac`) y los archivos originales bit-exactos `.flow` están alojados en el Release oficial **`v1.1-musica-flow`** (además, el archivo compacto `02_Original_Toroide_VIDA.flow` vive directamente en esta carpeta del repositorio):
+Todos los archivos de audio reproducibles (`.mp3`, `.m4a` ALAC, `.flac`), los archivos originales bit-exactos `.flow` y el paquete **`FLOW_Player_Windows_Mac_iOS.zip`** están alojados en el Release oficial **`v1.1-musica-flow`**.
+
+### Reproductor Nativo Adaptativo (Windows + macOS + iOS) y Adaptador Universal (`reproductor/`)
+- Carpeta en el repo: [`reproductor/`](reproductor/LEEME-REPRODUCTOR.md) | Paquete todo-en-uno: [`FLOW_Player_Windows_Mac_iOS.zip`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/download/v1.1-musica-flow/FLOW_Player_Windows_Mac_iOS.zip)
+- **Windows:** ejecuta [`Instalar_FLOW_Windows.cmd`](reproductor/Instalar_FLOW_Windows.cmd) (sin admin) y haz doble clic en cualquier `.flow`. Detecta hardware real (`FxSound`, `Realtek`, `HDMI`, audífonos, DAC) con [`motor_adaptativo.py`](reproductor/motor_adaptativo.py).
+- **macOS:** ejecuta [`Instalar_FLOW_Mac.command`](reproductor/Instalar_FLOW_Mac.command) para crear `FLOW Player.app` (CoreAudio `afplay` + LaunchServices `.flow`).
+- **iOS / iPadOS / Web:** abre [`reproductor_ios_web.html`](reproductor/reproductor_ios_web.html) desde *Archivos / Safari* ([`flow_decoder.js`](reproductor/flow_decoder.js) puro, DSP Web Audio para iPhone y AirPods/AutoEq).
+- **Adaptador Universal (`adaptador_universal.py`):** implementa $F_{2c+1,c}$, `deshacerFFamilia` y `T_{C4}` / `deshacerC4` ($k \in \{8, 16, 24, 32\}$) para convertir entre `.flow`, `.wav`, `.flac`, `.m4a` (ALAC), `.aiff`, `.mp3`, `.opus`, `.ogg` y `.aac` verificando `PCM SHA-256` y huella `C-4`.
 
 | Pista | Escuchar / Móvil | Sin pérdida estándar (`.flac` / `.m4a` ALAC) | Archivo reversible `.flow` |
 | :--- | :--- | :--- | :--- |
