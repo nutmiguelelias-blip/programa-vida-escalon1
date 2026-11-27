@@ -1,0 +1,24 @@
+experimento,prediccion,fuente_de_la_prediccion,sellada_con_huella,resultado,veredicto,replicas_ciegas,coinciden
+ramificacion,P1 pendiente 1/p_m,Claude,si,0.260+-0.010,cumplida,0 (ciego pendiente),na
+ramificacion,P2 m*p_m en 1024,Claude,si,3.74+-0.10,cumplida,1 (caja B: 3.726),si
+ramificacion,P3 a=5 no baja a 0,Claude,si,0.1664,cumplida,1 (caja C: p14=0.1685),si
+chip,C1 correctitud 100%,Claude,si,0 errores en 458752,cumplida,0,na
+chip,C2 ida/normal en [1.0;1.3],Claude,si,1.08,cumplida,0,na
+chip,C3 regreso/normal en [4;16],Claude,si,1.89,fallida,0,na
+chip,C4 a par biyeccion,Claude,si,0 repetidos + Lean,cumplida,0,na
+chip,C5 bv_decide < 5 min,Claude,si,primer intento >10 min,fallida,0,na
+diagnostico,D1 deteccion >=95%,Claude,si,99.0%,cumplida,3,si (identicas)
+diagnostico,D2 localizacion >=80%,Claude,si,98.9%,cumplida,3,si (identicas)
+diagnostico,D3 indetectables <=10%,Claude,si,0%,cumplida,3,si (identicas)
+caja_negra,E1 identifica el sano,Claude,si,rojo=sano,cumplida,1 agente,si
+caja_negra,E2 clase exacta de la falla detectable,Claude,si,{_40_ _41_ _42_}/sa0,cumplida,1 agente,si
+caja_negra,E3 clase exacta del escape,Claude,si,_49_/sa1,cumplida,1 agente,si
+caja_negra,E4 <=4096 consultas,Claude,si,17-23 consultas,cumplida,1 agente,si
+cajas_ABC,H1a H(16) a=73 en [3.33;3.43],Claude,si,3.392669,cumplida,1 (caja A),na
+cajas_ABC,H1b B en [0.70;0.90],Claude,si,0.820,cumplida,1 (caja A),na
+cajas_ABC,H2 orden estricto por v2(a-1),Claude,si,sin inversiones,cumplida,1 (caja A),na
+cajas_ABC,H3a CV exponencial en [0.85;1.15],Claude,si,CV=3.06,fallida,1 (caja B),na
+cajas_ABC,H3b t*P en [3.6;4.0],Claude,si,3.726+-0.044,cumplida,1 (caja B),si (Claude 3.74)
+cajas_ABC,H4 a=-(2^r-1) -> 1/(2^r-1),Claude,si,solo -7 cerca,fallida,1 (caja C),na
+cajas_ABC,H5 a=5 -> 1/6,Claude,si,0.168507,cumplida,1 (caja C),si
+cajas_ABC,H6 control negativo a=73 -> 1/3 debe fallar,Claude,si,0.127027,cumplida (control funciono),1 (caja C),na

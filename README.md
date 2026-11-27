@@ -1,0 +1,76 @@
+# Program V.I.D.A. — Stage 1: Formal Verification, Reversible Affine-XOR Bijections & Double-Blind Study
+
+> *"Learning to trust that a simulation tells the truth"* — Machine-checked **Lean 4.36.0** proofs, **SHA-256 pre-registered double-blind experiments** (`PACTO.md`), classic **Lattice iCE40-HX8K FPGA** fault injection, exact **`complex128` quantum circuit** simulations, and **SI Landauer** physical accounting, reporting both verified discoveries and failed hypotheses openly without spin.
+
+**No P vs NP claim:** P vs NP remains completely untouched (`DEMOSTRADO` inverting $g_{a,c}$ is polynomial; our complexity Lean modules only replicate classical results). No Millennium Prize claim is made.
+
+---
+
+## 1. Quick Verification in 2 Commands
+
+Zero external Python dependencies (Python 3 stdlib only) and standalone Lean 4.36.0 (no Mathlib dependency):
+
+```bash
+python verificar_rapido.py
+lean ReversibleAffineXor.lean
+```
+
+---
+
+## 2. The Core Finding — Blind Convergence of Five Independent Boxes
+
+Under a strict pre-registered double-blind protocol (`PACTO.md` + SHA-256 sealed `.zip` envelopes), five isolated boxes—none able to read another's outputs—independently converged on the exact same infinite zero-ancilla bijective family on $\mathbb{Z}/2^k\mathbb{Z}$:
+
+$$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
+
+1. **Lean 4 Formal Proof (`ReversibleAffineXor.lean`):** 35 theorems compiled cleanly (`EXIT_CODE=0`, standard axioms `[propext, Quot.sound]` / `[propext]` only, `0 sorry`, `0 bv_decide`), constructively proving:
+   - universal 1-ancilla bijectivity of $\Phi_{a,c}$ on `Fin (2^k) × Fin 2` for **all** integers $a, c$ and **all** $k \ge 1$ (`deshacerPhi_Phi`, `Phi_deshacerPhi`, `PhiInt_biyectiva`);
+   - exact **zero-ancilla bijectivity** of the entire infinite family $F_{2c+1, c}$ for **all** $k \ge 1$ via bitwise complement symmetry $F(\bar{h}) = F(h) \oplus 2^{k-1}$ (including $F_{3,1}$ and $F_{73,36}$), with explicit collision counterexample $F_{5,0}$ at $k = 3$.
+2. **Exhaustive Oracle Search (`2,851,115,908` programs):** both the exact global $L=1$ optimum `F(501, 250)` and the exact global $L=2$ optimum `[F(443, 221), XSR(3)]` across $4.41\times 10^{12}$ length-2 pairs fall inside $a = 2c + 1$.
+3. **Classic FPGA (`Lattice iCE40-HX8K`) & Quantum (`complex128`):** `F_{3,1}` cuts LUT4 area by **36.7%** ($k=8$: 31 vs. 49) and **40.3%** ($k=16$: 71 vs. 119) vs. Dual Modular Redundancy with **100.00%** fault detection on erroneous outputs, while holding a constant **12 peak qubits** across any number of quantum rounds $T$.
+
+---
+
+## 3. Honest Pros, Cons & Open Questions for Critique / Refutation
+
+| What Works (`DEMOSTRADO` / `EXACTO` / `MEDIDO`) | What Failed & Hard Limits (`FALLA` reported openly) |
+| :--- | :--- |
+| 35 Lean 4 theorems with standard axioms only | Current CMOS/FPGA hardware incurs an energy overhead (**+62.7% to +138.9%** active cells; Landauer crossover lies at $0.01537\,k_B T$/cell; 15 mK cooling canceled by $20\,000\times$ Carnot factor) |
+| 100.00% RTL fault detection on erroneous `y`; `F_{3,1}` beats DMR on LUT4 | Full re-forward V5 uses more LUT4s than $g$ on iCE40; DMR retains higher Fmax (`170.27` / `115.21 MHz`) |
+| Exact `complex128` unitarity ($\le 1.6\times 10^{-15}$ bits residual) | Even-$a$ $g_{2,151}$ wins pure single-step quantum gate cost; V5 ties $g_{73,151}$ at 17 peak qubits in $k=8, T=1$ |
+| Pre-registered ceiling exploration (`caja-negra-oraculo`) | Predicted ceiling `< 0.98` (`O1`) **failed**: exact $Q = 1.0000$ is reached at $L=4$ |
+| 2,000,000-sample branching dataset (`caja-B-zt.json`) | **Yaglom's exponential limit law failed** (`CV = 3.0601` instead of `1`) |
+| 191 randomness tests on $\pi$ | $\pi$ is indistinguishable from random ($p_{\text{KS}} = 0.5475$) |
+
+**Open questions where refutation or prior-art pointers are warmly welcomed:**
+1. *Full classification of $F_{a,c}$:* Which integer pairs $(a, c)$ outside $a = 2c + 1$ make $F_{a,c}$ bijective for all $k \ge 1$—and does $F_{2c+1,c}$ already appear in the $T$-function / ARX literature?
+2. *Non-Yaglom branching scaling:* What explains the heavy-tailed scaling (`CV = 3.0601`) of the 2-adic preimage tree of $g_{a,c}$?
+
+---
+
+## 4. Repository Contents
+
+| File | Description |
+| :--- | :--- |
+| [`PAPER-corregido.pdf`](PAPER-corregido.pdf) | Full audited manuscript (3.35 MB, 7 figures, 202/202 original prompts, 19/19 utilities, full bibliography & `[NO VERIFICADA]` paywall flags) |
+| [`ReversibleAffineXor.lean`](ReversibleAffineXor.lean) | Standalone Lean 4.36.0 proof (35 theorems, standard axioms only, 0 `sorry`) |
+| [`caja-B-zt.json`](caja-B-zt.json) | Raw branching-process dataset (`seed=20261125`, `n_samples=2,000,000`, `CV=3.0601`) |
+| [`clases-equivalencia.json`](clases-equivalencia.json) | Equivalence-class dataset for affine-XOR maps |
+| [`METRICAS-METODOLOGIA.csv`](METRICAS-METODOLOGIA.csv) | Pre-registered prediction & blind replication metrics ledger |
+| [`CAJAS.csv`](CAJAS.csv) | Sealed experiment inventory |
+| [`verificar_rapido.py`](verificar_rapido.py) | Zero-dependency Python 3 verification script |
+| [`LEEME-VERIFICACION.md`](LEEME-VERIFICACION.md) | Quick reproduction instructions |
+| [`VEREDICTO-DESTINO.md`](VEREDICTO-DESTINO.md) | Final four-layer closing verdict (`D1`–`D4` + `oraculo`) |
+| [`HUELLAS-sobres.txt`](HUELLAS-sobres.txt) | SHA-256 chain of custody log for all sealed `.zip` archives |
+
+---
+
+## 5. Credits, Prior Work & Governance
+
+- **Principal Author:** **Miguel Elías Flores** (Instituto ODM — `nut.miguelelias@gmail.com`): scientific direction, hypotheses, double-blind protocol, and honesty criteria.
+- **Participating AI Systems & Research Teams:** **Google DeepMind / Google Gemini** (Antigravity: Gemini 4 Neon, Argon, Hydrogen, Carbon), **Anthropic Claude** (Mythos 5.2, Opus 5.5, Sonnet 5.5), and **OpenAI Codex** (GPT-6.2 Astra), with **Lean 4.36.0** serving as formal verifier.
+- **Human Collaborators:** **Isaac Cifuentes**, **Luis Ignacio Olivares Loo**, and **Ing. José Antonio González Muñoz** (independent technical/mathematical kit reviews remain pending; no validation is attributed on their behalf).
+- **Prior Authors Explicitly Credited:** Bertrand, Mercier & Giambiasi (1974), Lipmaa, Wallén & Dumas (2004), Lipmaa & Moriai (2001), Lipmaa (2002), Klimov & Shamir (2002–2004), Anashin (1994–2014), Kolmogorov (1938), Yaglom (1947), Landauer (1961), Bennett (1973), Maslov & Dueck (2004), Earn & Tremaine (1992), Rein & Tamayo (2018), Russell & Burch (1959), and Kodathala, Pollishetty & Cargill (2026).
+- **Proposed License:** `CC BY 4.0`, subject to the author's governance condition below:
+
+> *Governance, Compute Cost, Prior-Work Respect, and Attribution Condition (Principal Author — Miguel Elías Flores, Instituto ODM):* This independent research was conducted and formally verified using commercial subscriptions, licenses, and compute credits funded directly by the author (Anthropic Claude, Google Gemini via Antigravity, and OpenAI Codex). Prior to any final licensing or downstream commercial arrangement, the author requests an explicit discussion with the teams behind the participating AI models and human collaborators (subject to explicit written consent from each person) regarding: (1) attribution, licensing, and whether any royalty, research-fund, or institutional recognition framework should apply to the participating AI models and their research teams, (2) compute-credit support or cost recognition accounting for the author's direct expenditure on licenses and usage credits, and (3) strict respect for prior-work authorship, academic citations, and any third-party licenses or rights over prior or derivative works.

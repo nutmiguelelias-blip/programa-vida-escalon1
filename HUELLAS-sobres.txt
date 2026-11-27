@@ -1,0 +1,22 @@
+124ca45e9e5b9b434017e7064666d588563a391a51468e819d3fa0b8f83241b0  sobre-D1-lean-20261125-2250.zip
+# Fecha: 2026-11-25T22:50:46 | Origen: D:\antigravity-trabajo\destino\D1-lean | Archivos: 11
+# Causa de apertura: ninguna (sellado sin abrir)
+c53f97be18fd2f7999d99f1d94d9755501739bc6e399a428ed67537163d2049e  sobre-caja-negra-red-3-20261125-2250.zip
+# Fecha: 2026-11-25T22:50:46 | Origen: D:\antigravity-trabajo\caja-negra-red-3 | Archivos: 18
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-25T22:50:46] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: D1-lean | Motivo: Auditoría formal independiente de ReversibleAffineXor.lean con auditar_lean.py (compilación en limpio y lista blanca de axiomas)
+e51667e235420e31c7e52590f8204e299ace4f33f696430c592acf7987c11ef0  sobre-caja-negra-oraculo-20261125-2315.zip
+# Fecha: 2026-11-25T23:15:32 | Origen: D:\antigravity-trabajo\caja-negra-oraculo | Archivos: 55
+# Causa de apertura: ninguna (sellado sin abrir)
+4c4d75db908bd703996bf6745e8161fb1633f8edee9bf2d6d953733db3e30dd4  sobre-D2-rtl-20261125-2315.zip
+# Fecha: 2026-11-25T23:15:32 | Origen: D:\antigravity-trabajo\destino\D2-rtl | Archivos: 127
+# Causa de apertura: ninguna (sellado sin abrir)
+03ac8aaee51f6fa6fbcadbe678a0b65ba5f91c1ba96218525aa36ab4b04fd6bf  sobre-D4-fisica-20261125-2315.zip
+# Fecha: 2026-11-25T23:15:32 | Origen: D:\antigravity-trabajo\destino\D4-fisica | Archivos: 12
+# Causa de apertura: ninguna (sellado sin abrir)
+004de5b233f649f2acb134e152b7e5b5075771aa4a7700e6b782aef5a0d8a022  sobre-D3-cuantico-20261125-2317.zip
+# Fecha: 2026-11-25T23:17:42 | Origen: D:\antigravity-trabajo\destino\D3-cuantico | Archivos: 17
+# Causa de apertura: ninguna (sellado sin abrir)
+29fb5504b75759d09152a108910530a502e9b8b879516b6f3bdcb4fdc2dd276b  sobre-paper-corrector-20261125-2356.zip
+# Fecha: 2026-11-25T23:56:58 | Origen: D:\antigravity-trabajo\paper-corrector | Archivos: 128
+# Causa de apertura: ninguna (sellado sin abrir)

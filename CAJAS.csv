@@ -1,0 +1,13 @@
+caja,modelo,tarea,estado,sobre_huella
+ceros-reales autor,Gemini 4 Neon,fraccion de ceros reales,entregada,sin sobre (antes del pacto)
+ceros-reales arbitro,Claude Opus 5.5 (Antigravity),arbitraje,entregada,sin sobre
+ceros-reales ciego,Gemini 4 Argon,resolver sin ver al autor,entregada,sin sobre
+observador,Claude Mythos 5.2 (Workflow),plantear teorema,entregada,sin sobre
+peso-informacion,Antigravity (app),21 g y Landauer,entregada,sin sobre
+caja A,Gemini,H(h|g c),entregada,sin sobre
+caja B,Gemini,Z_t,entregada,sin sobre
+caja C,Gemini,p_m(a),entregada,sin sobre
+diagnostico caja-1,Gemini 4 Neon High,inyeccion de fallas,entregada,8e827687
+diagnostico caja-2,Gemini 4 Argon High,inyeccion de fallas,entregada,9da0e34b
+diagnostico caja-3,Claude Sonnet 5.5 High,inyeccion de fallas,entregada,00be5e19
+caja-negra,Gemini 4 Neon XHigh,diagnostico con oraculos secretos,entregada,dfd772fa
