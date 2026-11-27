@@ -13,6 +13,7 @@ Zero external Python dependencies (Python 3 stdlib only) and standalone Lean 4.3
 ```bash
 python verificar_rapido.py
 lean ReversibleAffineXor.lean
+lean ToroideCapas.lean
 ```
 
 ---
@@ -54,6 +55,7 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 | :--- | :--- |
 | [`PAPER-corregido.pdf`](PAPER-corregido.pdf) | Full audited manuscript (3.35 MB, 7 figures, 202/202 original prompts, 19/19 utilities, full bibliography & `[NO VERIFICADA]` paywall flags) |
 | [`ReversibleAffineXor.lean`](ReversibleAffineXor.lean) | Standalone Lean 4.36.0 proof (35 theorems, standard axioms only, 0 `sorry`) |
+| [`ToroideCapas.lean`](ToroideCapas.lean) | Standalone Lean 4.36.0 proof (`72` `#print axioms` in standard whitelist, 0 `sorry`) — 2-adic non-compatibility, arbitrary `M_L` towers, $k=4$ `revBits` threshold, no involutions for $k \ge 3$ |
 | [`caja-B-zt.json`](caja-B-zt.json) | Raw branching-process dataset (`seed=20261125`, `n_samples=2,000,000`, `CV=3.0601`) |
 | [`clases-equivalencia.json`](clases-equivalencia.json) | Equivalence-class dataset for affine-XOR maps |
 | [`METRICAS-METODOLOGIA.csv`](METRICAS-METODOLOGIA.csv) | Pre-registered prediction & blind replication metrics ledger |
@@ -61,6 +63,7 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 | [`verificar_rapido.py`](verificar_rapido.py) | Zero-dependency Python 3 verification script |
 | [`LEEME-VERIFICACION.md`](LEEME-VERIFICACION.md) | Quick reproduction instructions |
 | [`VEREDICTO-DESTINO.md`](VEREDICTO-DESTINO.md) | Final four-layer closing verdict (`D1`–`D4` + `oraculo`) |
+| [`VEREDICTO-TOROIDE.md`](VEREDICTO-TOROIDE.md) | Sealed double-blind Toroide verdict (`T1-lean`, `T2-mecanismo`, `T3-flow` vs `FLOW_VIDA_Milenario.zip`) |
 | [`VEREDICTO-INCERTIDUMBRE.md`](VEREDICTO-INCERTIDUMBRE.md) | Sealed double-blind verdict on exhaustive bijective $(a,c)$ pairs ($k=2..8$) & Shannon limit |
 | [`HUELLAS-sobres.txt`](HUELLAS-sobres.txt) | SHA-256 chain of custody log for all sealed `.zip` archives |
 | [`musica-flow/`](musica-flow/README.md) | FLOW V.I.D.A. lossless audio showcase (4 tracks, manifests, `C-4` hashes & native Windows/Mac/iOS player + universal codec adapter) |

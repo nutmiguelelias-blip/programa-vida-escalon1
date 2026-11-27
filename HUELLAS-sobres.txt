@@ -20,3 +20,16 @@ e51667e235420e31c7e52590f8204e299ace4f33f696430c592acf7987c11ef0  sobre-caja-neg
 29fb5504b75759d09152a108910530a502e9b8b879516b6f3bdcb4fdc2dd276b  sobre-paper-corrector-20261125-2356.zip
 # Fecha: 2026-11-25T23:56:58 | Origen: D:\antigravity-trabajo\paper-corrector | Archivos: 128
 # Causa de apertura: ninguna (sellado sin abrir)
+1bdebe87b9e369800374378f53d27150c6dcce928003669a2478a5f85a269842  sobre-T1-lean-20261127-0857.zip
+# Fecha: 2026-11-27T08:57:57 | Origen: D:\antigravity-trabajo\toroide\T1-lean | Archivos: 11
+# Causa de apertura: ninguna (sellado sin abrir)
+7df896c9f472b2428368f8f8c051dc5b42bf5ff874a5bb151539a7522172368a  sobre-T2-mecanismo-20261127-0857.zip
+# Fecha: 2026-11-27T08:57:58 | Origen: D:\antigravity-trabajo\toroide\T2-mecanismo | Archivos: 25
+# Causa de apertura: ninguna (sellado sin abrir)
+a936887f74b76799da028b606b19c3d18b03f4f2b6c03ba830186372aaf11d4c  sobre-T3-flow-20261127-0857.zip
+# Fecha: 2026-11-27T08:57:58 | Origen: D:\antigravity-trabajo\toroide\T3-flow | Archivos: 133
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-27T08:58:17] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: T1-lean | Motivo: Auditoría formal independiente de ToroideCapas.lean con auditar_lean.py (compilación en limpio y lista blanca de axiomas)
+b6c196d16452237517c65f80c6099fcd521661ace96141285c922de9c51bebc4  sobre-caja-negra-incertidumbre-20261127-0950.zip
+# Fecha: 2026-11-27T09:50:06 | Origen: D:\antigravity-trabajo\caja-negra-incertidumbre | Archivos: 60
+# Causa de apertura: ninguna (sellado sin abrir)
