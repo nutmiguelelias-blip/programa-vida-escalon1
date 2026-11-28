@@ -1,0 +1,227 @@
+{
+  "limite_pico_menos_1_dbfs_entero": 29204,
+  "archivos": {
+    "campo_foa_4d": {
+      "archivo": "prototipo/campo_foa_4d.wav",
+      "bytes": 5760044,
+      "sha256": "cf6b12e93f73b409f98ff43a6bd31941691d8e563316aba898a2cf2a8aa028cc",
+      "rate_hz": 48000,
+      "bits": 16,
+      "canales": 4,
+      "nombres_canales": [
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "tramas": 720000,
+      "duracion_s": 15.0,
+      "pico_entero_por_canal": [
+        19693,
+        25348,
+        25323,
+        11595
+      ],
+      "pico_dbfs_por_canal": [
+        -4.4228,
+        -2.2301,
+        -2.2387,
+        -9.0236
+      ],
+      "pico_max_dbfs": -2.2301,
+      "cumple_menos_1_dbfs": true,
+      "rms_dbfs_por_canal": [
+        -17.4136,
+        -16.4303,
+        -16.1001,
+        -24.8709
+      ]
+    },
+    "estereo_normal_4d": {
+      "archivo": "prototipo/estereo_normal_4d.wav",
+      "bytes": 2880044,
+      "sha256": "422e28f7cb39c611ba01c7f8ac0ba4fccb76d72bc43a55bb569a4b444c71eee1",
+      "rate_hz": 48000,
+      "bits": 16,
+      "canales": 2,
+      "nombres_canales": [
+        "L",
+        "R"
+      ],
+      "tramas": 720000,
+      "duracion_s": 15.0,
+      "pico_entero_por_canal": [
+        27440,
+        28484
+      ],
+      "pico_dbfs_por_canal": [
+        -1.5413,
+        -1.217
+      ],
+      "pico_max_dbfs": -1.217,
+      "cumple_menos_1_dbfs": true,
+      "rms_dbfs_por_canal": [
+        -14.7192,
+        -14.2782
+      ],
+      "ild_L_menos_R_db": -0.4409,
+      "correlacion_LR": 0.655564,
+      "mid_rms_dbfs": -15.3162,
+      "side_rms_dbfs": -22.1217
+    },
+    "ficha_espacial": {
+      "archivo": "prototipo/ficha_espacial.wav",
+      "bytes": 2880044,
+      "sha256": "f0913d4a3f27c61c37b65d333fb8a341c70432032b0417244d944ceaf0daf983",
+      "rate_hz": 48000,
+      "bits": 16,
+      "canales": 2,
+      "nombres_canales": [
+        "X",
+        "Z"
+      ],
+      "tramas": 720000,
+      "duracion_s": 15.0,
+      "pico_entero_por_canal": [
+        25348,
+        11595
+      ],
+      "pico_dbfs_por_canal": [
+        -2.2301,
+        -9.0236
+      ],
+      "pico_max_dbfs": -2.2301,
+      "cumple_menos_1_dbfs": true,
+      "rms_dbfs_por_canal": [
+        -16.4303,
+        -24.8709
+      ],
+      "ild_L_menos_R_db": 8.4406,
+      "correlacion_LR": 0.004601,
+      "mid_rms_dbfs": -21.8564,
+      "side_rms_dbfs": -21.8829
+    },
+    "binaural_3dt_d2": {
+      "archivo": "prototipo/binaural_3dt_d2.wav",
+      "bytes": 2880044,
+      "sha256": "5e7820d200ff44406f4e8f3f4c4ff257ff7a17a74238ea3b0e113db3e6ebdfcf",
+      "rate_hz": 48000,
+      "bits": 16,
+      "canales": 2,
+      "nombres_canales": [
+        "L_binaural_0deg",
+        "R_binaural_0deg"
+      ],
+      "tramas": 720000,
+      "duracion_s": 15.0,
+      "pico_entero_por_canal": [
+        25519,
+        26220
+      ],
+      "pico_dbfs_por_canal": [
+        -2.1717,
+        -1.9363
+      ],
+      "pico_max_dbfs": -1.9363,
+      "cumple_menos_1_dbfs": true,
+      "rms_dbfs_por_canal": [
+        -15.3831,
+        -15.1054
+      ],
+      "ild_L_menos_R_db": -0.2777,
+      "correlacion_LR": 0.757258,
+      "mid_rms_dbfs": -15.8049,
+      "side_rms_dbfs": -24.3939
+    },
+    "render_rotado_90deg": {
+      "archivo": "prototipo/render_rotado_90deg.wav",
+      "bytes": 2880044,
+      "sha256": "e1cbd759076736be53a5c16855c5374eb34950005d3823bebf01ac2aa53021fa",
+      "rate_hz": 48000,
+      "bits": 16,
+      "canales": 2,
+      "nombres_canales": [
+        "L_rot_yaw90_pitch30",
+        "R_rot_yaw90_pitch30"
+      ],
+      "tramas": 720000,
+      "duracion_s": 15.0,
+      "pico_entero_por_canal": [
+        12504,
+        27794
+      ],
+      "pico_dbfs_por_canal": [
+        -8.368,
+        -1.43
+      ],
+      "pico_max_dbfs": -1.43,
+      "cumple_menos_1_dbfs": true,
+      "rms_dbfs_por_canal": [
+        -21.6891,
+        -15.044
+      ],
+      "ild_L_menos_R_db": -6.6451,
+      "correlacion_LR": 0.879456,
+      "mid_rms_dbfs": -17.9791,
+      "side_rms_dbfs": -25.065
+    }
+  },
+  "reconstruccion_D3_exacta": {
+    "muestras_totales_4ch": 2880000,
+    "errores_de_muestra": 0,
+    "sha256_campo_foa_4d": "cf6b12e93f73b409f98ff43a6bd31941691d8e563316aba898a2cf2a8aa028cc",
+    "sha256_reconstruido": "cf6b12e93f73b409f98ff43a6bd31941691d8e563316aba898a2cf2a8aa028cc",
+    "identico_bit_a_bit": true
+  },
+  "reconstruccion_sin_ficha_control_negativo": {
+    "muestras_erroneas": 2858015,
+    "error_rms_dbfs": -21.6379
+  },
+  "compatibilidad_estereo": {
+    "correlacion_L_con_original": 0.9685,
+    "correlacion_R_con_original": 0.969486
+  },
+  "rotacion_3d_medida": {
+    "ild_binaural_0deg_db": -0.2777,
+    "ild_rotado_yaw90_pitch30_db": -6.6451,
+    "desplazamiento_ild_db": -6.3674,
+    "correlacion_LR_0deg": 0.757258,
+    "correlacion_LR_rotado": 0.879456,
+    "diferencia_rms_contribucion_Z_en_rotacion_dbfs": -41.8402
+  },
+  "evolucion_temporal_4d": [
+    {
+      "tramo_s": "0.00-3.75",
+      "ratio_energia_X_sobre_W": 0.9256,
+      "ratio_energia_Y_sobre_W": 1.706,
+      "ratio_energia_Z_sobre_W": 0.2708,
+      "acimut_dominante_deg": -7.18,
+      "elevacion_dominante_deg": -1.67
+    },
+    {
+      "tramo_s": "3.75-7.50",
+      "ratio_energia_X_sobre_W": 0.9076,
+      "ratio_energia_Y_sobre_W": 1.2254,
+      "ratio_energia_Z_sobre_W": 0.1056,
+      "acimut_dominante_deg": 0.43,
+      "elevacion_dominante_deg": 1.15
+    },
+    {
+      "tramo_s": "7.50-11.25",
+      "ratio_energia_X_sobre_W": 1.5113,
+      "ratio_energia_Y_sobre_W": 1.4174,
+      "ratio_energia_Z_sobre_W": 0.2296,
+      "acimut_dominante_deg": -3.54,
+      "elevacion_dominante_deg": 3.34
+    },
+    {
+      "tramo_s": "11.25-15.00",
+      "ratio_energia_X_sobre_W": 1.6604,
+      "ratio_energia_Y_sobre_W": 1.0942,
+      "ratio_energia_Z_sobre_W": 0.1222,
+      "acimut_dominante_deg": -5.19,
+      "elevacion_dominante_deg": 2.26
+    }
+  ],
+  "todos_cumplen_menos_1_dbfs": true
+}

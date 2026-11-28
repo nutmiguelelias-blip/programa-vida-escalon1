@@ -255,14 +255,14 @@ Si la fórmula se aplica una y otra vez sin deshacerla nunca, la flor vuelve sol
 
 ## 10. Las otras apuestas del día: huellas publicadas antes del resultado
 
-Cada predicción se selló antes de lanzar a su juez. Dos ya se abrieron; las otras dos siguen selladas. Publicar la huella antes del resultado es la forma de no poder cambiarlas después.
+Cada predicción se selló antes de lanzar a su juez. Tres ya se abrieron; queda una sellada. Publicar la huella antes del resultado es la forma de no poder cambiarlas después.
 
 | Experimento | Hipótesis del solicitante | Huella de la predicción sellada | Estado |
 | :--- | :--- | :--- | :--- |
-| Sonido 4D | Se puede construir un sonido 4D | `6d052ca8e80a97a3efe27b1af54e662499da5f3c768c218a9b5a0cb88b9b92b0` | Gemini entregó su hipótesis oculta. El primer lanzamiento del juez no trabajó por un error del orquestador (se quedó esperando la entrada hasta el límite de tiempo); en el segundo sí entregó su dictamen. Falta auditarlo |
+| Sonido 4D | Se puede construir un sonido 4D | `6d052ca8e80a97a3efe27b1af54e662499da5f3c768c218a9b5a0cb88b9b92b0` | **Cerrada: «las dos en parte».** Ver [`VEREDICTO-4D.md`](VEREDICTO-4D.md) |
 | Subir el volumen | El códec sirve para subir el volumen de forma limpia | `67618baff0eb91ff47e85bba507cf8bc58391e064fc3a6175ce50f851ffd074f` | **Cerrada: «depende».** Ver [`VEREDICTO-VOLUMEN.md`](VEREDICTO-VOLUMEN.md) |
 | La semilla | Una semilla puede reconstruir todo | `09a39ee32b5e6433a43e4d27df2bf2e7c4567b8506f37300c6cc7e0f930d10c5` | **Cerrada: «depende».** Ver [`VEREDICTO-SEMILLA.md`](VEREDICTO-SEMILLA.md) |
-| Onda naranja de 600 nm | Hay un patrón útil escondido en la tabla | `36a9c8b407bb9615d033d70e8aa09c8742c8d70707e843ebc6bff20863f7c53c` | Una de tres cajas entregó; faltan dos |
+| Onda naranja de 600 nm | Hay un patrón útil escondido en la tabla | `36a9c8b407bb9615d033d70e8aa09c8742c8d70707e843ebc6bff20863f7c53c` | Las tres cajas entregaron; falta compararlas y abrir la predicción |
 
 ---
 

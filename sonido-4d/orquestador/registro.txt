@@ -1,0 +1,10 @@
+10:51:41 CADENA_INICIO
+10:51:43 INICIO caja=G-OCULTA modelo=gemini-4-neon-xhigh
+11:12:23 FIN caja=G-OCULTA codigo=0 resultado=si json=si
+11:12:28 JUEZ recibe el trabajo de Gemini: 56 archivos
+11:12:29 INICIO caja=JUEZ modelo=gpt-6-astra razonamiento=ultra
+12:42:29 FIN caja=JUEZ codigo=124 resultado=no json=no
+12:42:29 CADENA_COMPLETA
+12:47:22 RELANZO caja=JUEZ: el intento 1 no trabajo (espero la entrada estandar hasta el limite de 90 min; su salida de 39 bytes queda en salida-agente-JUEZ-intento1.txt)
+12:47:22 INICIO caja=JUEZ modelo=gpt-6-astra razonamiento=ultra intento=2
+12:52:18 FIN caja=JUEZ codigo=0 resultado=si json=si intento=2

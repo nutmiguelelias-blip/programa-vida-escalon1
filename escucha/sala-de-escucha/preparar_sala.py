@@ -8,6 +8,7 @@ Grupos:
   codecs            códecs con pérdida: MP3, Opus, AAC y Vorbis a varias calidades
   reconstrucciones  lo que se recupera EXACTO: MP3 + ficha FLOW, y el WAV regenerado desde su MP3 fuente
   volumen           subir el volumen: la subida exacta, el limitador del FLOW nuevo y el normalizador de ffmpeg
+  espacial          la misma música colocada en el espacio: estéreo compatible, para audífonos y con la cabeza girada
   entender          lo que cada MP3 tiró, hecho sonido, y la fórmula aplicada a la copia (ruido)
 
 Uso:  python preparar_sala.py
@@ -39,6 +40,7 @@ CAJA_S = Path(r"D:\antigravity-trabajo\apuesta-reconstruccion\G-S\material")   #
 FLOW = Path(os.environ.get("FLOW_PY", str(Path(__file__).resolve().parents[2] / "musica-flow" / "reproductor" / "codec" / "flow.py")))
 CAJA_V = Path(r"D:\antigravity-trabajo\apuesta-volumen\G-JUEZ")                    # audios de la apuesta del volumen
 AUDITORIA_V = AQUI.parents[1] / "volumen" / "lado-claude" / "auditoria-volumen.json"   # lo que pesa cada forma, ya auditado
+PROTO_4D = Path(r"D:\antigravity-trabajo\apuesta-4d\JUEZ\material\oculta\prototipo")       # audios de la apuesta 4D
 
 HZ, CANALES, TRAMAS = 48000, 2, 720000
 INICIO = 101 * HZ          # segundos 101 a 116 de la pista 04
@@ -240,6 +242,32 @@ def main():
     else:
         print("  AVISO: no encontré la caja de la apuesta del volumen; ese grupo no se arma.")
 
+    # ------------------------------------------------------------- sonido espacial
+    # Salen de las cajas de la apuesta 4D (se auditaron aparte). No son los mismos números que el original:
+    # es la misma música colocada en el espacio. Se igualan en volumen al original para comparar el
+    # carácter del sonido y no qué tan fuerte suena.
+    if PROTO_4D.is_dir():
+        espaciales = [
+            ("esp-base", "estereo_normal_4d.wav", "Estéreo compatible", "en cualquier equipo",
+             "Lo que suena en un reproductor normal: la mezcla estéreo que acompaña al campo de 4 canales. Junto con su ficha, "
+             "el campo completo regresa exacto, número por número."),
+            ("esp-audifonos", "binaural_3dt_d2.wav", "Espacial para audífonos", "con audífonos",
+             "El campo de 4 canales convertido a dos oídos con un modelo sencillo de cabeza. Un halo da una vuelta completa en los "
+             "15 segundos y hay una capa de sonido arriba. Es un efecto calculado: nadie ha comprobado todavía que se perciba así."),
+            ("esp-girado", "render_rotado_90deg.wav", "Espacial, con la cabeza girada", "con audífonos",
+             "El mismo campo, como si giraras la cabeza 90 grados y miraras 30 grados hacia arriba. Esto solo se puede calcular "
+             "teniendo el campo de 4 canales; con el estéreo solo, no."),
+        ]
+        for ident, archivo, nombre, dato, nota in espaciales:
+            with wave.open(str(PROTO_4D / archivo), "rb") as wv:
+                enteros = np.frombuffer(wv.readframes(wv.getnframes()), dtype="<i2").reshape(-1, CANALES)
+            assert len(enteros) == TRAMAS, "el audio espacial no mide lo mismo que el tramo"
+            versiones.append(dict(id=ident, grupo="espacial", nombre=nombre, exacta=False, igualar=True, dato=dato, nota=nota,
+                                  formato="f32", datos=(enteros / 32768.0).astype(np.float32)))
+            print(f"  {nombre}: pico {int(np.abs(enteros.astype(np.int32)).max())} de 32767")
+    else:
+        print("  AVISO: no encontré la caja de la apuesta 4D; el grupo espacial no se arma.")
+
     # ------------------------------------------------- para entender qué se pierde
     for kbps in (64, 128):
         d = (ref.astype(np.float64) - abiertos[f"mp3-{kbps}"].astype(np.float64)).astype(np.float32)
@@ -274,8 +302,12 @@ def main():
             v["compensacion_db"] = round(v.get("compensacion_db", 0.0) - dif, 2)
             dif = 0.0
         v["sonoridad_dif_lu"] = round(dif, 2)
+        coma = lambda n: f"{n:.1f}".replace(".", ",")             # noqa: E731  en español el decimal va con coma
+        if v["grupo"] == "espacial" and v.get("compensacion_db"):
+            c = v["compensacion_db"]
+            v["nota"] += f" Se le {'subieron' if c > 0 else 'bajaron'} {coma(abs(c))} dB para igualar el volumen."
+            print(f"  {v['nombre']}: {c:+.2f} dB para igualar")
         if v["grupo"] == "volumen":                               # el letrero corto de cada tecla de este grupo
-            coma = lambda n: f"{n:.1f}".replace(".", ",")         # noqa: E731  en español el decimal va con coma
             if v.get("igualar"):
                 v["dato"] = "igualado al original"
                 v["nota"] += f" Se bajó {coma(abs(v.get('compensacion_db', 0.0)))} dB."

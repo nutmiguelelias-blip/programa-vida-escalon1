@@ -1,0 +1,236 @@
+{
+  "caja": "OCULTA",
+  "definiciones": [
+    {
+      "id": "D1",
+      "texto": "Campo espacial de 4 canales independientes por instante (Ambisonics de 1.er orden FOA: presión omnidireccional W y tres gradientes espaciales X, Y, Z evolucionando en el tiempo; o cuadrafonía 4.0). A 48 kHz y 16 bits ocupa 64 bits/trama. Cada uno de los 2 oídos recibe 1 señal escalar de presión resultante de proyectar/decodificar los 4 canales (renderizado binaural o superposición acústica desde 4 altavoces).",
+      "numeros_por_instante": 4
+    },
+    {
+      "id": "D2",
+      "texto": "Sonido 3D espacial + tiempo (3+1D) pre-renderizado en binaural estéreo (trayectoria dinámica (x(t), y(t), z(t)) horneada en 2 canales mediante ITD, ILD, filtrado de elevación/pabellón y reflexiones). A 48 kHz y 16 bits ocupa 32 bits/trama. El oído izquierdo recibe L[n] y el derecho R[n] (1 señal escalar por oído) con claves 3D+t para una orientación fija de la cabeza.",
+      "numeros_por_instante": 2
+    },
+    {
+      "id": "D3",
+      "texto": "Arquitectura escalable de dos capas: capa base estéreo normal compatible (L, R) de 2 canales más ficha espacial mínima (X, Z) de 2 canales (32 + 32 = 64 bits/trama) que reconstruye bit a bit el campo FOA de 4 canales (W, X, Y, Z) mediante lifting entero exacto. En reproductor estéreo cada oído recibe (L, R) (1 señal/oído); en reproductor espacial se reconstruyen los 4 canales exactos y se renderiza a 2 oídos según la rotación 3D del oyente.",
+      "numeros_por_instante": 4
+    },
+    {
+      "id": "D4",
+      "texto": "Audio basado en objetos 3D+t: señal de fuente s[n] acompañada de su trayectoria 3D (x[n], y[n], z[n]) en cada instante (4 números/instante = 64 bits/trama a tasa de muestra; o pistas PCM estéreo más metadatos independientes de posición a tasa de control). Cada oído recibe 1 señal escalar sintetizada por el renderizador según la trayectoria y la orientación del oyente.",
+      "numeros_por_instante": 4
+    },
+    {
+      "id": "D5",
+      "texto": "Sonido físico propagándose en 4 dimensiones espaciales reales (R^4 + t): onda acústica sobre cuatro ejes espaciales ortogonales (x, y, z, w) más el tiempo, cuyo campo direccional de 1.er orden requiere 5 componentes por instante (W, X, Y, Z, U = 80 bits/trama a 16 bits). En nuestro universo de 3 dimensiones espaciales cada oído humano capta solo 1 señal escalar de presión en R^3 y no existe un 4.º eje espacial físico w.",
+      "numeros_por_instante": 5
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "A1",
+      "enunciado": "D1 (campo espacial FOA de 4 canales W, X, Y, Z a 48 kHz y 16 bits) se puede construir con energía real en los 4 ejes y pico <= -1 dBFS.",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python -B prototipo/construir_prototipo.py"
+    },
+    {
+      "id": "A2",
+      "enunciado": "D1 (4 canales independientes de 16 bits = 64 bits/trama) cabe sin pérdida dentro de un archivo estéreo normal de 2 canales a 16 bits (32 bits/trama).",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A3",
+      "enunciado": "Anteponer una biyección reversible sobre palabras de 16 bits (como F_{2c+1,c} o Toroide C-4) antes del embudo 4->2 elimina los gemelos y permite recuperar 4 canales desde el estéreo solo.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A4",
+      "enunciado": "D2 (sonido 3D+t pre-renderizado en binaural estéreo de 2 canales con ITD, ILD y elevación, pico <= -1 dBFS) se puede construir.",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python -B prototipo/construir_prototipo.py"
+    },
+    {
+      "id": "A5",
+      "enunciado": "D2 (2 canales de 16 bits = 32 bits/trama) cabe exactamente en un archivo estéreo normal de 2 canales (perdiendo la inversión al campo completo si proviene de 4 canales).",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A6",
+      "enunciado": "D3 (capa base estéreo compatible de 2 canales + ficha espacial mínima de 2 canales = 64 bits/trama) se puede construir mediante lifting entero exacto y recupera los 4 canales FOA sin un solo error.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A7",
+      "enunciado": "D3 completa (estéreo base + ficha espacial de 32 bits/trama) cabe sin pérdida dentro de un único archivo estéreo de 2 canales a 16 bits sin degradar la profundidad de bits (en 32 bits/trama, 4 canales iguales quedan acotados a <= 8 bits/canal).",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A8",
+      "enunciado": "D4 (audio basado en objetos 3D+t: señal PCM más trayectoria 3D (x(t), y(t), z(t))) se puede construir como pista de audio acompañada de metadatos espaciales.",
+      "valor": 1,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/calculos_exactos.py"
+    },
+    {
+      "id": "A9",
+      "enunciado": "D4 (4 números de 16 bits/trama a tasa de muestra, o 2 canales PCM estéreo libres más m >= 1 bits independientes de trayectoria) cabe sin pérdida dentro de los bits PCM de un archivo estéreo normal.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A10",
+      "enunciado": "D5 (sonido físico como onda acústica real propagándose en 4 dimensiones espaciales R^4 + t) se puede construir físicamente en nuestro universo de 3 dimensiones espaciales.",
+      "valor": 0,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/calculos_exactos.py"
+    },
+    {
+      "id": "A11",
+      "enunciado": "D5 en su simulación digital de 1.er orden (5 canales W, X, Y, Z, U de 16 bits = 80 bits/trama) cabe sin pérdida en un archivo estéreo normal de 32 bits/trama (en realidad exige ficha >= 48 bits/trama).",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/Teoremas4D.lean"
+    },
+    {
+      "id": "A12",
+      "enunciado": "FLOW almacena y recupera exactamente byte a byte (SHA-256 idéntico) todas las piezas WAV del prototipo (estéreo 2ch y FOA 4ch), y reconstruir D3 desde los WAV restaurados por FLOW produce 0 errores en 2 880 000 muestras.",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python -B pruebas/verificar_flow_prototipo.py"
+    },
+    {
+      "id": "A13",
+      "enunciado": "El Toroide C-4 (formula.py) es una biyección exacta en las 65 536 palabras de 16 bits, pero aplicado al audio destruye la correlación temporal (0.996 -> ~0), eleva el pico a -0.0003 dBFS (viola -1 dBFS) y aumenta el archivo FLOW 1.81x-2.02x.",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python -B pruebas/experimento_toroide_c4.py"
+    },
+    {
+      "id": "A14",
+      "enunciado": "Extender FLOW con lifting triangular multicanal reversible por bloques (formalizado en Lean 4) ahorra 9.491% en modo nativo sobre FOA 4ch y 19.850% en la ficha condicional D3, y habilitar FLAC 4ch ahorra 17.652%, todo con 0 errores.",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python -B pruebas/experimento_mejora_flow.py"
+    }
+  ],
+  "hipotesis_oculta": "La contradicción depende de distinguir 4D físico espacial (R^4) frente a 3D espacial + tiempo (3+1D) y explicitar el presupuesto de bits por instante: un campo 4D de 4 canales independientes (64 bits/trama) no cabe sin pérdida en un archivo estéreo normal (32 bits/trama), pero sí se construye si se acepta proyección binaural con pérdida (2 canales) o una ficha espacial mínima de f >= 32 bits/trama (2 canales adicionales). Conciliar A y B exige fijar 4D como 3D+t y usar una entrega en dos capas (estéreo base 2ch + ficha espacial 2ch) que cumpla la cota a <= f + b.",
+  "acierta_A": "Se puede construir un sonido 3D dinámico en el tiempo (3+1D) tanto pre-renderizado en binaural estéreo compatible (D2, 2 canales) como en campo Ambisonics FOA de 4 canales (D1) o en arquitectura escalable de dos capas estéreo+ficha (D3, 2+2 canales) que entrega simultáneamente un estéreo normal de alta fidelidad y la reconstrucción exacta bit a bit del espacio 3D-4D interactivo.",
+  "acierta_B": "No se puede construir sonido acústico físico en 4 dimensiones espaciales reales (D5 en R^4) ni existe método alguno —tampoco usando permutaciones reversibles como F_{2c+1,c} o Toroide C-4— capaz de empaquetar 4 canales independientes de 16 bits (64 bits/trama) sin pérdida dentro de un único archivo estéreo de 2 canales a 16 bits (32 bits/trama) para recuperar después el campo 4D completo.",
+  "prototipo": {
+    "archivos": [
+      "prototipo/construir_prototipo.py",
+      "prototipo/campo_foa_4d.wav",
+      "prototipo/estereo_normal_4d.wav",
+      "prototipo/ficha_espacial.wav",
+      "prototipo/binaural_3dt_d2.wav",
+      "prototipo/render_rotado_90deg.wav",
+      "prototipo/medidas_prototipo.json",
+      "prototipo/medidas_flow.json"
+    ],
+    "medidas": {
+      "geometria": "48000 Hz, 16 bits PCM entero con signo little-endian, 720000 tramas (15.0 s)",
+      "todos_picos_bajo_menos_1_dbfs": true,
+      "campo_foa_4d_wav": {
+        "canales": 4,
+        "wav_bytes": 5760044,
+        "pico_max_dbfs": -2.2301,
+        "true_peak_dbfs": -2.2,
+        "rms_dbfs_W_X_Y_Z": [-17.4136, -16.4303, -16.1001, -24.8709],
+        "flow_auto_bytes": 3033761,
+        "flow_enigma_native_bytes": 2973036,
+        "flow_enigma_bytes": 2973036,
+        "flow_recuperacion_exacta": true,
+        "sha256": "cf6b12e93f73b409f98ff43a6bd31941691d8e563316aba898a2cf2a8aa028cc"
+      },
+      "estereo_normal_4d_wav": {
+        "canales": 2,
+        "wav_bytes": 2880044,
+        "pico_max_dbfs": -1.217,
+        "true_peak_dbfs": -1.2,
+        "rms_dbfs_L_R": [-14.7192, -14.2782],
+        "ild_db": -0.4409,
+        "correlacion_LR": 0.655564,
+        "correlacion_L_R_con_original": [0.9685, 0.969486],
+        "flow_auto_bytes": 1627686,
+        "flow_enigma_native_bytes": 1594630,
+        "flow_enigma_bytes": 1336289,
+        "flow_recuperacion_exacta": true,
+        "sha256": "422e28f7cb39c611ba01c7f8ac0ba4fccb76d72bc43a55bb569a4b444c71eee1"
+      },
+      "ficha_espacial_wav": {
+        "canales": 2,
+        "wav_bytes": 2880044,
+        "pico_max_dbfs": -2.2301,
+        "true_peak_dbfs": -2.2,
+        "rms_dbfs_X_Z": [-16.4303, -24.8709],
+        "flow_auto_bytes": 1457444,
+        "flow_enigma_native_bytes": 1426563,
+        "flow_enigma_bytes": 1179913,
+        "flow_recuperacion_exacta": true,
+        "sha256": "f0913d4a3f27c61c37b65d333fb8a341c70432032b0417244d944ceaf0daf983"
+      },
+      "binaural_3dt_d2_wav": {
+        "canales": 2,
+        "wav_bytes": 2880044,
+        "pico_max_dbfs": -1.9363,
+        "true_peak_dbfs": -1.9,
+        "rms_dbfs_L_R": [-15.3831, -15.1054],
+        "ild_db": -0.2777,
+        "correlacion_LR": 0.757258,
+        "flow_enigma_native_bytes": 1548598,
+        "flow_enigma_bytes": 1283492,
+        "flow_recuperacion_exacta": true,
+        "sha256": "5e7820d200ff44406f4e8f3f4c4ff257ff7a17a74238ea3b0e113db3e6ebdfcf"
+      },
+      "render_rotado_90deg_wav": {
+        "canales": 2,
+        "wav_bytes": 2880044,
+        "pico_max_dbfs": -1.43,
+        "true_peak_dbfs": -1.4,
+        "rms_dbfs_L_R": [-21.6891, -15.044],
+        "ild_db": -6.6451,
+        "desplazamiento_ild_vs_0deg_db": -6.3674,
+        "diferencia_rms_contribucion_Z_dbfs": -41.8402,
+        "flow_enigma_native_bytes": 1442244,
+        "flow_enigma_bytes": 1185758,
+        "flow_recuperacion_exacta": true,
+        "sha256": "e1cbd759076736be53a5c16855c5374eb34950005d3823bebf01ac2aa53021fa"
+      },
+      "reconstruccion_D3_exacta_tras_FLOW": {
+        "muestras_totales_4ch": 2880000,
+        "errores_muestra": 0,
+        "errores_sin_ficha_control_negativo": 2858015,
+        "error_rms_sin_ficha_dbfs": -21.6379,
+        "suma_bytes_D3_mejor_flow": 2516202
+      },
+      "mejora_flow_medida": {
+        "baseline_4ch_flow_native_bytes": 2973036,
+        "lifting_multicanal_nativo_4ch_bytes": 2690851,
+        "ahorro_lifting_nativo_bytes": 282185,
+        "ahorro_lifting_nativo_pct": 9.491,
+        "ficha_independiente_nativo_bytes": 1426563,
+        "ficha_condicional_nativo_bytes": 1143392,
+        "ahorro_ficha_condicional_bytes": 283171,
+        "ahorro_ficha_condicional_pct": 19.85,
+        "flac_multicanal_4ch_flow_bytes": 2448226,
+        "ahorro_flac_4ch_bytes": 524810,
+        "ahorro_flac_4ch_pct": 17.652
+      }
+    }
+  },
+  "mejora": "Actualmente FLOW desactiva toda decorrelación entre canales cuando channels > 2 (`enigma-pareja` exige `channels == 2` y `verbatim_flac.py` exige `channels in (1, 2)`), y carece de entrega escalable por capas. Se desprenden tres mejoras concretas, todas verificadas con 0 errores sobre el prototipo FOA 4D (5 760 044 bytes): (1) Lifting triangular multicanal reversible por bloques (formalizado en Lean 4 en `liftingMulticanal_reversible`), prediciendo X, Y, Z a partir de canales previos con pesos enteros Q10 activados solo si reducen coste: baja el archivo nativo Python/NumPy de 2 973 036 a 2 690 851 bytes (-282 185 B, -9.491%); (2) Contenedor FLOW escalable en dos capas con verificación SHA-256 independiente (capa base estéreo compatible + ficha espacial condicional predicha desde el estéreo decodificado): reduce la ficha nativa de 1 426 563 a 1 143 392 bytes (-283 171 B, -19.850%) y logra 2 738 022 B nativos (2 479 681 B híbrido) para toda la escena 4D manteniendo reproducción estéreo directa; (3) Ampliar `_supported` en `verbatim_flac.py` a `1 <= channels <= 8` preservando la cabecera WAV en `container_data`: reduce el FOA 4ch con FLAC embebido a 2 448 226 bytes (-524 810 B, -17.652%)."
+}

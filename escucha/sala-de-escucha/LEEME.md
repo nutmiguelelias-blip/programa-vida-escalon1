@@ -18,6 +18,7 @@ El panel de vista previa de la app de Claude no reproduce sonido. Ábrela con do
 | Códecs diferentes | MP3, Opus, AAC y Vorbis a varias calidades. Cada tecla dice cuánto pesa el tramo. |
 | Reconstrucciones con FLOW | El MP3 de 64 kbps más su ficha FLOW, y el tramo regenerado desde el MP3 fuente de la pista. Los dos devuelven el original exacto. |
 | Subir el volumen | La subida exacta (+0,74 dB), el limitador del FLOW nuevo (+2,3 LU) y el normalizador de ffmpeg para comparar. Aquí el volumen no se iguala: es lo que cambia. Cada limitador trae además una copia «al mismo volumen». |
+| Sonido espacial | La misma música colocada en el espacio: el estéreo compatible, la versión para audífonos y la misma escena con la cabeza girada. Van al mismo volumen que el original. |
 | Para entender qué se pierde | Lo que tiró cada MP3, hecho sonido, y la fórmula aplicada directo a la copia (sale ruido; va bajado 24 dB). |
 
 Las versiones exactas se comprueban dos veces: al prepararlas, con su huella, y en tu navegador, que cuenta cuántos números difieren del original. Debe decir «ninguno».
@@ -45,7 +46,7 @@ La ficha casi no ahorra frente a guardar el original directo. Es lo esperado: lo
 - La columna «Lo que cambió» no es una nota de calidad. Opus, AAC y Vorbis rellenan los agudos con sonido parecido al original; al oído funciona, pero los números cambian más que en MP3.
 - El «Original» de esta pista ya venía de un MP3 de 128 kbps. Por eso las copias de 128 kbps o más cambian poco.
 - En el grupo del volumen, lo más fuerte casi siempre parece mejor aunque no lo sea. Para saber si un limitador ensució el sonido, compara el original contra su tecla «al mismo volumen».
-- Las versiones de sonido espacial (3D y 4D) todavía no están: esa apuesta sigue sin fallo.
+- Las versiones de sonido espacial son un efecto calculado con un modelo sencillo de cabeza. Nadie ha comprobado todavía que se perciban como espacio.
 
 ## Volver a generarla
 
@@ -53,4 +54,4 @@ La ficha casi no ahorra frente a guardar el original directo. Es lo esperado: lo
 python preparar_sala.py
 ```
 
-Tarda unos cuatro minutos y deja unos 155 MB en la carpeta `datos`. El grupo del volumen necesita la caja de esa apuesta; si no la encuentra, avisa y arma lo demás.
+Tarda unos cuatro minutos y deja unos 180 MB en la carpeta `datos`. Los grupos del volumen y del sonido espacial necesitan las cajas de esas apuestas; si no las encuentra, avisa y arma lo demás.

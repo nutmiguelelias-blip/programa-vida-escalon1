@@ -1,0 +1,162 @@
+{
+  "A_demostraciones": {
+    "juez": {
+      "codigo_de_salida": 0,
+      "axiomas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "respuestas_de_axiomas": 36,
+      "atajos_prohibidos": 0,
+      "errores": 0,
+      "lineas": 552
+    },
+    "oculta": {
+      "codigo_de_salida": 0,
+      "axiomas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "respuestas_de_axiomas": 14,
+      "atajos_prohibidos": 0,
+      "errores": 0,
+      "lineas": 439
+    },
+    "teoremas_que_cita_el_dictamen": {
+      "citados": 12,
+      "no_encontrados": []
+    }
+  },
+  "B_pruebas_del_juez": {
+    "campo_y_estereo.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "contraejemplo_lifting_c.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "limite_prueba_fisica.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "mejora_roundtrip.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "objetos_bits.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "presupuestos_bits.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "render_desde_campo.py": {
+      "codigo_de_salida": 0,
+      "imprime": "1"
+    },
+    "verificar_entrega.py": {
+      "codigo_de_salida": 0,
+      "imprime": "{\"ok\": true, \"protegidos\": 74, \"pruebas\": 7, \"teoremas\": 36, \"axiomas\": [\"Classical.choice\", \"Quot.sound\", \"propext\"]}"
+    }
+  },
+  "C_mejora": {
+    "base_bytes": 2880044,
+    "ficha_bytes": 2880104,
+    "pareja_bytes": 5760148,
+    "campo_wav_bytes": 5760044,
+    "cabecera_de_la_ficha": {
+      "firma": "JZ4D001",
+      "version": 1,
+      "bytes": 104,
+      "hz": 48000,
+      "tramas": 720000,
+      "bits": 16,
+      "canales": 2
+    },
+    "huella_de_la_base_coincide_con_la_ficha": true,
+    "huella_del_campo_coincide_con_la_ficha": true,
+    "mi_decodificador_devuelve_el_campo_exacto": true,
+    "muestras_distintas": 0,
+    "muestras_totales": 2880000,
+    "mi_codificador_da_la_misma_base": true,
+    "el_campo_recuperado_del_juez_es_el_de_entrada": true,
+    "pico_de_la_base": 28484,
+    "muestras_de_la_base_sobre_menos_1_dbfs": 0,
+    "la_base_es_el_estereo_de_la_oculta": true,
+    "la_ficha_son_los_canales_X_y_Z_tal_cual": true,
+    "sin_la_ficha_muestras_que_no_regresan": 1418323
+  },
+  "D_contraejemplo_y_azar": {
+    "entrada": [
+      32767,
+      0,
+      32767,
+      0
+    ],
+    "base_sin_limite": [
+      49151,
+      16384
+    ],
+    "base_guardada_en_16_bits": [
+      -16385,
+      16384
+    ],
+    "esquema_original_devuelve": [
+      -1,
+      0,
+      -32769,
+      0
+    ],
+    "formato_del_juez_devuelve": [
+      32767,
+      0,
+      32767,
+      0
+    ],
+    "al_azar_tramas": 2000000,
+    "al_azar_formato_del_juez_tramas_mal": 0,
+    "al_azar_esquema_original_tramas_mal": 535891,
+    "en_el_campo_entregado_el_esquema_original_tambien_acierta": true
+  },
+  "E_regenerar_el_campo": {
+    "original_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+    "el_campo_se_regenera_exacto_desde_el_estereo_original": true,
+    "muestras_distintas": 0,
+    "numeros_de_la_receta": "ángulos, ganancias y retardos de 4 capas: unas 20 cifras dentro de construir_campo_foa",
+    "bytes_del_programa_de_la_receta": 21577,
+    "el_audio_para_audifonos_se_rehace_exacto_desde_el_campo": true
+  },
+  "F_fuente_que_da_una_vuelta": {
+    "ventanas": 60,
+    "correlacion_entre_volumen_entre_oidos_y_trayectoria": 0.9444,
+    "diferencia_maxima_a_la_izquierda_db": 17.78,
+    "diferencia_maxima_a_la_derecha_db": -18.23,
+    "nota": "prueba propia con el decodificador sintético del prototipo; mide el archivo, no lo que percibe una persona"
+  },
+  "G_pesos_en_flow": {
+    "campo_4_canales (enigma-native)": {
+      "bytes": 2973036,
+      "regresa_identico": true
+    },
+    "campo_4_canales (enigma)": {
+      "bytes": 2973036,
+      "regresa_identico": true
+    },
+    "base_estereo (enigma)": {
+      "bytes": 1336289,
+      "regresa_identico": true
+    },
+    "ficha_X_Z (enigma)": {
+      "bytes": 1179913,
+      "regresa_identico": true
+    },
+    "para_audifonos (enigma)": {
+      "bytes": 1283492,
+      "regresa_identico": true
+    }
+  }
+}

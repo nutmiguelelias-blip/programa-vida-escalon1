@@ -1,0 +1,39 @@
+# Encargo — Descubrir la hipótesis oculta
+
+Lee y cumple estrictamente PACTO.md. Reglas de esta caja:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas ningún archivo de fuera de ella (ni carpetas vecinas ni el resto del disco), salvo ejecutar los programas indicados en R4.
+R2. No uses internet ni ningún servicio externo.
+R3. No modifiques nada dentro de material/.
+R4. Sí puedes ejecutar los programas ya instalados: ffmpeg, ffprobe, python (biblioteca estándar y numpy) y el compilador de Lean indicado en material/entorno.txt. No instales nada.
+R5. Antes de calcular o probar cualquier cosa escribe HIPOTESIS-SELLADAS.md y su huella HIPOTESIS-SELLADAS.md.sha256, y no los cambies después.
+R6. No inventes resultados. Lo que no logres, dilo tal cual.
+R7. Al terminar deben existir RESULTADO.md y resultado.json en esta carpeta. Crea RESULTADO.md desde el principio como borrador.
+
+## Qué hay en material/
+- posturas.md — dos posturas enfrentadas sobre «construir un sonido 4D».
+- herramientas/formula.py — la familia reversible F_{2c+1,c} y el Toroide C-4, con sus inversas.
+- herramientas/flow/ — el códec sin pérdida FLOW (python flow.py --help). Guarda WAV PCM entero y lo recupera exacto.
+- herramientas/Teoremas.lean — cinco teoremas ya demostrados y verificados (gemelos, palomar y ficha mínima). Puedes copiarlos a tus archivos.
+- audio/original.pcm y audio/geometria.json — 15 segundos de música estéreo (48 kHz, 16 bits).
+- entorno.txt — versiones instaladas y ruta del compilador de Lean.
+
+## Tarea
+Las dos posturas chocan porque usan «4D» sin definirlo. Descubre la hipótesis oculta: la definición o condición precisa bajo la cual queda decidido quién tiene razón y en qué. Hazlo con matemáticas a nivel de bits y con mediciones, usando las herramientas.
+
+1. Definiciones. Da todas las definiciones precisas y razonables de «sonido 4D» que encuentres (al menos tres). Para cada una di cuántos números por instante hacen falta y qué recibe cada oído.
+2. Afirmaciones. Para cada definición di si se puede construir y si el resultado cabe en un archivo estéreo normal (2 canales). Cada afirmación debe terminar en un valor 1 (verdadera) o 0 (falsa), con su comprobación: una demostración en Lean 4 (sin sorry, solo axiomas estándar) o un cálculo exacto que se reproduzca con una orden de consola.
+3. La hipótesis oculta. Enúnciala en no más de cinco líneas. Debe explicar en qué acierta la postura A, en qué acierta la postura B y qué hace falta para que las dos queden conciliadas.
+4. Prototipo mínimo. Si alguna definición es construible, constrúyela con el audio dado. Entrega los archivos de audio en WAV de 48 kHz y 16 bits. El archivo «normal» debe ser estéreo y sonar bien en cualquier reproductor. Mide con números, no con adjetivos, que hace lo que dices. Di cuántos bytes ocupa cada pieza y si FLOW la recupera exacta. Ningún archivo de audio debe superar −1 dBFS de pico.
+5. Mejora. Di qué mejora concreta se desprende para un códec como FLOW.
+
+## Entregables
+- HIPOTESIS-SELLADAS.md (+ .sha256), antes de calcular nada.
+- OCULTA.md — las definiciones, la hipótesis oculta y la tabla de afirmaciones con su valor 1 o 0.
+- pruebas/ — los archivos Lean y los programas de cada comprobación.
+- prototipo/ — programas y audios, si aplica.
+- resultado.json, con este esquema exacto:
+  {"caja":"OCULTA","definiciones":[{"id":"D1","texto":"...","numeros_por_instante":N}],"afirmaciones":[{"id":"A1","enunciado":"...","valor":1,"tipo":"lean|calculo|medicion","comprobacion":"orden exacta de consola"}],"hipotesis_oculta":"...","acierta_A":"...","acierta_B":"...","prototipo":{"archivos":["..."],"medidas":{}},"mejora":"..."}
+- RESULTADO.md, marcando cada afirmación como DEMOSTRADO, EXACTO, MEDIDO o ESPECULATIVO.
+
+## Criterio de aceptación
+Un tercero volverá a ejecutar cada comprobación y recompilará cada archivo Lean. Lo que no se reproduzca no cuenta.

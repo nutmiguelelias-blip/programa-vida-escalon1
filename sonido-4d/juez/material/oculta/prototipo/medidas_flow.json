@@ -1,0 +1,405 @@
+{
+  "archivos": {
+    "campo_foa_4d.wav": {
+      "wav_bytes": 5760044,
+      "wav_sha256": "cf6b12e93f73b409f98ff43a6bd31941691d8e563316aba898a2cf2a8aa028cc",
+      "mejor_modo": "enigma-native",
+      "mejor_flow_bytes": 2973036,
+      "mejor_ratio": 0.5161,
+      "recuperacion_exacta_byte_a_byte": true,
+      "modos": {
+        "auto": {
+          "flow_archivo": "prototipo/archivos_flow/campo_foa_4d.auto.flow",
+          "flow_bytes": 3033761,
+          "ratio_sobre_wav": 0.5267,
+          "storage": "pcm",
+          "channel_methods": [
+            "block_rice",
+            "block_rice",
+            "block_rice",
+            "block_rice"
+          ],
+          "enigma": null,
+          "verificado_sha256_exacto": true
+        },
+        "enigma-native": {
+          "flow_archivo": "prototipo/archivos_flow/campo_foa_4d.enigma-native.flow",
+          "flow_bytes": 2973036,
+          "ratio_sobre_wav": 0.5161,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands",
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 2973036,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands",
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma": {
+          "flow_archivo": "prototipo/archivos_flow/campo_foa_4d.enigma.flow",
+          "flow_bytes": 2973036,
+          "ratio_sobre_wav": 0.5161,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands",
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 2973036,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands",
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma-pareja": {
+          "flow_archivo": "prototipo/archivos_flow/campo_foa_4d.enigma-pareja.flow",
+          "flow_bytes": 2973036,
+          "ratio_sobre_wav": 0.5161,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands",
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 2973036,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands",
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        }
+      }
+    },
+    "estereo_normal_4d.wav": {
+      "wav_bytes": 2880044,
+      "wav_sha256": "422e28f7cb39c611ba01c7f8ac0ba4fccb76d72bc43a55bb569a4b444c71eee1",
+      "mejor_modo": "enigma",
+      "mejor_flow_bytes": 1336289,
+      "mejor_ratio": 0.464,
+      "recuperacion_exacta_byte_a_byte": true,
+      "modos": {
+        "auto": {
+          "flow_archivo": "prototipo/archivos_flow/estereo_normal_4d.auto.flow",
+          "flow_bytes": 1627686,
+          "ratio_sobre_wav": 0.5652,
+          "storage": "pcm",
+          "channel_methods": [
+            "block_rice",
+            "block_rice"
+          ],
+          "enigma": null,
+          "verificado_sha256_exacto": true
+        },
+        "enigma-native": {
+          "flow_archivo": "prototipo/archivos_flow/estereo_normal_4d.enigma-native.flow",
+          "flow_bytes": 1594630,
+          "ratio_sobre_wav": 0.5537,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 1594630,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma": {
+          "flow_archivo": "prototipo/archivos_flow/estereo_normal_4d.enigma.flow",
+          "flow_bytes": 1336289,
+          "ratio_sobre_wav": 0.464,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1594630,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1336289
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma-pareja": {
+          "flow_archivo": "prototipo/archivos_flow/estereo_normal_4d.enigma-pareja.flow",
+          "flow_bytes": 1336289,
+          "ratio_sobre_wav": 0.464,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1594630,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1336289,
+            "separate_bytes": 1594630,
+            "left_difference_bytes": 1599808
+          },
+          "verificado_sha256_exacto": true
+        }
+      }
+    },
+    "ficha_espacial.wav": {
+      "wav_bytes": 2880044,
+      "wav_sha256": "f0913d4a3f27c61c37b65d333fb8a341c70432032b0417244d944ceaf0daf983",
+      "mejor_modo": "enigma",
+      "mejor_flow_bytes": 1179913,
+      "mejor_ratio": 0.4097,
+      "recuperacion_exacta_byte_a_byte": true,
+      "modos": {
+        "auto": {
+          "flow_archivo": "prototipo/archivos_flow/ficha_espacial.auto.flow",
+          "flow_bytes": 1457444,
+          "ratio_sobre_wav": 0.506,
+          "storage": "pcm",
+          "channel_methods": [
+            "block_rice",
+            "block_rice"
+          ],
+          "enigma": null,
+          "verificado_sha256_exacto": true
+        },
+        "enigma-native": {
+          "flow_archivo": "prototipo/archivos_flow/ficha_espacial.enigma-native.flow",
+          "flow_bytes": 1426563,
+          "ratio_sobre_wav": 0.4953,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 1426563,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma": {
+          "flow_archivo": "prototipo/archivos_flow/ficha_espacial.enigma.flow",
+          "flow_bytes": 1179913,
+          "ratio_sobre_wav": 0.4097,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1426563,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1179913
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma-pareja": {
+          "flow_archivo": "prototipo/archivos_flow/ficha_espacial.enigma-pareja.flow",
+          "flow_bytes": 1179913,
+          "ratio_sobre_wav": 0.4097,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1426563,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1179913,
+            "separate_bytes": 1426563,
+            "left_difference_bytes": 1527574
+          },
+          "verificado_sha256_exacto": true
+        }
+      }
+    },
+    "binaural_3dt_d2.wav": {
+      "wav_bytes": 2880044,
+      "wav_sha256": "5e7820d200ff44406f4e8f3f4c4ff257ff7a17a74238ea3b0e113db3e6ebdfcf",
+      "mejor_modo": "enigma",
+      "mejor_flow_bytes": 1283492,
+      "mejor_ratio": 0.4457,
+      "recuperacion_exacta_byte_a_byte": true,
+      "modos": {
+        "auto": {
+          "flow_archivo": "prototipo/archivos_flow/binaural_3dt_d2.auto.flow",
+          "flow_bytes": 1583456,
+          "ratio_sobre_wav": 0.5498,
+          "storage": "pcm",
+          "channel_methods": [
+            "block_rice",
+            "block_rice"
+          ],
+          "enigma": null,
+          "verificado_sha256_exacto": true
+        },
+        "enigma-native": {
+          "flow_archivo": "prototipo/archivos_flow/binaural_3dt_d2.enigma-native.flow",
+          "flow_bytes": 1548598,
+          "ratio_sobre_wav": 0.5377,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 1548598,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma": {
+          "flow_archivo": "prototipo/archivos_flow/binaural_3dt_d2.enigma.flow",
+          "flow_bytes": 1283492,
+          "ratio_sobre_wav": 0.4457,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1548598,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1283492
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma-pareja": {
+          "flow_archivo": "prototipo/archivos_flow/binaural_3dt_d2.enigma-pareja.flow",
+          "flow_bytes": 1283492,
+          "ratio_sobre_wav": 0.4457,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1548598,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1283492,
+            "separate_bytes": 1548598,
+            "left_difference_bytes": 1555222
+          },
+          "verificado_sha256_exacto": true
+        }
+      }
+    },
+    "render_rotado_90deg.wav": {
+      "wav_bytes": 2880044,
+      "wav_sha256": "e1cbd759076736be53a5c16855c5374eb34950005d3823bebf01ac2aa53021fa",
+      "mejor_modo": "enigma",
+      "mejor_flow_bytes": 1185758,
+      "mejor_ratio": 0.4117,
+      "recuperacion_exacta_byte_a_byte": true,
+      "modos": {
+        "auto": {
+          "flow_archivo": "prototipo/archivos_flow/render_rotado_90deg.auto.flow",
+          "flow_bytes": 1480732,
+          "ratio_sobre_wav": 0.5141,
+          "storage": "pcm",
+          "channel_methods": [
+            "block_rice",
+            "block_rice"
+          ],
+          "enigma": null,
+          "verificado_sha256_exacto": true
+        },
+        "enigma-native": {
+          "flow_archivo": "prototipo/archivos_flow/render_rotado_90deg.enigma-native.flow",
+          "flow_bytes": 1442244,
+          "ratio_sobre_wav": 0.5008,
+          "storage": "pcm",
+          "channel_methods": [
+            "enigma_bands",
+            "enigma_bands"
+          ],
+          "enigma": {
+            "native_wav_archive_bytes": 1442244,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": null
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma": {
+          "flow_archivo": "prototipo/archivos_flow/render_rotado_90deg.enigma.flow",
+          "flow_bytes": 1185758,
+          "ratio_sobre_wav": 0.4117,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1442244,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1185758
+          },
+          "verificado_sha256_exacto": true
+        },
+        "enigma-pareja": {
+          "flow_archivo": "prototipo/archivos_flow/render_rotado_90deg.enigma-pareja.flow",
+          "flow_bytes": 1185758,
+          "ratio_sobre_wav": 0.4117,
+          "storage": "pcm_flac",
+          "channel_methods": [],
+          "enigma": {
+            "native_wav_archive_bytes": 1399851,
+            "native_channel_methods": [
+              "enigma_bands",
+              "enigma_bands"
+            ],
+            "flac_archive_bytes": 1185758,
+            "separate_bytes": 1442244,
+            "left_difference_bytes": 1399851
+          },
+          "verificado_sha256_exacto": true
+        }
+      }
+    }
+  },
+  "verificacion_end_to_end_D3_tras_FLOW": {
+    "errores_de_muestra_en_2880000": 0,
+    "exacto": true,
+    "suma_bytes_D3_wav_sin_comprimir": 5760088,
+    "suma_bytes_D3_mejor_flow": 2516202,
+    "suma_bytes_D3_flow_nativo": 3021193,
+    "bytes_D1_foa_4ch_mejor_flow": 2973036
+  }
+}

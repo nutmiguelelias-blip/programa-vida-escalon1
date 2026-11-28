@@ -81,3 +81,11 @@ f9557d99d7f9d7b7e8b2d10ea624b9bf5840d01c07227e2910e1adc0b317a760  sobre-semilla-
 # Fecha: 2026-11-28T12:38:34 | Origen: D:\antigravity-trabajo\apuesta-semilla\G-JUEZ | Archivos: 345
 # Causa de apertura: ninguna (sellado sin abrir)
 # APERTURA: [2026-11-28T12:38:34] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: semilla-G-JUEZ | Motivo: Auditoría formal con auditar_semilla.py: recompilación de Dictamen.lean, semillas comprobadas paso a paso con la fórmula, música real decodificada también con ffmpeg y códec nuevo usado desde la línea de comandos
+29e199302060c20d2cf09d2b9c6c0a7d7e209a36b6df8f5f815e9ff46fe9bb18  sobre-4d-G-OCULTA-20261128-1259.zip
+# Fecha: 2026-11-28T12:59:20 | Origen: D:\antigravity-trabajo\apuesta-4d\G-OCULTA | Archivos: 80
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:59:20] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: 4d-G-OCULTA | Motivo: Auditoría formal con auditar_4d.py: recompilación de Teoremas4D.lean y regeneración exacta del campo desde el estéreo original
+028aa0f2bb849ec4bf361d6a07031c0259e30d03a73b9b3fec9f61c223c68992  sobre-4d-JUEZ-20261128-1259.zip
+# Fecha: 2026-11-28T12:59:25 | Origen: D:\antigravity-trabajo\apuesta-4d\JUEZ | Archivos: 241
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:59:25] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: 4d-JUEZ | Motivo: Auditoría formal con auditar_4d.py: recompilación de Dictamen.lean, las siete pruebas del juez repetidas y la mejora abierta con un decodificador propio. Es el segundo lanzamiento del juez; el primero no trabajó (se quedó esperando la entrada estándar hasta el límite de tiempo)

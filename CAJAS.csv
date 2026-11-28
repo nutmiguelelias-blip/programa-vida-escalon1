@@ -23,3 +23,5 @@ reconstruccion juez,GPT-6 Astra Max (Codex),dictamen sobre pregunta neutral (jue
 volumen G-JUEZ,Gemini 4 Neon XHigh,juez y constructor: subir el volumen de forma limpia,entregada,64f548b2
 semilla C-NEGATIVA,GPT-6 Astra Max (Codex),alegato negativo: una semilla no reconstruye todo,entregada,5d6849e9
 semilla G-JUEZ,Gemini Neon modo orquestador,juez y armador: dictamen y reconstructor desde semilla,entregada,f9557d99
+4d G-OCULTA,Gemini 4 Neon XHigh,hipotesis oculta y prototipo de sonido espacial,entregada,29e19930
+4d JUEZ,GPT-6 Astra Ultra (Codex),dictamen en unos y ceros y mejora estereo mas ficha,entregada en el segundo lanzamiento,028aa0f2

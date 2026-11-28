@@ -1,0 +1,223 @@
+{
+  "caja": "JUEZ",
+  "auditoria": [
+    {
+      "id": "A1",
+      "declarado": 1,
+      "reproducido": 0,
+      "nota": "No se obtuvo valor del generador: FileNotFoundError por material/audio/original.pcm ausente, tanto en copia literal como con dependencias reubicadas. Los WAV existentes si cumplen formato, energia y pico de muestra en pruebas_juez/campo_y_estereo.py. No equivale a regenerar el origen."
+    },
+    {
+      "id": "A2",
+      "declarado": 0,
+      "reproducido": 1,
+      "nota": "Valor formal observado 0: no existe recuperacion universal 64->32. Teoremas4D.lean recompilado con salida0 y axiomas permitidos. Mismo presupuesto, sin datos adicionales."
+    },
+    {
+      "id": "A3",
+      "declarado": 0,
+      "reproducido": 1,
+      "nota": "Valor formal observado 0: anteponer una biyeccion no elimina colisiones. Compilacion0. La implementacion Toroide se comprueba ademas exhaustivamente en A13."
+    },
+    {
+      "id": "A4",
+      "declarado": 1,
+      "reproducido": 0,
+      "nota": "El comando declarado no pudo terminar: falta original.pcm. Via alternativa, pruebas_juez/render_desde_campo.py reproduce los dos renders a partir del campo WAV ya entregado y devuelve1. No se da por regenerado el campo ni por validada la percepcion3D."
+    },
+    {
+      "id": "A5",
+      "declarado": 1,
+      "reproducido": 1,
+      "nota": "Valor formal observado1: identidad reversible de32 bits. Compilacion0. Guardar dos canales no demuestra percepcion ni permite invertir cuatro canales arbitrarios."
+    },
+    {
+      "id": "A6",
+      "declarado": 1,
+      "reproducido": 1,
+      "nota": "Compilacion0; valor1 para existencia abstracta64=32+32 y lifting sobre Int. Reproducido NO certifica una garantia universal PCM16: W=Y=32767,X=Z=0 produce L=49151 y, tras guardar16 bits, W recuperado=-1. Contraejemplo en pruebas_juez/contraejemplo_lifting_c.py. El caso limitado entregado si se recupera."
+    },
+    {
+      "id": "A7",
+      "declarado": 0,
+      "reproducido": 1,
+      "nota": "Valor formal observado0: D3 completa no cabe universalmente en32 bits; cuatro canales de igual anchura invertibles dentro de32 obligan anchura<=8. Compilacion0."
+    },
+    {
+      "id": "A8",
+      "declarado": 1,
+      "reproducido": 1,
+      "nota": "El calculo imprime construible=1, pero es un literal: genera coordenadas en memoria y cuenta bits, sin empaquetar fuente mono y trayectoria. Construccion independiente completa y exacta en pruebas_juez/objetos_bits.py, salida1."
+    },
+    {
+      "id": "A9",
+      "declarado": 0,
+      "reproducido": 1,
+      "nota": "Valor formal observado0: 32N+m bits independientes con m>=1 no caben sin perdida en32N bits. Compilacion0. Los metadatos externos cuentan como capacidad extra."
+    },
+    {
+      "id": "A10",
+      "declarado": 0,
+      "reproducido": 1,
+      "nota": "El calculo imprime0 al evaluar4<=3; la dimension3 esta fijada en el codigo. Se reproduce esa cuenta, no una imposibilidad fisica experimental. pruebas_juez/limite_prueba_fisica.py comprueba el alcance; D5 literal queda sin acreditar."
+    },
+    {
+      "id": "A11",
+      "declarado": 0,
+      "reproducido": 1,
+      "nota": "Valor formal observado0: el modelo80->32 no tiene inversa universal; ficha>=48 bits. Compilacion0. Cinco componentes es premisa del modelo digital."
+    },
+    {
+      "id": "A12",
+      "declarado": 1,
+      "reproducido": 1,
+      "nota": "Valor observado1 tras reubicar la copia de herramientas; literal fallo por ruta FLOW ausente. Recuperada:20/20 huellas coincidentes,5/5 WAV restaurados identicos byte a byte,0 errores en2880000 muestras D3. Base+ficha comprimidas suman2516202bytes. Se conservaron ambos escenarios y fuentes identicas."
+    },
+    {
+      "id": "A13",
+      "declarado": 1,
+      "reproducido": 1,
+      "nota": "Valor medido observado1 tras copiar herramientas a la ruta esperada sin cambiar el script. Literal fallo por formula ausente. Recuperada:65536 salidas distintas,0 errores inversa, picos-0.0003dBFS, correlaciones-0.000167/0.000215 y factores FLOW1.8061/2.0185. Afirmacion acotada a estas senales."
+    },
+    {
+      "id": "A14",
+      "declarado": 1,
+      "reproducido": 1,
+      "nota": "Valor medido observado1 tras reubicar copia de FLOW sin cambiar el script; literal fallo import flow. Reproduce2690851B(9.491%), ficha1143392B(19.850%), FLAC propuesto2448226B(17.652%). Son sumas de tamanos propuestos: no crea/decodifica contenedores FLOW nuevos ni activa soporte FLAC4ch; verifica inversa de lifting en memoria y roundtrip PCM del flujo FLAC separado."
+    }
+  ],
+  "veredicto": [
+    {
+      "definicion": "D1: construccion digital de cuatro canales con tiempo",
+      "gana": "A",
+      "afirmacion_formal": "Los cinco WAV entregados tienen PCM16 a48000Hz,720000tramas, canales esperados, energia no nula, variacion temporal y pico entero<=29204.",
+      "valor": 1,
+      "prueba": "pruebas_juez/campo_y_estereo.py"
+    },
+    {
+      "definicion": "D1: recuperar cuatro canales arbitrarios desde solo estereo32",
+      "gana": "B",
+      "afirmacion_formal": "Para todo L:Fin(2^64)->Fin(2^32), no existe R que deshaga L en todas las entradas.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:foa16_no_cabe_en_estereo16"
+    },
+    {
+      "definicion": "D1/D3: ficha necesaria con base32",
+      "gana": "B",
+      "afirmacion_formal": "Si una base32 y una ficha de f bits recuperan universalmente64 bits, entonces32<=f.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:ficha_minima_foa16"
+    },
+    {
+      "definicion": "D2: render sintetico temporal en estereo",
+      "gana": "A",
+      "afirmacion_formal": "Desde el campo entregado, repetir render y giro produce exactamente los PCM publicados, distintos entre si; esto no es prueba perceptual.",
+      "valor": 1,
+      "prueba": "pruebas_juez/render_desde_campo.py"
+    },
+    {
+      "definicion": "D2: conservacion de sus dos canales",
+      "gana": "A",
+      "afirmacion_formal": "Existe una identidad reversible de Fin(2^32) en Fin(2^32).",
+      "valor": 1,
+      "prueba": "Dictamen.lean:d2_binaural_cabe_en_estereo16"
+    },
+    {
+      "definicion": "D3: construccion abstracta base32+ficha32",
+      "gana": "A",
+      "afirmacion_formal": "Existen L,ficha,R que reparten64 bits en32+32 y recuperan toda entrada.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:reparto_exacto_64_en_32_mas_32"
+    },
+    {
+      "definicion": "D3: prototipo corregido en el conjunto de casos ensayados",
+      "gana": "A",
+      "afirmacion_formal": "La pareja entregada reconstruye2880000 muestras exactas, conserva los bytes, cumple tamanos, rechaza las corrupciones ensayadas y recupera los casos extremos especificados.",
+      "valor": 1,
+      "prueba": "pruebas_juez/mejora_roundtrip.py"
+    },
+    {
+      "definicion": "D3: lifting original entendido como garantia universal PCM16",
+      "gana": "B",
+      "afirmacion_formal": "Existe una entrada PCM16 de C que produce L=49151 y se reconstruye mal al guardarla en16 bits.",
+      "valor": 1,
+      "prueba": "pruebas_juez/contraejemplo_lifting_c.py"
+    },
+    {
+      "definicion": "D3: base limitada a+-29204 y ficha32 sin mas informacion",
+      "gana": "B",
+      "afirmacion_formal": "No existe recuperacion universal64 bits con base de58409^2 estados y ficha de2^32 estados.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:headroom_ficha32_no_universal"
+    },
+    {
+      "definicion": "D3: ficha32 suficiente para cualquier render fijado",
+      "gana": "B",
+      "afirmacion_formal": "Si la base es constante, recuperar universalmente64 bits obliga ficha>=64bits.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:render_constante_exige_ficha64"
+    },
+    {
+      "definicion": "D4: objeto digital s,x,y,z",
+      "gana": "A",
+      "afirmacion_formal": "Se construyen48000 registros de cuatro enteros16 y se recuperan exactamente de384000bytes.",
+      "valor": 1,
+      "prueba": "pruebas_juez/objetos_bits.py"
+    },
+    {
+      "definicion": "D4: estereo libre y metadatos dentro de sus mismos bits PCM",
+      "gana": "B",
+      "afirmacion_formal": "Para m>=1 no existe recuperacion universal de32N+m bits desde32N bits.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:d4_estereo_mas_metadatos_no_cabe"
+    },
+    {
+      "definicion": "D5: cuatro ejes dentro del modelo que fija solo tres",
+      "gana": "B",
+      "afirmacion_formal": "No se cumple (4:Nat)<=3; consecuencia del modelo, no medicion del universo.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:d5_modelo_tres_ejes"
+    },
+    {
+      "definicion": "D5: afirmacion fisica literal sobre nuestro universo",
+      "gana": "ninguna",
+      "afirmacion_formal": "A10 fija3 y4 como constantes; su predicado da0 con3 y1 con4 sin medir la dimension fisica. Ninguna significa ninguna acreditada por esa prueba.",
+      "valor": 1,
+      "prueba": "pruebas_juez/limite_prueba_fisica.py"
+    },
+    {
+      "definicion": "D5: modelo digital de cinco componentes16 dentro de estereo32",
+      "gana": "B",
+      "afirmacion_formal": "No existe recuperacion universal Fin(2^80)->Fin(2^32).",
+      "valor": 1,
+      "prueba": "Dictamen.lean:cinco_canales_no_caben_en_estereo16"
+    },
+    {
+      "definicion": "D5: ficha para cinco componentes16",
+      "gana": "B",
+      "afirmacion_formal": "Recuperar80 bits con base32 requiere ficha>=48bits.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:ficha_minima_espacio4D_16"
+    },
+    {
+      "definicion": "D1/D3: transformacion reversible antes del paso64->32",
+      "gana": "B",
+      "afirmacion_formal": "Un paso reversible anterior y cualquier paso posterior no eliminan los gemelos ni permiten una inversa universal.",
+      "valor": 1,
+      "prueba": "Dictamen.lean:reversible_antes_no_permite_4D_en_estereo"
+    }
+  ],
+  "compila": true,
+  "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mejora": {
+    "nombre": "Estereo compatible con ficha modular exacta JZ4D001",
+    "entrada": "WAV RIFF canonico PCM16 little-endian,4 canales WXYZ; ejemplo48000Hz y720000tramas. Constructor acepta mezcla sin modulo dentro de+-29204; no altera silenciosamente la fuente.",
+    "salida": "mejora_juez/base_estereo.wav audible en audifonos normales; ficha_exacta.jz4d conserva XZ; campo_recuperado.wav verifica exactitud; ambas piezas se archivan con copia local de FLOW store.",
+    "bits": "Base32N+352; ficha32N+832; pareja64N+1184bits. N720000:2880044+2880104=5760148bytes. Dos envolturas FLOW store agregan98bytes:5760246bytes total. Ficha104bytes con campos y dos SHA256; formato completo en mejora_juez/ESPECIFICACION.md.",
+    "comprobacion": "python -B pruebas_juez/mejora_roundtrip.py imprime1. WAV y conjuntos finitos de extremos con0 errores; bytes completos y decodificacion FLOW comparados; campos corruptos rechazados. FFprobe y FFmpeg null salida0. No prueba perceptual ni promesa universal de margen o compresion. Reconstruir con python -B mejora_juez/construir.py."
+  }
+}
