@@ -1,0 +1,3 @@
+# Git no debe convertir finales de linea en esta carpeta:
+# aqui hay archivos sellados con SHA-256 y deben quedar byte a byte.
+* -text

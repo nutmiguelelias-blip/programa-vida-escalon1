@@ -1,0 +1,13 @@
+test_01_semilla_diminuta_en_flow_2880k (codec_nuevo.test_codec_nuevo.TestCodecNuevoFlow.test_01_semilla_diminuta_en_flow_2880k)
+Una señal F_{2c+1,c} de 2 880 000 B ocupa ~136 B en FLOW --mode semilla (con SHA-256 y WAV). ... ok
+test_02_original_pcm_modo_semilla_y_semilla_nativa (codec_nuevo.test_codec_nuevo.TestCodecNuevoFlow.test_02_original_pcm_modo_semilla_y_semilla_nativa)
+Prueba original.pcm en --mode semilla-nativa (sin FFmpeg) y --mode semilla (FLAC mejorado). ... ok
+test_03_compatibilidad_hacia_atras_con_archivos_flow_originales (codec_nuevo.test_codec_nuevo.TestCodecNuevoFlow.test_03_compatibilidad_hacia_atras_con_archivos_flow_originales)
+codec_nuevo/flow.py sigue decodificando exactamente todos los .flow producidos por FLOW original. ... ok
+test_04_encode_music_con_wav_y_expect_sha256 (codec_nuevo.test_codec_nuevo.TestCodecNuevoFlow.test_04_encode_music_con_wav_y_expect_sha256)
+encode-music --mode semilla y decode-music --expect-sha256 funcionan en WAV completo. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 28.528s
+
+OK

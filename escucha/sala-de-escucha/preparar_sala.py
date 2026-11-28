@@ -7,6 +7,7 @@ Grupos:
   base              el original y FLOW puro (ida y vuelta por el modo nativo de FLOW)
   codecs            códecs con pérdida: MP3, Opus, AAC y Vorbis a varias calidades
   reconstrucciones  lo que se recupera EXACTO: MP3 + ficha FLOW, y el WAV regenerado desde su MP3 fuente
+  volumen           subir el volumen: la subida exacta, el limitador del FLOW nuevo y el normalizador de ffmpeg
   entender          lo que cada MP3 tiró, hecho sonido, y la fórmula aplicada a la copia (ruido)
 
 Uso:  python preparar_sala.py
@@ -36,6 +37,8 @@ WAV = SHOW / "04_Regalo_VIDA_Humanidad_Original.wav"
 MP3_FUENTE = SHOW / "04_Regalo_VIDA_Humanidad_fuente.mp3"
 CAJA_S = Path(r"D:\antigravity-trabajo\apuesta-reconstruccion\G-S\material")   # mismo tramo y mismo MP3 de 64 kbps que la apuesta
 FLOW = Path(os.environ.get("FLOW_PY", str(Path(__file__).resolve().parents[2] / "musica-flow" / "reproductor" / "codec" / "flow.py")))
+CAJA_V = Path(r"D:\antigravity-trabajo\apuesta-volumen\G-JUEZ")                    # audios de la apuesta del volumen
+AUDITORIA_V = AQUI.parents[1] / "volumen" / "lado-claude" / "auditoria-volumen.json"   # lo que pesa cada forma, ya auditado
 
 HZ, CANALES, TRAMAS = 48000, 2, 720000
 INICIO = 101 * HZ          # segundos 101 a 116 de la pista 04
@@ -199,6 +202,44 @@ def main():
            "Este es el mismo tramo, cortado de esa regeneración.",
            bytes=MP3_FUENTE.stat().st_size, pista_completa=True)
 
+    # ------------------------------------------------------------ subir el volumen
+    # Los audios salen de la caja del juez de la apuesta del volumen (se auditaron aparte).
+    # En este grupo el volumen NO se iguala: es justo lo que se quiere oír. Para juzgar si el sonido
+    # cambió de carácter, cada limitador lleva además una copia bajada hasta sonar igual que el original.
+    if (CAJA_V / "audios").is_dir():
+        def leer_caja(nombre):
+            with wave.open(str(CAJA_V / "audios" / nombre), "rb") as wv:
+                return np.frombuffer(wv.readframes(wv.getnframes()), dtype="<i2").reshape(-1, CANALES)
+
+        assert leer_caja("01_original_sin_cambio.wav").tobytes() == X.tobytes(), "la caja del volumen usa otro tramo"
+        pasos = {}
+        if AUDITORIA_V.is_file():
+            pasos = json.loads(AUDITORIA_V.read_text(encoding="utf-8")).get("C_codec_nuevo", {}).get("pasos", {})
+        subidas = [
+            ("vol-exacto", "02_lineal_exacto_0dbfs.wav", "Subida exacta", pasos.get("lineal_exacto", {}).get("bytes"), False,
+             "Cada número se multiplicó por 32767/30081 y se redondeó: es todo lo que cabe en 16 bits sin saturar. "
+             "Se deshace exacto, no se pierde ningún número del original."),
+            ("vol-limitador", "03_limitador_flow_techo_m1dbfs.wav", "Limitador del FLOW nuevo",
+             pasos.get("limitador_con_original_guardado", {}).get("bytes"), True,
+             "El códec nuevo sube 3 dB y solo redondea los picos para que nada pase de -1 dBFS. Este audio solo ya no se puede "
+             "deshacer; por eso el archivo FLOW guarda el original más una receta de 24 bytes, y así sí regresa exacto."),
+            ("vol-loudnorm", "04_loudnorm_ffmpeg_techo_m1dbfs.wav", "Normalizador de ffmpeg", None, True,
+             "La herramienta de siempre (loudnorm de ffmpeg, dos pasadas), para comparar. No se puede deshacer."),
+        ]
+        for ident, archivo, nombre, peso_flow, con_copia, nota in subidas:
+            enteros = leer_caja(archivo)
+            datos = (enteros / 32768.0).astype(np.float32)
+            extra = {"bytes": peso_flow} if peso_flow else {}
+            versiones.append(dict(id=ident, grupo="volumen", nombre=nombre, exacta=False, nota=nota, formato="i16", datos=datos, **extra))
+            if con_copia:
+                versiones.append(dict(id=ident + "-igual", grupo="volumen", nombre=nombre + ", al mismo volumen", exacta=False, igualar=True,
+                                      nota="El mismo audio de la tecla anterior, bajado hasta sonar igual de fuerte que el original. Sirve para "
+                                           "oír si cambió el carácter del sonido sin que el volumen engañe: lo más fuerte casi siempre parece mejor.",
+                                      formato="f32", datos=datos.copy()))
+            print(f"  {nombre}: pico {int(np.abs(enteros.astype(np.int32)).max())} de 32767")
+    else:
+        print("  AVISO: no encontré la caja de la apuesta del volumen; ese grupo no se arma.")
+
     # ------------------------------------------------- para entender qué se pierde
     for kbps in (64, 128):
         d = (ref.astype(np.float64) - abiertos[f"mp3-{kbps}"].astype(np.float64)).astype(np.float32)
@@ -228,11 +269,19 @@ def main():
             lufs_ref = lufs
         dif = lufs - lufs_ref
         # Ajuste fino: si una copia quedó a más de 0,05 LU del original, se le corrige justo esa diferencia.
-        if v["grupo"] == "codecs" and abs(dif) > 0.05:
+        if (v["grupo"] == "codecs" or v.get("igualar")) and abs(dif) > 0.05:
             v["datos"] = (v["datos"] * 10 ** (-dif / 20)).astype(np.float32)
-            v["compensacion_db"] = round(v["compensacion_db"] - dif, 2)
+            v["compensacion_db"] = round(v.get("compensacion_db", 0.0) - dif, 2)
             dif = 0.0
         v["sonoridad_dif_lu"] = round(dif, 2)
+        if v["grupo"] == "volumen":                               # el letrero corto de cada tecla de este grupo
+            coma = lambda n: f"{n:.1f}".replace(".", ",")         # noqa: E731  en español el decimal va con coma
+            if v.get("igualar"):
+                v["dato"] = "igualado al original"
+                v["nota"] += f" Se bajó {coma(abs(v.get('compensacion_db', 0.0)))} dB."
+            else:
+                v["dato"] = f"+{coma(dif)} LU más fuerte"
+            print(f"  {v['nombre']}: {v['dato']}")
 
     pico = max(float(np.max(np.abs(v["datos"]))) * 10 ** (v.get("ganancia_db", 0.0) / 20) for v in versiones)
     margen_db = round(-(max(0.0, P.a_db(pico)) + 1.0), 2)

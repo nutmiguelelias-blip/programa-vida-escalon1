@@ -1,0 +1,269 @@
+{
+  "A_original": {
+    "sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+    "muestras": 1440000,
+    "minimo": -28249,
+    "maximo": 30081,
+    "pico_dbfs": -0.743153,
+    "margen_hasta_el_tope_db": 0.742888,
+    "muestras_por_encima_de_menos_1_dbfs": 8
+  },
+  "A_subir_sin_tope": {
+    "32767/30081": {
+      "salidas_distintas_de_65536": 65536,
+      "errores_al_deshacer": 0
+    },
+    "1000/999": {
+      "salidas_distintas_de_65536": 65536,
+      "errores_al_deshacer": 0
+    },
+    "3/2": {
+      "salidas_distintas_de_65536": 65536,
+      "errores_al_deshacer": 0
+    },
+    "2/1": {
+      "salidas_distintas_de_65536": 65536,
+      "errores_al_deshacer": 0
+    },
+    "7/3": {
+      "salidas_distintas_de_65536": 65536,
+      "errores_al_deshacer": 0
+    }
+  },
+  "A_bajar": {
+    "999/1000": {
+      "choques_en_16_bits": 66,
+      "fallos_al_deshacer_en_el_audio": 1424,
+      "juez": [
+        66,
+        1424
+      ]
+    },
+    "29204/30081": {
+      "choques_en_16_bits": 1910,
+      "fallos_al_deshacer_en_el_audio": 41901,
+      "juez": [
+        null,
+        41901
+      ]
+    },
+    "1/2": {
+      "choques_en_16_bits": 32767,
+      "fallos_al_deshacer_en_el_audio": 719155,
+      "juez": [
+        null,
+        719155
+      ]
+    }
+  },
+  "A_barrido_con_tope_de_16_bits": {
+    "32767/30081": {
+      "db": 0.7429,
+      "mio": [
+        0,
+        0,
+        0
+      ],
+      "juez": [
+        0,
+        0,
+        0
+      ],
+      "coincide": true
+    },
+    "10902/10000": {
+      "db": 0.7501,
+      "mio": [
+        1,
+        1,
+        25
+      ],
+      "juez": [
+        1,
+        1,
+        25
+      ],
+      "coincide": true
+    },
+    "11220/10000": {
+      "db": 0.9999,
+      "mio": [
+        8,
+        8,
+        877
+      ],
+      "juez": [
+        8,
+        8,
+        877
+      ],
+      "coincide": true
+    },
+    "12589/10000": {
+      "db": 1.9998,
+      "mio": [
+        424,
+        424,
+        4053
+      ],
+      "juez": [
+        424,
+        424,
+        4053
+      ],
+      "coincide": true
+    },
+    "14125/10000": {
+      "db": 2.9998,
+      "mio": [
+        1528,
+        1528,
+        6883
+      ],
+      "juez": [
+        1528,
+        1528,
+        6883
+      ],
+      "coincide": true
+    },
+    "2/1": {
+      "db": 6.0206,
+      "mio": [
+        22257,
+        22248,
+        13697
+      ],
+      "juez": [
+        22257,
+        22248,
+        13697
+      ],
+      "coincide": true
+    },
+    "4/1": {
+      "db": 12.0412,
+      "mio": [
+        305005,
+        304974,
+        21889
+      ],
+      "juez": [
+        305005,
+        304974,
+        21889
+      ],
+      "coincide": true
+    }
+  },
+  "B_audios": {
+    "01": {
+      "archivo": "01_original_sin_cambio.wav",
+      "pico": 30081,
+      "muestras_sobre_menos_1_dbfs": 8,
+      "muestras_distintas_del_original": 0,
+      "lufs": -11.4,
+      "lufs_del_juez": -11.4,
+      "pico_real_ffmpeg_dbfs": -0.7,
+      "pico_entre_muestras_dbfs": -0.743,
+      "racha_mas_larga_en_el_pico": 1,
+      "es_el_original_exacto": true
+    },
+    "02": {
+      "archivo": "02_lineal_exacto_0dbfs.wav",
+      "pico": 32767,
+      "muestras_sobre_menos_1_dbfs": 245,
+      "muestras_distintas_del_original": 1439005,
+      "lufs": -10.7,
+      "lufs_del_juez": -10.7,
+      "pico_real_ffmpeg_dbfs": -0.0,
+      "pico_entre_muestras_dbfs": -0.0,
+      "racha_mas_larga_en_el_pico": 1,
+      "es_mi_misma_cuenta": true,
+      "se_deshace_exacto_desde_el_wav": true
+    },
+    "03": {
+      "archivo": "03_limitador_flow_techo_m1dbfs.wav",
+      "pico": 28937,
+      "muestras_sobre_menos_1_dbfs": 0,
+      "muestras_distintas_del_original": 1439588,
+      "lufs": -9.1,
+      "lufs_del_juez": -9.1,
+      "pico_real_ffmpeg_dbfs": -1.0,
+      "pico_entre_muestras_dbfs": -1.045,
+      "racha_mas_larga_en_el_pico": 1
+    },
+    "04": {
+      "archivo": "04_loudnorm_ffmpeg_techo_m1dbfs.wav",
+      "pico": 29045,
+      "muestras_sobre_menos_1_dbfs": 0,
+      "muestras_distintas_del_original": 1439033,
+      "lufs": -9.5,
+      "lufs_del_juez": -9.5,
+      "pico_real_ffmpeg_dbfs": -1.0,
+      "pico_entre_muestras_dbfs": -1.044,
+      "racha_mas_larga_en_el_pico": 1
+    },
+    "comparacion_recorte_duro_3db": {
+      "racha_mas_larga_en_el_pico": 29,
+      "muestras_en_el_tope": 1528
+    }
+  },
+  "C_codec_nuevo": {
+    "pruebas_del_juez": {
+      "codigo_de_salida": 0,
+      "resumen": "Ran 7 tests in 16.546s",
+      "ok": 7,
+      "fallos": 0
+    },
+    "pasos": {
+      "modo_normal": {
+        "bytes_viejo": 1325760,
+        "bytes_nuevo": 1325760,
+        "identicos_byte_a_byte": true,
+        "juez_base": 1325760
+      },
+      "limitador_con_original_guardado": {
+        "bytes": 1325784,
+        "juez": 1325784,
+        "bytes_de_mas_sobre_el_modo_normal": 24,
+        "deshacer_da_el_original_exacto": true,
+        "aplicar_da_el_audio_03_del_juez": true,
+        "igual_al_ejemplo_del_juez": true
+      },
+      "lineal_exacto": {
+        "bytes": 1363911,
+        "juez": 1363911,
+        "deshacer_da_el_original_exacto": true
+      },
+      "ejemplo_02_lineal_exacto.flow": {
+        "bytes": 1363911,
+        "deshacer_da_el_original_exacto": true,
+        "aviso": ""
+      },
+      "ejemplo_03_limitador_keep_original.flow": {
+        "bytes": 1325784,
+        "deshacer_da_el_original_exacto": true,
+        "aviso": ""
+      },
+      "negativas": {
+        "bajar_el_volumen_en_modo_exacto": {
+          "se_nego": true,
+          "mensaje": "Operación rechazada (irreversible): la ganancia 1/2 (-6.0206 dB) es < 1, lo que crea gemelos al redondear (Teorema V2) e impide deshacer exacto. Usa --volume-mode metadata para conservar el original e"
+        },
+        "subir_3_db_en_modo_exacto_(satura)": {
+          "se_nego": true,
+          "mensaje": "ancia 113/80 (+2.9998 dB) saturan 1528 muestras en 16 bits (margen libre hasta 0 dBFS: +0.7429 dB). El recorte crea gemelos (Teorema V3). Reduce la ganancia al margen libre, usa --volume-mode limiter,"
+        },
+        "subir_exacto_pasando_de_menos_1_dbfs_sin_permiso": {
+          "se_nego": true,
+          "mensaje": "da (-0.000 dBFS, 245 muestras por encima de -1.00 dBFS) supera el límite de seguridad -1.0 dBFS (margen hasta -1.0 dBFS: -0.2570 dB; margen hasta 0 dBFS: +0.7429 dB). Añade --allow-above-minus1db si d"
+        },
+        "limitador_sin_guardar_el_original_ni_permiso": {
+          "se_nego": true,
+          "mensaje": "ce picos de forma no lineal (crea gemelos) y no puede deshacerse desde el PCM resultante. Usa --keep-original para archivar el original intacto (+24 B de receta, deshacer exacto) o añade --allow-irrev"
+        }
+      }
+    }
+  }
+}

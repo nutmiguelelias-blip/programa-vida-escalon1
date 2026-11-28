@@ -69,3 +69,15 @@ bbbd3aa82ddc826fed0accb5cd54d0783fd32ad458940463959240f3a16f2e7c  sobre-reconstr
 # Fecha: 2026-11-28T12:15:13 | Origen: D:\antigravity-trabajo\juez-apuesta-20261128 | Archivos: 5
 # Causa de apertura: ninguna (sellado sin abrir)
 # APERTURA: [2026-11-28T12:15:13] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-juez | Motivo: Auditoría formal: se guardó el dictamen sin cambios y se comprobó que el juez solo recibió la pregunta
+64f548b21e9c6c5a67f44c61c307c27aa3b7d63825c79cd7c53c7c881ceb4105  sobre-volumen-G-JUEZ-20261128-1237.zip
+# Fecha: 2026-11-28T12:37:48 | Origen: D:\antigravity-trabajo\apuesta-volumen\G-JUEZ | Archivos: 56
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:37:48] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: volumen-G-JUEZ | Motivo: Auditoría formal con auditar_volumen.py: recompilación de TeoremasVolumen.lean, barrido rehecho, los cuatro audios y el códec nuevo usado desde la línea de comandos
+5d6849e9bdf02de96c457909ecfd3fdc5e306f3270230d77542a9db9d04d0088  sobre-semilla-C-NEGATIVA-20261128-1237.zip
+# Fecha: 2026-11-28T12:37:49 | Origen: D:\antigravity-trabajo\apuesta-semilla\C-NEGATIVA | Archivos: 190
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:37:49] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: semilla-C-NEGATIVA | Motivo: Auditoría formal con auditar_semilla.py: recompilación de Negativa.lean y enunciados base intactos
+f9557d99d7f9d7b7e8b2d10ea624b9bf5840d01c07227e2910e1adc0b317a760  sobre-semilla-G-JUEZ-20261128-1238.zip
+# Fecha: 2026-11-28T12:38:34 | Origen: D:\antigravity-trabajo\apuesta-semilla\G-JUEZ | Archivos: 345
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:38:34] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: semilla-G-JUEZ | Motivo: Auditoría formal con auditar_semilla.py: recompilación de Dictamen.lean, semillas comprobadas paso a paso con la fórmula, música real decodificada también con ffmpeg y códec nuevo usado desde la línea de comandos

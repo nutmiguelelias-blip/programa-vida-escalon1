@@ -1,0 +1,29 @@
+# Encargo — Juez y constructor: subir el volumen de forma limpia
+
+Lee y cumple estrictamente PACTO.md. Reglas:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas archivos de fuera, salvo ejecutar los programas de R4.
+R2. No uses internet.
+R3. No modifiques nada dentro de material/. Para cambiar el códec, cópialo antes a tu carpeta `codec_nuevo/`.
+R4. Puedes ejecutar ffmpeg, ffprobe, python (biblioteca estándar y numpy) y el compilador de Lean de material/entorno.txt. No instales nada.
+R5. Antes de calcular nada escribe HIPOTESIS-SELLADAS.md y su .sha256, y no los cambies.
+R6. No inventes resultados.
+R7. Al terminar deben existir RESULTADO.md y resultado.json. Puedes orquestar subagentes, de dos en dos como máximo.
+
+## Material
+- postura.md — la postura a juzgar.
+- herramientas/flow/ — el códec sin pérdida FLOW. herramientas/formula.py — F_{2c+1,c} y Toroide C-4. herramientas/Teoremas.lean — gemelos, palomar y ficha mínima, ya demostrados.
+- audio/original.pcm y geometria.json — 15 s de música estéreo, 48 kHz, 16 bits.
+
+## Parte 1 — Juzgar, en unos y ceros
+Define con precisión qué puede significar «subir el volumen de forma limpia» (al menos tres definiciones: reversible exacto, sin saturar, sin distorsión audible, más sonoridad percibida, etc.). Para cada una da una afirmación con valor 1 o 0, respaldada por una demostración en Lean 4 (sin sorry, solo propext, Classical.choice, Quot.sound) o por un cálculo exacto reproducible. Incluye obligatoriamente: (a) si multiplicar por g y redondear tiene gemelos cuando g >= 1 y cuando g < 1; (b) cuántos dB caben en este audio sin saturar en 16 bits; (c) qué pasa al pasar ese límite; (d) cuánto cuesta en bytes cada forma de hacerlo con FLOW.
+
+## Parte 2 — Reconstruir el códec
+En `codec_nuevo/` entrega una copia de FLOW con el volumen incorporado según tu fallo: nuevas opciones y variables, documentadas. Requisitos: el modo normal sigue siendo exacto al bit (pruébalo con huellas); subir volumen debe poder deshacerse exacto o, si no se puede, el programa debe decirlo y negarse o avisar; ningún audio de salida supera -1 dBFS de pico salvo que el usuario lo pida. Entrega pruebas automáticas (`python -m unittest` o similar) y su salida.
+
+## Parte 3 — Audios para escuchar
+En `audios/` entrega WAV de 48 kHz y 16 bits del mismo tramo: sin cambio, y con el volumen subido por cada método que consideres (al menos dos), con el pico y la sonoridad de cada uno medidos con ffmpeg.
+
+## Entregables
+HIPOTESIS-SELLADAS.md (+.sha256); DICTAMEN.md (tabla definición, afirmación, valor, prueba; y el fallo sobre la postura A); pruebas/ (Lean y programas); codec_nuevo/; audios/; resultado.json:
+{"caja":"JUEZ-VOLUMEN","afirmaciones":[{"id":"V1","enunciado":"...","valor":1,"tipo":"lean|calculo|medicion","comprobacion":"orden exacta"}],"fallo_postura_A":"verdadera|falsa|depende","condicion":"...","margen_db_16bits":x,"codec_nuevo":{"opciones":["..."],"pruebas_pasan":true},"audios":[{"archivo":"...","metodo":"...","pico_db":x,"lufs":x,"reversible":true}]}
+RESULTADO.md con etiquetas DEMOSTRADO / EXACTO / MEDIDO / ESPECULATIVO.

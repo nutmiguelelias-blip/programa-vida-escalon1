@@ -1,0 +1,137 @@
+{
+  "caja": "JUEZ-VOLUMEN",
+  "afirmaciones": [
+    {
+      "id": "V1",
+      "enunciado": "Multiplicar por g = p/q >= 1 y redondear en Z (sin recorte) no produce gemelos y se deshace exactamente con redondear(q, p, y); para g > 1 esto vale bajo cualquier regla de redondeo al entero mas cercano.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/TeoremasVolumen.lean"
+    },
+    {
+      "id": "V2",
+      "enunciado": "Multiplicar por 0 <= g = p/q < 1 y redondear produce gemelos (por T3 Palomar) y ninguna funcion R lo deshace sin ficha auxiliar (por T1).",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/TeoremasVolumen.lean"
+    },
+    {
+      "id": "V3",
+      "enunciado": "En PCM16 con recorte a [-32768, 32767], es posible aplicar una ganancia lineal g >= 65533/65532 sobre todo el dominio de 16 bits sin crear gemelos, o eliminar esos gemelos pasando antes o despues por una biyeccion como FLOW o Toroide C-4.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/TeoremasVolumen.lean"
+    },
+    {
+      "id": "V4",
+      "enunciado": "Sobre material/audio/original.pcm (rango [-28249, 30081]), escalar linealmente con g = 32767/30081 (+0.7429 dB) no satura ninguna muestra en 16 bits y se deshace exacto al bit (0 errores en 1440000 muestras).",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/TeoremasVolumen.lean && python pruebas/experimentos_parte1.py"
+    },
+    {
+      "id": "V5",
+      "enunciado": "En material/audio/original.pcm (pico 30081 = -0.7432 dBFS), cabe al menos algun incremento lineal g >= 1 manteniendo el pico <= -1.0 dBFS (29204) sin recortar.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/TeoremasVolumen.lean && python pruebas/analizar_audio.py"
+    },
+    {
+      "id": "V6",
+      "enunciado": "El margen libre exacto de material/audio/original.pcm en 16 bits sin saturar hasta 0 dBFS es +0.742888 dB (g = 32767/30081; supremo con redondeo +0.743021 dB para g < 21845/20054; relativo a 32768: +0.743153 dB).",
+      "valor": 1,
+      "tipo": "calculo",
+      "comprobacion": "python pruebas/analizar_audio.py"
+    },
+    {
+      "id": "V7",
+      "enunciado": "Superar el limite de +0.7430 dB en PCM16 mediante ganancia lineal y recorte conserva la reversibilidad o evita degradacion severa de la senal.",
+      "valor": 0,
+      "tipo": "calculo",
+      "comprobacion": "python pruebas/experimentos_parte1.py"
+    },
+    {
+      "id": "V8",
+      "enunciado": "Guardar la ganancia como metadato en un codec sin perdida (FLOWVOL1, +24 bytes) permite recuperar el archivo original exacto al bit para cualquier ganancia declarada.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe pruebas/TeoremasVolumen.lean && python -m unittest discover -s codec_nuevo/tests -v"
+    },
+    {
+      "id": "V9",
+      "enunciado": "Es posible subir la sonoridad percibida de material/audio/original.pcm en mas de +2 LU manteniendo Sample Peak y True Peak <= -1.0 dBFS y sin recorte duro plano (-11.4 LUFS a -9.1 LUFS con el limitador lookahead de codec_nuevo, o a -9.5 LUFS con ffmpeg loudnorm).",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python pruebas/generar_audios.py"
+    },
+    {
+      "id": "V10",
+      "enunciado": "Un WAV PCM16 cuya sonoridad se subio mediante limitacion dinamica o loudnorm puede deshacerse exactamente al original sin guardar el original ni una ficha residual.",
+      "valor": 0,
+      "tipo": "calculo",
+      "comprobacion": "python pruebas/experimentos_parte1.py"
+    },
+    {
+      "id": "V11",
+      "enunciado": "El codec FLOW original entregado en material/herramientas/flow/ incorpora funciones para subir volumen, o aplicar Toroide C-4 (formula.py) sube el volumen de forma limpia.",
+      "valor": 0,
+      "tipo": "calculo",
+      "comprobacion": "python pruebas/experimentos_parte1.py"
+    },
+    {
+      "id": "V12",
+      "enunciado": "El costo en bytes en FLOW varia en ordenes de magnitud segun el metodo: +24 B (metadato/receta FLOWVOL1), +21651 a +38095 B (escalado lineal exacto +0.7429 dB en PCM16), +1452430 B (PCM24) y +2503030 a +3669474 B (ficha residual para deshacer un limitador).",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python pruebas/experimentos_parte1.py"
+    }
+  ],
+  "fallo_postura_A": "depende",
+  "condicion": "Falsa (0) para FLOW sin modificar (no tiene control de volumen), para subir volumen lineal en 16 bits por encima del margen libre (+0.7429 dB hasta 0 dBFS; 0 dB bajo el techo seguro de -1 dBFS en este audio) sin saturar ni crear gemelos, y para pretender reversibilidad directa de recorte, limitador o g < 1 mediante biyecciones (FLOW/Toroide C-4). Verdadera (1) al extender FLOW (codec_nuevo/) mediante metadato/receta con original archivado (FLOWVOL1, +24 B, siempre reversible exacto), escalado lineal exacto g >= 1 estrictamente dentro del margen libre (reversible con redondear q p), o limitador lookahead transparente con techo -1 dBFS declarando la no reversibilidad del WAV o activando --keep-original.",
+  "margen_db_16bits": 0.742888,
+  "codec_nuevo": {
+    "opciones": [
+      "headroom",
+      "--gain-db",
+      "--gain-ratio",
+      "--volume-mode {metadata,linear-exact,limiter}",
+      "--peak-ceiling-dbfs",
+      "--allow-above-minus1db",
+      "--allow-irreversible",
+      "--keep-original",
+      "--apply-gain",
+      "--undo-gain"
+    ],
+    "pruebas_pasan": true
+  },
+  "audios": [
+    {
+      "archivo": "audios/01_original_sin_cambio.wav",
+      "metodo": "sin_cambio (referencia PCM16 original)",
+      "pico_db": -0.7432,
+      "lufs": -11.4,
+      "reversible": true
+    },
+    {
+      "archivo": "audios/02_lineal_exacto_0dbfs.wav",
+      "metodo": "lineal_exacto_g_32767_30081 (+0.7429 dB, --allow-above-minus1db)",
+      "pico_db": -0.0003,
+      "lufs": -10.7,
+      "reversible": true
+    },
+    {
+      "archivo": "audios/03_limitador_flow_techo_m1dbfs.wav",
+      "metodo": "limitador_lookahead_flow (+3.0 dB, techo -1.0 dBFS)",
+      "pico_db": -1.0799,
+      "lufs": -9.1,
+      "reversible": false
+    },
+    {
+      "archivo": "audios/04_loudnorm_ffmpeg_techo_m1dbfs.wav",
+      "metodo": "ffmpeg_loudnorm_2pasadas (objetivo -8.5 LUFS, TP -1.05 dBFS)",
+      "pico_db": -1.0476,
+      "lufs": -9.5,
+      "reversible": false
+    }
+  ]
+}

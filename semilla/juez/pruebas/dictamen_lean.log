@@ -1,0 +1,31 @@
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+'Dictamen.cuenta_exacta_bytes' depends on axioms: [propext, Quot.sound]
+'Dictamen.semillas_cortas_insuficientes' depends on axioms: [propext, Quot.sound]
+'Dictamen.cuenta_exacta_bits' depends on axioms: [propext, Quot.sound]
+'Dictamen.semillas_cortas_bits_insuficientes' depends on axioms: [propext, Quot.sound]
+'Dictamen.capacidad_parcial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.capacidad_sobreyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.semilla_sin_cota_cubre_todo' does not depend on any axioms
+'Dictamen.imposible_acortar_todos_bytes_parcial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.imposible_acortar_todos_bits_parcial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.una_semilla_no_reconstruye_dos_distintos' does not depend on any axioms
+'Dictamen.enumerador_constructivo_sobreyectivo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.indice_catalogo_no_ahorra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.indice_catalogo_no_acorta_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.familia_generadora_si_reconstruye' does not depend on any axioms
+'Dictamen.reconstruccion_con_ficha_sii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.biyeccion_no_crea_semillas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.no_recurrencia_un_estado_con_biyeccion' does not depend on any axioms
+'Dictamen.enumListaBytes_sobreyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.diagonal_infinita_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.semilla_finita_define_secuencia_concreta' does not depend on any axioms
+'Dictamen.conteo_no_refuta_objeto_concreto' does not depend on any axioms
+'Dictamen.contar_decodificador_y_semilla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.contar_decodificador_y_semilla_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dictamen.contingencia_sin_definiciones' depends on axioms: [propext, Quot.sound]

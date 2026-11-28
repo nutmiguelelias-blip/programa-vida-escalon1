@@ -129,10 +129,12 @@ const TITULOS = {
   base: ["Original y FLOW puro", "El punto de partida y lo que devuelve FLOW después de guardarlo."],
   codecs: ["Códecs diferentes", "Cada fila es un códec y cada columna una calidad en kbps: menos kbps es un archivo más chico. En cada tecla va lo que pesa el tramo."],
   reconstrucciones: ["Reconstrucciones con FLOW", "Lo que se recupera exacto, número por número."],
+  volumen: ["Subir el volumen", "Aquí el volumen no está igualado: es justo lo que cambia, así que estas teclas suenan más fuerte. Las que dicen «al mismo volumen» sirven para oír si el sonido cambió de carácter."],
   espacial: ["Sonido espacial", "Versiones pensadas para audífonos."],
   entender: ["Para entender qué se pierde", "No son versiones de la canción: son demostraciones."],
 };
-const ORDEN = ["base", "codecs", "reconstrucciones", "espacial", "entender"];
+const ORDEN = ["base", "codecs", "reconstrucciones", "volumen", "espacial", "entender"];
+const HAY_VOLUMEN = M.versiones.some(v => v.grupo === "volumen");
 
 // ------------------------------------------------------------- utilidades
 
@@ -166,6 +168,7 @@ function describir(v) {
   return frases.join(" ");
 }
 function datoCorto(v) {
+  if (v.dato) return v.dato;                      // letrero ya preparado (grupo del volumen)
   if (v.exacta) return v.id === "original" ? peso(v.bytes) : `${peso(v.bytes)}, mismos números`;
   if (v.ganancia_db) return `bajado ${nf(Math.abs(v.ganancia_db))} dB`;
   if (v.nivel_db != null) return `${nf(Math.abs(v.nivel_db))} dB más bajo que la música`;
@@ -339,7 +342,7 @@ function fichaHtml() {
     <td>${v.sonoridad_dif_lu != null && v.grupo !== "entender" ? (v.sonoridad_dif_lu > 0 ? "+" : v.sonoridad_dif_lu < 0 ? "−" : "") + nf(Math.abs(v.sonoridad_dif_lu), 2) + " LU" : ""}</td>
     <td>${v.grupo === "codecs" ? (v.corte_hz ? nf(v.corte_hz / 1000, 1) + " kHz" : "no recorta") : ""}</td></tr>`).join("");
   return `<details><summary>Los números de cada versión</summary>
-    <p class="tenue">«Lo que cambió» compara cada copia con el original: más negativo quiere decir que cambió menos. Ojo: ese número no dice cuál suena mejor. Opus, AAC y Vorbis rellenan los agudos con sonido parecido al original; al oído funciona, pero los números cambian más. La sonoridad dice qué tan fuerte se percibe frente al original; todas quedaron igualadas.</p>
+    <p class="tenue">«Lo que cambió» compara cada copia con el original: más negativo quiere decir que cambió menos. Ojo: ese número no dice cuál suena mejor. Opus, AAC y Vorbis rellenan los agudos con sonido parecido al original; al oído funciona, pero los números cambian más. La sonoridad dice qué tan fuerte se percibe frente al original; ${HAY_VOLUMEN ? "todas quedaron igualadas, menos las del grupo «Subir el volumen»" : "todas quedaron igualadas"}.</p>
     <div class="tabla"><table class="datos">
       <thead><tr><th>Versión</th><th>Peso del tramo</th><th>Lo que cambió</th><th>Sonoridad</th><th>Recorta agudos desde</th></tr></thead>
       <tbody>${filas}</tbody></table></div>
@@ -359,7 +362,7 @@ function construir() {
   }
   app.innerHTML = `
     <h1>Sala de escucha</h1>
-    <p class="entrada">Todas las versiones del mismo tramo, alineadas y al mismo volumen. Toca una para oírla: el cambio es al instante y la música no se detiene.</p>
+    <p class="entrada">Todas las versiones del mismo tramo, alineadas y al mismo volumen${HAY_VOLUMEN ? " (menos las del grupo «Subir el volumen»)" : ""}. Toca una para oírla: el cambio es al instante y la música no se detiene.</p>
     <p class="tenue">Suena «${esc(M.cancion)}», del segundo ${nf(M.tramo.inicio_s)} al ${nf(fin)}. Usa audífonos con cable y empieza con el volumen bajo.</p>
     ${MUDO ? `<p class="franja">Modo sin sonido. Sirve para revisar que la página funciona, no para escuchar.</p>` : ""}
     <div class="mando">

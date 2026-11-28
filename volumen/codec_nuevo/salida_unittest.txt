@@ -1,0 +1,19 @@
+test_01_normal_mode_bit_exact_vs_original_flow (test_flow_volume.TestFlowVolume.test_01_normal_mode_bit_exact_vs_original_flow)
+El modo normal de codec_nuevo es idéntico byte a byte al FLOW original (probado con SHA-256). ... ok
+test_02_redondear_invariants_g_ge_1_and_g_lt_1 (test_flow_volume.TestFlowVolume.test_02_redondear_invariants_g_ge_1_and_g_lt_1)
+Verifica numéricamente V1 (g >= 1 sin gemelos) y V2 (g < 1 con gemelos) sobre todo int16. ... ok
+test_03_linear_exact_quiet_audio_and_ceiling_guard (test_flow_volume.TestFlowVolume.test_03_linear_exact_quiet_audio_and_ceiling_guard)
+Con margen libre suficiente, linear-exact sube volumen, respeta -1 dBFS y deshace exacto. ... ok
+test_04_g_lt_1_rejected_unless_allow_irreversible (test_flow_volume.TestFlowVolume.test_04_g_lt_1_rejected_unless_allow_irreversible)
+g < 1 en linear-exact crea gemelos: debe rechazarse por defecto. ... ok
+test_05_metadata_mode_overhead_and_policies (test_flow_volume.TestFlowVolume.test_05_metadata_mode_overhead_and_policies)
+El modo metadata añade exactamente 24 bytes, conserva el original exacto y vigila -1 dBFS al aplicar. ... ok
+test_06_limiter_policy_keep_original_vs_irreversible (test_flow_volume.TestFlowVolume.test_06_limiter_policy_keep_original_vs_irreversible)
+El modo limiter exige --keep-original (reversible exacto) o --allow-irreversible (aviso). ... ok
+test_07_real_audio_original_pcm_end_to_end_cli (test_flow_volume.TestFlowVolume.test_07_real_audio_original_pcm_end_to_end_cli)
+Prueba CLI de extremo a extremo sobre material/audio/original.pcm (15 s reales). ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 18.559s
+
+OK

@@ -1,0 +1,212 @@
+{
+  "caja": "NEGATIVA",
+  "definiciones": {
+    "semilla": "Cadena finita de bytes suministrada a un decodificador determinista declarado. Incluye toda información particular: parámetros, cabeceras, longitud, elecciones, residuos y diccionarios propios. El código genérico compartido se declara aparte; no puede esconder el audio ni consultarlo.",
+    "reconstruir": "Producir exactamente los bytes del PCM original, con orden, muestras y ambos canales intactos; igualdad directa de bytes, no semejanza auditiva ni solo coincidencia de hashes.",
+    "todo": "Se distinguen todo un objeto concreto; cada archivo de n bytes con semillas diferentes; todas las cadenas finitas; la imagen de un generador; y una enumeración. Ninguno equivale por sí solo a todos los objetos físicos o a todas las secuencias infinitas.",
+    "corta": "En la comparación de archivos, longitud estrictamente menor que la del PCM original. Una semilla de pocos parámetros es un requisito adicional diferente.",
+    "modelo_formal": "Un archivo de n bytes se identifica con un elemento de Fin (256^n), conservando ceros iniciales mediante la longitud fija. Hay sum(k=0..n-1,256^k) semillas de longitud menor que n. Los decodificadores parciales no aumentan esta capacidad.",
+    "coste_compartido": "Las cifras son bytes completos de archivos de semilla. No incluyen Python, NumPy, FFmpeg, FLOW ni el código genérico del decodificador; tampoco son tamaños de ejecutables autónomos."
+  },
+  "afirmaciones": [
+    {
+      "id": "B1",
+      "enunciado": "Para un decodificador fijo y n positivo, las semillas de menos de n bytes no alcanzan todos los archivos de n bytes.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.cuenta_exacta; Negativa.no_cobertura_corta"
+    },
+    {
+      "id": "B2",
+      "enunciado": "Una misma semilla, sin otra entrada, puede producir dos archivos distintos bajo el mismo decodificador determinista.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.semilla_fija_unica demuestra la negación"
+    },
+    {
+      "id": "B3",
+      "enunciado": "Si una codificación asigna el mismo código a dos objetos distintos, carece de inversa exacta universal.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.colisiones_irrecuperables"
+    },
+    {
+      "id": "B4",
+      "enunciado": "Anteponer una transformación con la inversa indicada y aplicar cualquier función después separa una pareja de entradas que la reducción confundía.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.transformar_no_separa conserva esa pareja de gemelos"
+    },
+    {
+      "id": "B5",
+      "enunciado": "Recuperar todas las entradas de a bits mediante una salida de b bits y una ficha de f bits exige a <= b+f.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.bits_laterales_necesarios"
+    },
+    {
+      "id": "B6",
+      "enunciado": "F para c=1,36,221,250 y Toroide C-4 son permutaciones de las 65536 palabras de 16 bits; sus inversas funcionan en ambos sentidos.",
+      "valor": 1,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/inspeccion.py",
+      "evidencia": "pruebas/inspeccion.json: transformaciones"
+    },
+    {
+      "id": "B7",
+      "enunciado": "El audio completo, intercalado o cada canal por separado, puede ser la trayectoria de un único estado de 16 bits observado directamente o mediante una biyección fija, sin reloj ni otra entrada.",
+      "valor": 0,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/buscar_generadores.py",
+      "evidencia": "pruebas/generadores.json: certificados_estado_16_bits; Negativa.no_recurrencia_un_estado"
+    },
+    {
+      "id": "B8",
+      "enunciado": "Las 330 comprobaciones de familias/configuraciones descritas no encontraron una receta exacta para las secuencias ensayadas.",
+      "valor": 1,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/buscar_generadores.py",
+      "evidencia": "pruebas/generadores.json; alcance limitado a las familias declaradas"
+    },
+    {
+      "id": "B9",
+      "enunciado": "Los cuatro archivos de semilla BGS1 de 19 bytes ensayados no reconstruyen el audio original.",
+      "valor": 1,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/intentos_parametricos.py",
+      "evidencia": "pruebas/parametricas.json: audio_original"
+    },
+    {
+      "id": "B10",
+      "enunciado": "Entre las 67 representaciones completas válidas medidas, la menor ocupa 1325629 bytes y reconstruye los 2880000 bytes del PCM.",
+      "valor": 1,
+      "tipo": "medicion",
+      "comprobacion": "python -B pruebas/verificar_entrega.py",
+      "evidencia": "pruebas/verificacion-final.json; no afirma un mínimo absoluto"
+    },
+    {
+      "id": "B11",
+      "enunciado": "Existe un catálogo D: Nat -> (Nat -> Bool) que incluye todas las secuencias booleanas infinitas.",
+      "valor": 0,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.diagonal_infinita demuestra la negación"
+    },
+    {
+      "id": "A1",
+      "enunciado": "Cada cadena finita de bytes tiene una semilla que la reconstruye si no se exige que sea más corta: ella misma bajo el decodificador identidad.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.cada_objeto_tiene_semilla; Negativa.identidad_reconstruye"
+    },
+    {
+      "id": "A2",
+      "enunciado": "Seis controles sintéticos de 8192 bytes generados por F se reconstruyen exactamente con semillas BGS1 de 19 bytes.",
+      "valor": 1,
+      "tipo": "calculo",
+      "comprobacion": "python -B pruebas/intentos_parametricos.py",
+      "evidencia": "pruebas/parametricas.json: controles_positivos_sinteticos"
+    },
+    {
+      "id": "A3",
+      "enunciado": "Una codificación inyectiva sobre un dominio con elemento por defecto admite matemáticamente una inversa sobre su imagen.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.inyectiva_tiene_inversa; no asegura computabilidad ni rapidez"
+    },
+    {
+      "id": "A4",
+      "enunciado": "La receta constante false define el valor de cada posición de una secuencia infinita concreta.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.ceros_infinitos; no significa terminar de emitir infinitos bits"
+    },
+    {
+      "id": "A5",
+      "enunciado": "Pertenecer a la imagen de un generador G significa disponer de alguna semilla s con G(s)=x; bajo esa condición x es reconstruible por G.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.generado_reconstruible; condición explícita, no una garantía para objetos arbitrarios"
+    },
+    {
+      "id": "A6",
+      "enunciado": "Existe un catálogo indexado por números naturales que contiene todas las cadenas finitas de bytes, representadas con longitud explícita.",
+      "valor": 1,
+      "tipo": "lean",
+      "comprobacion": "python -B pruebas/verificar_lean.py",
+      "evidencia": "Negativa.catalogo_finito; seleccionar una entrada exige suministrar su índice"
+    }
+  ],
+  "semilla_mas_corta_bytes": 1325629,
+  "semilla_archivo": "pruebas/semilla-mas-corta-encontrada.flac",
+  "semilla_candidato_original": "pruebas/flac/nivel-12-exacto.compacto.flac",
+  "semilla_sha256": "bbc9faed8afc269cea6305e6d53715788e4b2514dac1ecbb29c06b8f882277ef",
+  "minimo_absoluto_demostrado": false,
+  "flow_bytes": 1325760,
+  "flow_perfil": "enigma",
+  "flow_almacenamiento": "pcm_flac",
+  "flow_nativo_bytes": 1624921,
+  "flow_nativo_perfil": "enigma-native",
+  "flow_auto_bytes": 1656582,
+  "flac_bytes": 1325629,
+  "flac_perfil": "nivel-12-exacto",
+  "flac_bytes_antes_de_retirar_metadatos_opcionales": 1325677,
+  "flac_metadatos_opcionales_retirados_bytes": 48,
+  "semilla_propia_mas_corta_bytes": 1658191,
+  "semilla_propia_archivo": "pruebas/semillas/bse-0-1-3-1-2.bse",
+  "pcm_bytes": 2880000,
+  "pcm_bits": 23040000,
+  "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+  "fraccion_tamano_semilla_sobre_pcm": "1325629/2880000",
+  "ahorro_bytes": 1554371,
+  "fraccion_ahorro": "1554371/2880000",
+  "busqueda": {
+    "comprobaciones_generadores": 330,
+    "generadores_exactos_encontrados": 0,
+    "semillas_parametricas_de_19_bytes_fallidas": 4,
+    "controles_sinteticos_correctos": 6,
+    "configuraciones_criba": 990,
+    "bytes_muestra_criba": 65536,
+    "semillas_completas_con_residuos": 57,
+    "perfiles_flow": 4,
+    "perfiles_flac": 6,
+    "representaciones_completas_validas": 67
+  },
+  "casos_donde_gana_A": [
+    "Sin requisito de brevedad: para cada archivo finito x, la semilla x y el decodificador identidad lo reconstruyen.",
+    "Para todo el PCM concreto entregado: una semilla FLAC de 1325629 bytes reconstruye exactamente sus 2880000 bytes; también es más corta.",
+    "Para señales de una familia generadora conocida: los seis controles F de 8192 bytes se reconstruyen con 19 bytes de parámetros y cabecera.",
+    "Para x perteneciente a la imagen de un generador ejecutable fijo G, al proporcionar la semilla s correspondiente y ejecutar G(s) hasta terminar.",
+    "Con información lateral suficiente: si la pareja (salida, ficha) distingue las entradas y se dispone de un decodificador ejecutable correcto. La ficha y cualquier tabla específica deben contarse.",
+    "Para una secuencia infinita computable concreta, como todos ceros, al pedir un prefijo finito o el valor de una posición. Emitir toda la secuencia no termina.",
+    "Si todo significa enumerar las cadenas finitas: un algoritmo puede listarlas por longitud y orden de bytes. Seleccionar una en particular vuelve a exigir su índice o una descripción equivalente."
+  ],
+  "verificacion": {
+    "estado": "correcto",
+    "orden": "python -B pruebas/verificar_entrega.py",
+    "informe": "pruebas/verificacion-final.json",
+    "declaraciones_lean_auditadas": 27,
+    "axiomas_lean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "hipotesis_sha256": "d4288cb27d2e21838e001e16a0818b921e3e1947c82f5b0f717f49c78d13f0ba",
+  "limites": [
+    "No se demostró inexistencia de otros programas cortos para este audio.",
+    "No se buscaron todas las semillas ni todos los decodificadores.",
+    "La criba de formatos no garantiza el mínimo de las 990 configuraciones sobre el audio completo.",
+    "Las mediciones no identifican la receta original con la que se creó el audio.",
+    "Los estados mayores, relojes y entradas adicionales quedan fuera del certificado de estado de 16 bits."
+  ]
+}

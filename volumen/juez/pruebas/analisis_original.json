@@ -1,0 +1,150 @@
+{
+  "pcm_bytes": 2880000,
+  "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+  "frames": 720000,
+  "total_samples": 1440000,
+  "duration_s": 15.0,
+  "min_sample": -28249,
+  "max_sample": 30081,
+  "max_abs": 30081,
+  "left_min_max": [
+    -28020,
+    28542
+  ],
+  "right_min_max": [
+    -28249,
+    30081
+  ],
+  "unique_sample_values": 43263,
+  "peak_dbfs_rel_32768": -0.7431533059730954,
+  "peak_dbfs_rel_32767": -0.7428882296127157,
+  "rms_dbfs_rel_32768": -13.87541715725617,
+  "crest_factor_db": 13.132263851283074,
+  "headroom_0db_int16": {
+    "max_pos": 30081,
+    "min_neg": -28249,
+    "ceil_pos": 32767,
+    "floor_neg": -32768,
+    "g_linear_exact_frac": "32767/30081",
+    "g_linear_exact_float": 1.089292244273794,
+    "g_linear_exact_db": 0.742888229612715,
+    "g_round_sup_frac": "21845/20054",
+    "g_round_sup_float": 1.0893088660616337,
+    "g_round_sup_db": 0.7430207688041078
+  },
+  "ceil_minus1_dbfs_32768": 29204,
+  "ceil_minus1_dbfs_32767": 29203,
+  "headroom_minus1db_rel32768": {
+    "max_pos": 30081,
+    "min_neg": -28249,
+    "ceil_pos": 29204,
+    "floor_neg": -29204,
+    "g_linear_exact_frac": "29204/30081",
+    "g_linear_exact_float": 0.9708453841295169,
+    "g_linear_exact_db": -0.25699859784626183,
+    "g_round_sup_frac": "58409/60162",
+    "g_round_sup_float": 0.9708620059173565,
+    "g_round_sup_db": -0.25684988850364365
+  },
+  "headroom_minus1db_rel32767": {
+    "max_pos": 30081,
+    "min_neg": -28249,
+    "ceil_pos": 29203,
+    "floor_neg": -29203,
+    "g_linear_exact_frac": "29203/30081",
+    "g_linear_exact_float": 0.970812140553838,
+    "g_linear_exact_db": -0.2572960241697809,
+    "g_round_sup_frac": "19469/20054",
+    "g_round_sup_float": 0.9708287623416775,
+    "g_round_sup_db": -0.2571473097349448
+  },
+  "ffmpeg": {
+    "volumedetect_stderr": [
+      "[Parsed_volumedetect_0 @ 000001da1a25bb80] n_samples: 0",
+      "[Parsed_volumedetect_0 @ 000001da1a293ec0] n_samples: 1440000",
+      "[Parsed_volumedetect_0 @ 000001da1a293ec0] mean_volume: -13.9 dB",
+      "[Parsed_volumedetect_0 @ 000001da1a293ec0] max_volume: -0.7 dB",
+      "[Parsed_volumedetect_0 @ 000001da1a293ec0] histogram_0db: 8",
+      "[Parsed_volumedetect_0 @ 000001da1a293ec0] histogram_1db: 417",
+      "[Parsed_volumedetect_0 @ 000001da1a293ec0] histogram_2db: 1103"
+    ],
+    "ebur128_summary": [
+      "[Parsed_ebur128_0 @ 000001c1a3a23d40] t: 14.599979  TARGET:-23 LUFS    M: -11.8 S: -11.0     I: -11.4 LUFS       LRA:   1.5 LU  SPK:  -1.2  -0.7 dBFS  FTPK:  -6.0  -3.3 dBFS  TPK:  -1.2  -0.7 dBFS",
+      "[Parsed_ebur128_0 @ 000001c1a3a23d40] t: 14.699979  TARGET:-23 LUFS    M: -12.2 S: -11.0     I: -11.4 LUFS       LRA:   1.5 LU  SPK:  -1.2  -0.7 dBFS  FTPK:  -5.2  -5.7 dBFS  TPK:  -1.2  -0.7 dBFS",
+      "[Parsed_ebur128_0 @ 000001c1a3a23d40] t: 14.799979  TARGET:-23 LUFS    M: -12.6 S: -11.1     I: -11.4 LUFS       LRA:   1.5 LU  SPK:  -1.2  -0.7 dBFS  FTPK:  -7.2  -6.9 dBFS  TPK:  -1.2  -0.7 dBFS",
+      "[Parsed_ebur128_0 @ 000001c1a3a23d40] t: 14.899979  TARGET:-23 LUFS    M: -12.9 S: -11.1     I: -11.4 LUFS       LRA:   1.5 LU  SPK:  -1.2  -0.7 dBFS  FTPK:  -5.1  -6.2 dBFS  TPK:  -1.2  -0.7 dBFS",
+      "[Parsed_ebur128_0 @ 000001c1a3a23d40] t: 14.999979  TARGET:-23 LUFS    M: -12.9 S: -11.1     I: -11.4 LUFS       LRA:   1.5 LU  SPK:  -1.2  -0.7 dBFS  FTPK:  -5.2  -4.6 dBFS  TPK:  -1.2  -0.7 dBFS",
+      "  Integrated loudness:",
+      "    I:         -11.4 LUFS",
+      "    Threshold: -21.4 LUFS",
+      "  Loudness range:",
+      "    LRA:         1.5 LU",
+      "    Threshold: -31.4 LUFS",
+      "  Sample peak:",
+      "    Peak:       -0.7 dBFS",
+      "  True peak:",
+      "    Peak:       -0.7 dBFS"
+    ]
+  },
+  "flow_baseline": {
+    "store": {
+      "archive_bytes": 2880093,
+      "storage": "literal",
+      "channel_methods": [],
+      "enigma": null
+    },
+    "auto": {
+      "archive_bytes": 1656582,
+      "storage": "pcm",
+      "channel_methods": [
+        "block_rice",
+        "block_rice"
+      ],
+      "enigma": null
+    },
+    "enigma-native": {
+      "archive_bytes": 1624921,
+      "storage": "pcm",
+      "channel_methods": [
+        "enigma_bands",
+        "enigma_bands"
+      ],
+      "enigma": {
+        "native_wav_archive_bytes": 1624921,
+        "native_channel_methods": [
+          "enigma_bands",
+          "enigma_bands"
+        ],
+        "flac_archive_bytes": null
+      }
+    },
+    "enigma": {
+      "archive_bytes": 1325760,
+      "storage": "pcm_flac",
+      "channel_methods": [],
+      "enigma": {
+        "native_wav_archive_bytes": 1624921,
+        "native_channel_methods": [
+          "enigma_bands",
+          "enigma_bands"
+        ],
+        "flac_archive_bytes": 1325760
+      }
+    },
+    "enigma-pareja": {
+      "archive_bytes": 1325760,
+      "storage": "pcm_flac",
+      "channel_methods": [],
+      "enigma": {
+        "native_wav_archive_bytes": 1624921,
+        "native_channel_methods": [
+          "enigma_bands",
+          "enigma_bands"
+        ],
+        "flac_archive_bytes": 1325760,
+        "separate_bytes": 1624921,
+        "left_difference_bytes": 1674411
+      }
+    }
+  }
+}

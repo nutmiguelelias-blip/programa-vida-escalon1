@@ -1,0 +1,10 @@
+{
+  "flow_total": 1325760,
+  "flac_total": 1325629,
+  "payload_flac_identico": true,
+  "cabecera_flow": 49,
+  "cabecera_pcm": 32,
+  "contenedor_wav_comprimido": 50,
+  "envoltura_total": 131,
+  "cabecera_wav_recuperada_bytes": 44
+}

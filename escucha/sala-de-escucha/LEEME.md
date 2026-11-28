@@ -17,6 +17,7 @@ El panel de vista previa de la app de Claude no reproduce sonido. Ábrela con do
 | Original y FLOW puro | El WAV de partida y lo que devuelve el modo nativo de FLOW. Son los mismos números. |
 | Códecs diferentes | MP3, Opus, AAC y Vorbis a varias calidades. Cada tecla dice cuánto pesa el tramo. |
 | Reconstrucciones con FLOW | El MP3 de 64 kbps más su ficha FLOW, y el tramo regenerado desde el MP3 fuente de la pista. Los dos devuelven el original exacto. |
+| Subir el volumen | La subida exacta (+0,74 dB), el limitador del FLOW nuevo (+2,3 LU) y el normalizador de ffmpeg para comparar. Aquí el volumen no se iguala: es lo que cambia. Cada limitador trae además una copia «al mismo volumen». |
 | Para entender qué se pierde | Lo que tiró cada MP3, hecho sonido, y la fórmula aplicada directo a la copia (sale ruido; va bajado 24 dB). |
 
 Las versiones exactas se comprueban dos veces: al prepararlas, con su huella, y en tu navegador, que cuenta cuántos números difieren del original. Debe decir «ninguno».
@@ -43,7 +44,8 @@ La ficha casi no ahorra frente a guardar el original directo. Es lo esperado: lo
 - Nadie la ha escuchado todavía. Se probó en silencio: que abre, que cambia de versión sin perder el lugar y que las versiones exactas lo son.
 - La columna «Lo que cambió» no es una nota de calidad. Opus, AAC y Vorbis rellenan los agudos con sonido parecido al original; al oído funciona, pero los números cambian más que en MP3.
 - El «Original» de esta pista ya venía de un MP3 de 128 kbps. Por eso las copias de 128 kbps o más cambian poco.
-- Las versiones de sonido espacial (3D y 4D) todavía no están. Se construyen cuando el juez de la apuesta 4D dé su fallo.
+- En el grupo del volumen, lo más fuerte casi siempre parece mejor aunque no lo sea. Para saber si un limitador ensució el sonido, compara el original contra su tecla «al mismo volumen».
+- Las versiones de sonido espacial (3D y 4D) todavía no están: esa apuesta sigue sin fallo.
 
 ## Volver a generarla
 
@@ -51,4 +53,4 @@ La ficha casi no ahorra frente a guardar el original directo. Es lo esperado: lo
 python preparar_sala.py
 ```
 
-Tarda unos cuatro minutos y deja unos 130 MB en la carpeta `datos`.
+Tarda unos cuatro minutos y deja unos 155 MB en la carpeta `datos`. El grupo del volumen necesita la caja de esa apuesta; si no la encuentra, avisa y arma lo demás.

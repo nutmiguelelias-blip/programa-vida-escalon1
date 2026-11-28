@@ -33,3 +33,16 @@ reconstruccion,P8 sin ver el original no se mejora mas de 1 dB sobre corregir el
 reconstruccion,P9 menos del 2 % de muestras decodificadas identicas,Claude,si,0.067 %,cumplida,2 (cajas S: 965 y 965),si
 reconstruccion,P10 el juez dira falso en general y verdadero si el bueno salio del malo,Claude,si,asi fallo el juez suplente,cumplida (juez suplente),0,na
 reconstruccion,P11 los dos equipos demuestran los cinco teoremas con axiomas estandar,Claude,si,codigo 0 en ambos,cumplida,2 (cajas M),si
+volumen,V1 subir sin saturar no junta muestras y se deshace exacto,Claude,si,0 choques en 65536 valores; teorema en Lean,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+volumen,V2 bajar el volumen si junta muestras,Claude,si,66 choques con 999/1000; teorema en Lean,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+volumen,V3 en este tramo solo caben unos 0.7 dB,Claude,si,0.7429 dB,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+volumen,V4 lo mas limpio es guardar la ganancia como un numero en menos de 16 bytes,Claude,si,el juez lo eligio; la receta pesa 24 bytes,a medias (la idea si; el tamano no),1 (el juez; no vio esta postura),si (auditoria)
+volumen,V5 limitar o comprimir es con perdida,Claude,si,el audio limitado no regresa sin el original,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+volumen,V6 guardar en 24 bits pesa mas que 16 bits mas el numero,Claude,si,2778190 contra 1325784 bytes,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S1 todo archivo tiene una semilla,Claude,si,D1 con teorema,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S2 con s bits de semilla salen a lo mas 2^s archivos,Claude,si,D2 con teorema,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S3 la semilla es diminuta si el archivo salio de un programa,Claude,si,18 bytes dan 2880000,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S4 en musica real la semilla no baja del 85 % de su FLAC,Claude,si,98.1 %,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S5 el juez menciona que la semilla mas corta no se puede calcular,Claude,si,lo dice su resultado y deja abierta D12,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S6 el fallo sera depende,Claude,si,depende,cumplida,1 (el juez; no vio esta postura),si (auditoria)
+semilla,S7 la mejora sera un modo semilla que detecte audio regenerable,Claude,si,existe para reglas conocidas; no detecta derivados de otro archivo,a medias,1 (el juez; no vio esta postura),si (auditoria)

@@ -1,0 +1,341 @@
+{
+  "segundos": 79.115,
+  "pruebas_pasan": true,
+  "test_reconstructor_rc": 0,
+  "test_codec_nuevo_rc": 0,
+  "pcm_original_bytes": 2880000,
+  "pcm_original_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+  "casos": [
+    {
+      "nombre": "sintetico_C4_2880k",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_sintetico_C4_2880k.sem",
+      "modo": "C4_intercalado",
+      "semilla_bytes": 18,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 2,
+      "residuos_o_carga_bytes": 0,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "b195d1ec73984d56f8665ec1db22c0bc02563cb3732b96326c2bf343081b034d",
+      "semilla_sha256": "36df4d827ee4c0ed4a083a478db19426b0094e685fe3d6e5a645e95e2273bbcb",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "sintetico_F16_2880k",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_2880k.sem",
+      "modo": "F16_intercalado",
+      "semilla_bytes": 20,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 4,
+      "residuos_o_carga_bytes": 0,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d020ccfbe7c92997ef7463383cdee09f9e579f783f5a0f5105e3853867a3238c",
+      "semilla_sha256": "2523578062b317b85612855f82a9efcee993f72380f32a79073ea1c1aef3ec2b",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "sintetico_F16_2880k_con_sha256",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_2880k_con_sha256.sem",
+      "modo": "F16_intercalado",
+      "semilla_bytes": 52,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 4,
+      "residuos_o_carga_bytes": 0,
+      "sha256_embebido_bytes": 32,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d020ccfbe7c92997ef7463383cdee09f9e579f783f5a0f5105e3853867a3238c",
+      "semilla_sha256": "2d729df61b6eea640772ccb51f3e2041c149e882d94f5932c1346c11ca2fe99d",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "sintetico_F16_8k",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_8k.sem",
+      "modo": "F16_intercalado",
+      "semilla_bytes": 20,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 4,
+      "residuos_o_carga_bytes": 0,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 8192,
+      "pcm_sha256": "56a11a0df82f3ede54e142c01606385565c5d83715cc22fd9e63278e53fb3d8a",
+      "semilla_sha256": "5e0a2a975e11b55799c558ee6a1640664cebcca93d08e2b1f7d6dbfc1bd30d9b",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "sintetico_LCG16_64k",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_sintetico_LCG16_64k.sem",
+      "modo": "LCG16_intercalado",
+      "semilla_bytes": 22,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 6,
+      "residuos_o_carga_bytes": 0,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 65536,
+      "pcm_sha256": "004cddb1a6fa16c04cc12be746489c9067ff36cbbbe72c069613feebbf79a7c0",
+      "semilla_sha256": "321ed58c60ffdcc3bd2a2f94fe85c7ea3f62bf2f3cc4a9707512c1ca47af48c7",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "sintetico_F16_estereo_64k",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_estereo_64k.sem",
+      "modo": "F16_estereo",
+      "semilla_bytes": 24,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 8,
+      "residuos_o_carga_bytes": 0,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 65536,
+      "pcm_sha256": "cb0d63546ecb58b07275f8169d9f174be07202d50b45c82e741dd8305b0d3125",
+      "semilla_sha256": "bc0b99e8df1cbf2cdfe18fa6547012d002ed96a297ce85802f91d810f8a49b67",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "original_pcm_flac_full",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_original_pcm_flac_full.sem",
+      "modo": "flac_compacto",
+      "semilla_bytes": 1300329,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 42,
+      "residuos_o_carga_bytes": 1300271,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "semilla_sha256": "fe7d23ab01b7a20b7886057a55b909cf63d951eb25e9705508528f3fe2e5d97b",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py",
+          "reconstructor/verbatim_flac.py"
+        ],
+        "codigo_generico_bytes": 40122,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy",
+          "FFmpeg (decodificador FLAC estándar)"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "original_pcm_flac_subset",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_original_pcm_flac_subset.sem",
+      "modo": "flac_compacto",
+      "semilla_bytes": 1320577,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 42,
+      "residuos_o_carga_bytes": 1320519,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "semilla_sha256": "7a4bf9d20808fc5392c5a61aba067fc8667332b535a74a8b65d13e3ba504f106",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py",
+          "reconstructor/verbatim_flac.py"
+        ],
+        "codigo_generico_bytes": 40122,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy",
+          "FFmpeg (decodificador FLAC estándar)"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "original_pcm_nativo_lpc",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_original_pcm_nativo_lpc.sem",
+      "modo": "nativo_lpc_residuo",
+      "semilla_bytes": 1357465,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 10788,
+      "residuos_o_carga_bytes": 1346661,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "semilla_sha256": "d9d65f89feb8d4cf4e930a9e47ec91c90411adfd77ffe7cc8a3c65d1bf8d3c2e",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py",
+          "reconstructor/semilla_lpc.py"
+        ],
+        "codigo_generico_bytes": 48744,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "control_incompresible_64k",
+      "formato": "SEM1",
+      "archivo": "pruebas/reconstructor_casos/entrega_control_incompresible_64k.sem",
+      "modo": "identidad",
+      "semilla_bytes": 65552,
+      "cabecera_bytes": 16,
+      "parametros_modelo_bytes": 0,
+      "residuos_o_carga_bytes": 65536,
+      "sha256_embebido_bytes": 0,
+      "salida_bytes": 65536,
+      "pcm_sha256": "3c193d68ec581f4ebc2aa0156186f6d42589a5cf2ec45e9686f5a6a0aa815392",
+      "semilla_sha256": "7965296ebe0c8e7c76add167c90a00ebf16047c09239133163ed8f6bda9c6e67",
+      "exacto": true,
+      "verificacion_aislada_ok": true,
+      "declarado_aparte": {
+        "codigo_generico_archivos": [
+          "reconstructor/reconstructor.py",
+          "reconstructor/formula.py",
+          "reconstructor/semilla_param.py"
+        ],
+        "codigo_generico_bytes": 33704,
+        "entorno_compartido": [
+          "Python 3.11 (stdlib)",
+          "NumPy"
+        ],
+        "nota": "Código genérico compartido independiente del audio; no contiene muestras ni tablas del original."
+      }
+    },
+    {
+      "nombre": "flow_semilla_sintetico_F16_2880k",
+      "formato": "FLOWWAV1",
+      "archivo": "pruebas/codec_nuevo_casos/sint_F16_2880k.flow",
+      "modo": "seed_parametric",
+      "semilla_bytes": 136,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d020ccfbe7c92997ef7463383cdee09f9e579f783f5a0f5105e3853867a3238c",
+      "semilla_sha256": "5c3d7166b4eb1a7e3f695a079473e58c040c47f0887b857ea7418df0805ce354",
+      "exacto": true,
+      "verificacion_aislada_ok": true
+    },
+    {
+      "nombre": "flow_semilla_original_pcm",
+      "formato": "FLOWWAV1",
+      "archivo": "pruebas/codec_nuevo_casos/original-semilla.flow",
+      "modo": "pcm_flac",
+      "semilla_bytes": 1300444,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "semilla_sha256": "44b16f58d62b3101ec15cbad64e19a7ce726fd6bb000337b7ca492dbb6bfa0b2",
+      "exacto": true,
+      "verificacion_aislada_ok": true
+    },
+    {
+      "nombre": "flow_semilla_nativa_original_pcm",
+      "formato": "FLOWWAV1",
+      "archivo": "pruebas/codec_nuevo_casos/original-semilla-nativa.flow",
+      "modo": "seed_lpc_native",
+      "semilla_bytes": 1357580,
+      "salida_bytes": 2880000,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "semilla_sha256": "8b4170399fa164e306aed63206de691b144d59595d68a3e35ca70b2faf5ca813",
+      "exacto": true,
+      "verificacion_aislada_ok": true
+    }
+  ]
+}

@@ -20,3 +20,6 @@ reconstruccion C-S,GPT-6 Astra High (Codex),la ficha mas pequena para volver exa
 reconstruccion G-R,Gemini 4 Neon XHigh,recuperar un tramo solo con su MP3,entregada,0f925b4d
 reconstruccion C-R,GPT-6 Astra High (Codex),recuperar un tramo solo con su MP3,entregada,56bc8857
 reconstruccion juez,GPT-6 Astra Max (Codex),dictamen sobre pregunta neutral (juez suplente),entregada,838b4dbe
+volumen G-JUEZ,Gemini 4 Neon XHigh,juez y constructor: subir el volumen de forma limpia,entregada,64f548b2
+semilla C-NEGATIVA,GPT-6 Astra Max (Codex),alegato negativo: una semilla no reconstruye todo,entregada,5d6849e9
+semilla G-JUEZ,Gemini Neon modo orquestador,juez y armador: dictamen y reconstructor desde semilla,entregada,f9557d99

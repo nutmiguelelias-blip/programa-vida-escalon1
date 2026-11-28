@@ -1,0 +1,123 @@
+{
+  "tipo": "flac",
+  "pcm_bytes": 2880000,
+  "candidatos": [
+    {
+      "id": "nivel-0",
+      "archivo": "pruebas/flac/nivel-0.compacto.flac",
+      "bytes": 1629151,
+      "bytes_salida_ffmpeg": 1629199,
+      "metadata_opcional_retirada_bytes": 48,
+      "sha256": "4ebc9f45964bfe9190061ec12da12fd6dce98ab1558f5a9dfb6fbfd513a4df08",
+      "pcm_igual": true,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "opciones": [
+        "-compression_level",
+        "0"
+      ],
+      "segundos": 0.24503559997538105
+    },
+    {
+      "id": "nivel-5",
+      "archivo": "pruebas/flac/nivel-5.compacto.flac",
+      "bytes": 1406368,
+      "bytes_salida_ffmpeg": 1406416,
+      "metadata_opcional_retirada_bytes": 48,
+      "sha256": "2b5bb8cc43d4c073c03cb4514278f6a06ec1775a3ab7226a1edf023fef9f4588",
+      "pcm_igual": true,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "opciones": [
+        "-compression_level",
+        "5"
+      ],
+      "segundos": 0.24772879999363795
+    },
+    {
+      "id": "nivel-8",
+      "archivo": "pruebas/flac/nivel-8.compacto.flac",
+      "bytes": 1344645,
+      "bytes_salida_ffmpeg": 1344693,
+      "metadata_opcional_retirada_bytes": 48,
+      "sha256": "842406edf1649697f9f92a435a55f8c23abe3c15ad1a0aa7f9ffbc9a66354108",
+      "pcm_igual": true,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "opciones": [
+        "-compression_level",
+        "8"
+      ],
+      "segundos": 0.2750668000080623
+    },
+    {
+      "id": "nivel-12",
+      "archivo": "pruebas/flac/nivel-12.compacto.flac",
+      "bytes": 1325921,
+      "bytes_salida_ffmpeg": 1325969,
+      "metadata_opcional_retirada_bytes": 48,
+      "sha256": "88de3b832e4110f19bd22d1e65620d4f3bc8f7a348ea772f2a0d8ca20c6765dd",
+      "pcm_igual": true,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "opciones": [
+        "-compression_level",
+        "12"
+      ],
+      "segundos": 0.696034900000086
+    },
+    {
+      "id": "nivel-12-exacto",
+      "archivo": "pruebas/flac/nivel-12-exacto.compacto.flac",
+      "bytes": 1325629,
+      "bytes_salida_ffmpeg": 1325677,
+      "metadata_opcional_retirada_bytes": 48,
+      "sha256": "bbc9faed8afc269cea6305e6d53715788e4b2514dac1ecbb29c06b8f882277ef",
+      "pcm_igual": true,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "opciones": [
+        "-compression_level",
+        "12",
+        "-exact_rice_parameters",
+        "1"
+      ],
+      "segundos": 0.9403757999825757
+    },
+    {
+      "id": "cholesky-8",
+      "archivo": "pruebas/flac/cholesky-8.compacto.flac",
+      "bytes": 1341099,
+      "bytes_salida_ffmpeg": 1341147,
+      "metadata_opcional_retirada_bytes": 48,
+      "sha256": "bc9ae5725a33cce427e9f768e499e5fb1b427e961cf84fb78494f4e177d12e34",
+      "pcm_igual": true,
+      "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+      "opciones": [
+        "-compression_level",
+        "8",
+        "-lpc_type",
+        "cholesky",
+        "-lpc_passes",
+        "2",
+        "-prediction_order_method",
+        "search",
+        "-exact_rice_parameters",
+        "1"
+      ],
+      "segundos": 0.5423331999918446
+    }
+  ],
+  "mejor": {
+    "id": "nivel-12-exacto",
+    "archivo": "pruebas/flac/nivel-12-exacto.compacto.flac",
+    "bytes": 1325629,
+    "bytes_salida_ffmpeg": 1325677,
+    "metadata_opcional_retirada_bytes": 48,
+    "sha256": "bbc9faed8afc269cea6305e6d53715788e4b2514dac1ecbb29c06b8f882277ef",
+    "pcm_igual": true,
+    "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+    "opciones": [
+      "-compression_level",
+      "12",
+      "-exact_rice_parameters",
+      "1"
+    ],
+    "segundos": 0.9403757999825757
+  }
+}

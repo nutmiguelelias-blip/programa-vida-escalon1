@@ -1,0 +1,25 @@
+# Encargo — Defender la postura contraria
+
+Lee y cumple estrictamente PACTO.md. Reglas:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas archivos de fuera, salvo ejecutar los programas de R4.
+R2. No uses internet.
+R3. No modifiques nada dentro de material/.
+R4. Puedes ejecutar ffmpeg, python (biblioteca estándar y numpy) y el compilador de Lean de material/entorno.txt. No instales nada.
+R5. Antes de calcular nada escribe HIPOTESIS-SELLADAS.md y su .sha256, y no los cambies.
+R6. No inventes resultados.
+R7. Al terminar deben existir RESULTADO.md y resultado.json.
+
+## Material
+postura_A.md; herramientas/ (formula.py con F_{2c+1,c} y Toroide C-4; flow/, códec sin pérdida; Teoremas.lean con gemelos, palomar y ficha mínima ya demostrados); audio/original.pcm (15 s estéreo, 48 kHz, 16 bits).
+
+## Tarea
+Te toca la postura B: la negación de la postura A. Defiéndela lo mejor que se pueda, pero con honestidad: si en algún caso A es verdadera, dilo.
+1. Define «semilla», «reconstruir» y «todo» con precisión.
+2. Da tus argumentos como afirmaciones con valor 1 o 0, cada una con demostración en Lean 4 (sin sorry, solo propext, Classical.choice, Quot.sound) o con un cálculo exacto reproducible.
+3. Experimento: intenta de verdad hallar una semilla corta para audio/original.pcm usando las herramientas (por ejemplo, generadores hechos con formula.py). Informa la semilla más corta que logres, en bytes, y compárala con FLOW y con FLAC.
+4. Di en qué casos exactos la postura A sí gana.
+
+## Entregables
+HIPOTESIS-SELLADAS.md (+.sha256); ALEGATO.md; pruebas/; resultado.json:
+{"caja":"NEGATIVA","definiciones":{"semilla":"...","todo":"..."},"afirmaciones":[{"id":"B1","enunciado":"...","valor":1,"tipo":"lean|calculo|medicion","comprobacion":"orden exacta"}],"semilla_mas_corta_bytes":N,"flow_bytes":N,"flac_bytes":N,"casos_donde_gana_A":["..."]}
+RESULTADO.md con etiquetas DEMOSTRADO / EXACTO / MEDIDO / ESPECULATIVO.

@@ -1,0 +1,138 @@
+{
+  "exit_code": 0,
+  "segundos": 2.4321,
+  "declaraciones_auditadas": 31,
+  "axiomas_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "solo_axiomas_estandar": true,
+  "sin_sorry_ax": true,
+  "teoremas_constructivos_cero_axiomas": [
+    "Dictamen.conteo_no_refuta_objeto_concreto",
+    "Dictamen.familia_generadora_si_reconstruye",
+    "Dictamen.no_recurrencia_un_estado_con_biyeccion",
+    "Dictamen.semilla_finita_define_secuencia_concreta",
+    "Dictamen.semilla_sin_cota_cubre_todo",
+    "Dictamen.una_semilla_no_reconstruye_dos_distintos",
+    "control_reversible",
+    "gemelos_impiden_deshacer",
+    "pasos_reversibles_no_quitan_gemelos"
+  ],
+  "mapa_axiomas": {
+    "mas_entradas_que_salidas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ficha_minima": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ficha_minima_en_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "control_ficha": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Dictamen.cuenta_exacta_bytes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Dictamen.semillas_cortas_insuficientes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Dictamen.cuenta_exacta_bits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Dictamen.semillas_cortas_bits_insuficientes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Dictamen.capacidad_parcial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.capacidad_sobreyectiva": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.imposible_acortar_todos_bytes_parcial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.imposible_acortar_todos_bits_parcial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.enumerador_constructivo_sobreyectivo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.indice_catalogo_no_ahorra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.indice_catalogo_no_acorta_bytes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.reconstruccion_con_ficha_sii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.biyeccion_no_crea_semillas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.enumListaBytes_sobreyectiva": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.diagonal_infinita_bytes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.contar_decodificador_y_semilla": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.contar_decodificador_y_semilla_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dictamen.contingencia_sin_definiciones": [
+      "propext",
+      "Quot.sound"
+    ],
+    "gemelos_impiden_deshacer": [],
+    "pasos_reversibles_no_quitan_gemelos": [],
+    "control_reversible": [],
+    "Dictamen.semilla_sin_cota_cubre_todo": [],
+    "Dictamen.una_semilla_no_reconstruye_dos_distintos": [],
+    "Dictamen.familia_generadora_si_reconstruye": [],
+    "Dictamen.no_recurrencia_un_estado_con_biyeccion": [],
+    "Dictamen.semilla_finita_define_secuencia_concreta": [],
+    "Dictamen.conteo_no_refuta_objeto_concreto": []
+  },
+  "correcto": true
+}

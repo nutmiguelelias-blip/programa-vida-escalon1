@@ -1,0 +1,25 @@
+# Encargo — Juez y armador: ¿una semilla puede reconstruir todo?
+
+Lee y cumple estrictamente PACTO.md. Reglas:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas archivos de fuera, salvo ejecutar los programas de R4.
+R2. No uses internet.
+R3. No modifiques nada dentro de material/.
+R4. Puedes ejecutar ffmpeg, python (biblioteca estándar y numpy) y el compilador de Lean de material/entorno.txt. No instales nada.
+R5. Antes de calcular nada escribe HIPOTESIS-SELLADAS.md y su .sha256, y no los cambies.
+R6. No inventes resultados.
+R7. Al terminar deben existir RESULTADO.md y resultado.json.
+R8. Puedes orquestar subagentes, de dos en dos como máximo.
+
+## Material
+postura_A.md; negativa/ (el alegato de la postura B con sus pruebas); herramientas/; audio/original.pcm. Existe además una tercera postura sellada que no se te enseña.
+
+## Parte 1 — Juzgar en unos y ceros
+Audita el alegato B: vuelve a ejecutar cada comprobación y recompila su Lean. Después falla: para cada definición razonable de «semilla» y de «todo», di si gana A, B, las dos o ninguna, con una afirmación de valor 1 o 0 respaldada por Lean 4 (sin sorry, axiomas estándar) o por un cálculo exacto.
+
+## Parte 2 — Armar
+Construye en reconstructor/ lo que tu fallo diga que SÍ se puede: un programa que, a partir de una semilla (y de lo que haga falta declarar aparte), reconstruya audio exacto y lo compruebe con SHA-256. Debe incluir al menos un caso donde la semilla sea diminuta y funcione, y el caso de audio/original.pcm con el tamaño real de lo que hay que guardar. Si conviene, hazlo como un modo nuevo de una copia de FLOW en codec_nuevo/. Entrega pruebas automáticas y su salida.
+
+## Entregables
+HIPOTESIS-SELLADAS.md (+.sha256); DICTAMEN.md; pruebas/; reconstructor/ (y codec_nuevo/ si aplica); resultado.json:
+{"caja":"JUEZ-SEMILLA","auditoria":[{"id":"B1","declarado":1,"reproducido":1}],"veredicto":[{"definicion":"...","gana":"A|B|ambas|ninguna","afirmacion":"...","valor":1,"prueba":"..."}],"fallo_postura_A":"verdadera|falsa|depende","condicion":"...","reconstructor":{"casos":[{"nombre":"...","semilla_bytes":N,"salida_bytes":N,"exacto":true}],"pruebas_pasan":true}}
+RESULTADO.md con etiquetas DEMOSTRADO / EXACTO / MEDIDO / ESPECULATIVO.
