@@ -211,6 +211,18 @@ La postura decía que perdía si se demostraba que subir sin saturar junta muest
 - La extensión de volumen vive en una copia aparte del códec. **No está unida todavía** con la extensión de la semilla ([`VEREDICTO-SEMILLA.md`](VEREDICTO-SEMILLA.md)) ni con el códec publicado en `musica-flow/`.
 - Guardar la ganancia como dato aparte no es una idea nueva: es lo que hacen ReplayGain y las etiquetas de sonoridad R128. Lo propio de este trabajo es demostrarlo en Lean, medir lo que cuesta cada alternativa y hacer que el códec se niegue a lo que no puede deshacer.
 
+### Tres defectos del códec nuevo
+
+Al abrir la solicitud de cambios en GitHub, la revisión automática de Codex señaló tres defectos en `volumen/codec_nuevo/`. La auditoría los reprodujo con [`volumen/lado-claude/reproducir_revision.py`](volumen/lado-claude/reproducir_revision.py), y los tres son ciertos. `EXACTO`
+
+| Defecto | Qué pasa | Qué tan grave es |
+| :--- | :--- | :--- |
+| El techo del limitador solo mira las muestras | Con un tono muy agudo (12 kHz), el pico de muestra queda en −1,29 dBFS, pero la onda que pasa entre las muestras llega a +1,72 dBFS. El códec promete no pasar de −1 dBFS y no lo garantiza | En el tramo de música no pasó: ahí el pico entre muestras fue de −1,04 dBFS. Con sonidos muy agudos o sintéticos sí puede pasar |
+| Una receta que baja el volumen no se puede aplicar | Se guarda y se deshace bien, pero al aplicarla el códec se niega, y su propio mensaje recomienda usar una receta | Es un error de programa: la receta conserva el original, así que no había razón para negarse |
+| Las ganancias por debajo de −80 dB se convierten en −80 dB | Pedir −120 dB da −80 dB, sin aviso | Caso extremo: afecta a quien quiera dejar el audio casi en silencio |
+
+El códec se publica tal como lo entregó el juez, sin corregir, porque es la evidencia de la apuesta. Ninguno de los tres defectos cambia lo medido en este veredicto. Corregirlos queda para cuando se unan las extensiones.
+
 ---
 
 ## 11. Cómo repetirlo
@@ -218,6 +230,7 @@ La postura decía que perdía si se demostraba que subir sin saturar junta muest
 ```bash
 lean volumen/juez/pruebas/TeoremasVolumen.lean        # los 14 teoremas (Lean 4.36.0, sin Mathlib): código de salida 0
 python -m unittest discover -s volumen/codec_nuevo/tests -v
+python volumen/lado-claude/reproducir_revision.py     # los tres defectos conocidos, sin audio
 ```
 
 Con el repo solo corren 5 de las 7 pruebas. Las otras dos comparan contra el FLOW original y usan el tramo de audio, que no está en el repo: son los segundos 101 a 116 de la pista 4 (con el WAV original, `ffmpeg -ss 101 -t 15 -i pista4.wav -f s16le -c:a pcm_s16le original.pcm` da la huella `d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05`). La guía de la carpeta dice dónde ponerlos: [`volumen/LEEME.md`](volumen/LEEME.md).

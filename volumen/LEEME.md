@@ -18,6 +18,7 @@ No hay audio aquí. El sobre `.zip` completo de la caja se guarda fuera del repo
 | Que la postura no cambió después | `sha256sum lado-claude/POSTURA-SORPRESA-SELLADA.md` y comparar con su `.sha256`. |
 | Que las hipótesis del juez quedaron como se sellaron | `sha256sum juez/HIPOTESIS-SELLADAS.md` y comparar con su `.sha256`. |
 | El códec, sin audio real | `python -m unittest discover -s codec_nuevo/tests -v`: corren 5 de las 7 pruebas. |
+| Los tres defectos conocidos del códec | `python lado-claude/reproducir_revision.py` (no necesita audio). Están explicados en el veredicto, en «Tres defectos del códec nuevo». |
 
 Las otras dos pruebas (la 1 y la 7) buscan dos cosas que no están aquí. Para correrlas, crea junto a `codec_nuevo/` la carpeta `material/` con:
 

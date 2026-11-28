@@ -1,4 +1,4 @@
-> Extracto: es la sección de volumen del `README.md` que escribió el juez para `codec_nuevo/`, sin cambios. El resto de ese archivo es el manual general de FLOW.
+> Extracto: es la sección de volumen del `README.md` que escribió el juez para `codec_nuevo/`, sin cambios. El resto de ese archivo es el manual general de FLOW. Ojo: tres cosas que promete este texto no se cumplen siempre (el techo de pico, aplicar recetas que bajan el volumen y las ganancias por debajo de −80 dB); están en «Tres defectos del códec nuevo», en [`VEREDICTO-VOLUMEN.md`](../../VEREDICTO-VOLUMEN.md).
 
 ## Extensión G-JUEZ: Volumen limpio, reversible y verificable (`FLOWVOL1`)
 
