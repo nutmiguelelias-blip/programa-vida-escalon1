@@ -1,0 +1,21 @@
+{
+  "caja": "S",
+  "q1_iguales": 965,
+  "q2_suma_abs": 679640741,
+  "q3_max_abs": 3724,
+  "q4_entropia_residuo": 11.272375,
+  "q5_entropia_original": 14.714507,
+  "q6_ganancia": 1.048997,
+  "q7_flac_original_bytes": 1352859,
+  "q8_mp3_bytes": 120404,
+  "volteos_iguales": 99,
+  "volteos_distintos": [
+    35
+  ],
+  "ficha_bytes": 1174419,
+  "total_bytes": 1294823,
+  "cociente": 0.9571,
+  "reconstruccion_exacta": true,
+  "sha256_reconstruido": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+  "efecto_formula": "Comparación controlada del residuo int16, FLAC nivel 12 y cabecera idéntica de 5 bytes: sin fórmula 1274695 bytes; F_{3,1} 2618132 bytes (+1343437); Toroide C-4 2960028 bytes (+1685333). Ambas inversiones comprobadas. La ficha final no usa formula.py; estas diferencias corresponden a esas fichas experimentales."
+}

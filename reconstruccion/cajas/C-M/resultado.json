@@ -1,0 +1,23 @@
+{
+    "caja":  "M",
+    "compila":  true,
+    "codigo_de_salida":  0,
+    "teoremas_demostrados":  [
+                                 "gemelos_impiden_deshacer",
+                                 "pasos_reversibles_no_quitan_gemelos",
+                                 "mas_entradas_que_salidas",
+                                 "ficha_minima",
+                                 "ficha_minima_en_bits",
+                                 "control_reversible",
+                                 "control_ficha"
+                             ],
+    "teoremas_pendientes":  [
+
+                            ],
+    "axiomas":  [
+                    "Classical.choice",
+                    "propext",
+                    "Quot.sound"
+                ],
+    "lineas":  158
+}

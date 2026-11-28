@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>La flor que regresa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+/* Lámina de herbario para una flor de bits: a un lado el toroide con el hilo de su viaje,
+   al otro la flor; debajo, el contador de vueltas como pie de lámina. */
+:root {
+  --fondo: #f3eaf1;        /* papel lila */
+  --lamina: #fbf5f9;       /* la hoja de cada lámina */
+  --tinta: #34182f;        /* tinta ciruela */
+  --bruma: #7a6276;        /* texto secundario */
+  --linea: #d8c6d5;        /* filetes */
+  --petalo: #c2256e;       /* la rueda grande y el hilo ya tendido */
+  --polen: #a86a00;        /* la rueda chica y el hilo que se está tendiendo */
+  --tallo: #1f7a4a;        /* el punto de partida */
+  --letra-titulo: "IM Fell English", "Palatino Linotype", Palatino, Georgia, serif;
+  --letra-texto: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #1d0f24; --lamina: #26132e; --tinta: #f6e9f0; --bruma: #b79fb6; --linea: #452a4d;
+    --petalo: #ff8cbc; --polen: #ffcf5c; --tallo: #7fd69a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #1d0f24; --lamina: #26132e; --tinta: #f6e9f0; --bruma: #b79fb6; --linea: #452a4d;
+  --petalo: #ff8cbc; --polen: #ffcf5c; --tallo: #7fd69a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--fondo); color: var(--tinta); font-family: var(--letra-texto); font-size: 1.0625rem; line-height: 1.55; }
+.pagina {
+  max-width: 72rem; margin: 0 auto; padding-block: 2.4rem 3.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 2.2rem;
+}
+h1 { font-family: var(--letra-titulo); font-style: italic; font-weight: 400; font-size: clamp(2.7rem, 8vw, 5rem); line-height: .98; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--letra-titulo); font-style: italic; font-weight: 400; font-size: 1.45rem; line-height: 1.2; margin: 0 0 .3rem; }
+p { margin: 0; }
+.cabeza { display: flex; flex-direction: column; gap: 1rem; }
+.entrada { font-size: 1.25rem; line-height: 1.45; max-width: 38rem; }
+.tenue { color: var(--bruma); }
+
+/* Las dos láminas */
+.escena { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.lamina { margin: 0; min-width: 0; background: var(--lamina); border: 1px solid var(--linea); outline: 1px solid var(--linea); outline-offset: 4px; padding: 1rem 1rem .9rem; display: flex; flex-direction: column; gap: .7rem; }
+.lamina canvas { display: block; width: 100%; max-width: 100%; height: auto; }
+.lamina figcaption { font-size: .98rem; color: var(--bruma); max-width: 34rem; }
+.lamina figcaption b { color: var(--tinta); font-weight: 500; }
+.rosa { color: var(--petalo); font-weight: 700; }
+.oro { color: var(--polen); font-weight: 700; }
+
+/* El pie de lámina: contador, dos relojes y pixeles fuera de lugar */
+.pie { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.4rem; border-block: 1px solid var(--linea); padding-block: 1.1rem; }
+.vuelta { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.vuelta .rotulo { font-family: var(--letra-titulo); font-style: italic; font-size: 1.2rem; color: var(--bruma); }
+.vuelta output { font-size: clamp(2.4rem, 9vw, 4.4rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
+.vuelta .de { color: var(--bruma); font-variant-numeric: tabular-nums lining-nums; }
+.relojes { display: flex; gap: 1.6rem; }
+.reloj { display: flex; align-items: center; gap: .7rem; }
+.reloj svg { width: 3.4rem; height: 3.4rem; flex: none; transform: rotate(-90deg); }
+.reloj .pista { fill: none; stroke: var(--linea); stroke-width: 5; }
+.reloj .avance { fill: none; stroke-width: 5; stroke-linecap: butt; }
+.reloj .grande { stroke: var(--petalo); }
+.reloj .chica { stroke: var(--polen); }
+.reloj p { font-size: .95rem; line-height: 1.25; color: var(--bruma); }
+.reloj output { display: block; color: var(--tinta); font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums lining-nums; }
+.estado { flex: 1 1 16rem; font-family: var(--letra-titulo); font-style: italic; font-size: 1.35rem; line-height: 1.25; min-width: 0; }
+
+/* Mandos */
+.mandos { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; }
+.grupo { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.grupo .nombre { font-size: .95rem; color: var(--bruma); margin-right: .2rem; }
+button { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 1px solid var(--linea); padding: .45rem .85rem; border-radius: 999px; line-height: 1.2; }
+button:hover { border-color: var(--bruma); }
+button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+button.principal { background: var(--petalo); border-color: var(--petalo); color: var(--fondo); font-weight: 700; padding: .65rem 1.3rem; font-size: 1.1rem; }
+button.principal:hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid var(--polen); outline-offset: 3px; }
+input[type=range] { width: 100%; accent-color: var(--petalo); margin: 0; }
+
+/* Notas al pie */
+.notas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
+.notas > div { min-width: 0; }
+.junto { white-space: nowrap; }
+
+/* El jardín: otros toroides de la misma fórmula */
+.jardin { display: flex; flex-direction: column; gap: 1.3rem; border-top: 1px solid var(--linea); padding-top: 1.6rem; }
+.jardin .titulo { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.05; margin: 0; }
+.jardin .explica { max-width: 44rem; }
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.6rem; }
+.mini { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+.mini canvas { display: block; width: 100%; max-width: 100%; height: auto; }
+.mini figcaption { font-size: .98rem; line-height: 1.35; color: var(--bruma); }
+.mini figcaption b { display: block; color: var(--tinta); font-weight: 700; }
+.notas.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.notas p { max-width: 34rem; }
+.cierre { display: flex; flex-direction: column; gap: .5rem; font-size: .98rem; color: var(--bruma); border-top: 1px solid var(--linea); padding-top: 1.1rem; }
+.cierre b { color: var(--tinta); font-weight: 500; }
+
+@media (max-width: 62rem) {
+  .notas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 52rem) {
+  .escena { grid-template-columns: minmax(0, 1fr); }
+  .flor { order: -1; }
+}
+@media (max-width: 34rem) {
+  .notas, .notas.dos { grid-template-columns: minmax(0, 1fr); }
+  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; }
+  .relojes { flex-wrap: wrap; gap: 1rem 1.6rem; }
+}
+</style>
+
+</head>
+<body>
+<div class="pagina">
+  <header class="cabeza">
+    <h1>La flor que regresa</h1>
+    <p class="entrada">Esta flor está hecha de 1&#8239;152 bits. En cada vuelta, la fórmula F<sub>2c+1,c</sub> del <span class="junto">Toroide C-4</span> los revuelve sin perder ninguno. Como nada se pierde, la flor está obligada a volver. Lo hace en la vuelta 200&#8239;067&#8239;062.</p>
+  </header>
+
+  <div class="escena">
+    <figure class="lamina toro">
+      <canvas id="toro" role="img" aria-label="Un toroide envuelto por el hilo que dibuja el viaje de la flor"></canvas>
+      <figcaption><b>El hilo del viaje.</b> Cada vuelta avanza un paso en dos ruedas a la vez: una da la vuelta larga al toroide y la otra lo rodea por el tubo. El hilo <span class="rosa">rosa</span> es el camino ya andado; el <span class="oro">dorado</span>, el que se está tendiendo. El aro verde marca el punto de partida.</figcaption>
+    </figure>
+    <figure class="lamina flor">
+      <canvas id="flor" role="img" aria-label="La flor de bits en su estado actual"></canvas>
+      <figcaption><b>La flor, 48 por 24 pixeles.</b> En <span class="rosa">rosa</span>, los 64 números que giran en la rueda grande; en <span class="oro">dorado</span>, los 8 de la rueda chica. Los aros tenues recuerdan dónde iba cada pétalo.</figcaption>
+    </figure>
+  </div>
+
+  <section class="pie" aria-label="Contador de vueltas">
+    <p class="vuelta">
+      <span class="rotulo">vuelta</span>
+      <output id="n">0</output>
+      <span class="de">de 200&#8239;067&#8239;062</span>
+    </p>
+    <div class="relojes">
+      <div class="reloj">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="pista" cx="28" cy="28" r="23"/><circle class="avance grande" id="aroGrande" cx="28" cy="28" r="23"/></svg>
+        <p>rueda grande<output id="pasoGrande">0</output>de 61&#8239;711</p>
+      </div>
+      <div class="reloj">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="pista" cx="28" cy="28" r="23"/><circle class="avance chica" id="aroChica" cx="28" cy="28" r="23"/></svg>
+        <p>rueda chica<output id="pasoChica">0</output>de 3&#8239;242</p>
+      </div>
+    </div>
+    <p class="estado" id="estado" aria-live="polite">La flor está completa.</p>
+  </section>
+
+  <section class="mandos" aria-label="Mandos">
+    <button class="principal" id="andar">Echar a andar</button>
+    <div class="grupo" role="group" aria-label="Velocidad">
+      <span class="nombre">Velocidad</span>
+      <button id="vel1" data-vel="12" aria-pressed="false">Paso a paso</button>
+      <button id="vel2" data-vel="1500" aria-pressed="true">Trote</button>
+      <button id="vel3" data-vel="150000" aria-pressed="false">Vuelo</button>
+      <button id="vel4" data-vel="6000000" aria-pressed="false">Salto</button>
+    </div>
+    <div class="grupo" role="group" aria-label="Ir a un momento del viaje">
+      <span class="nombre">Ir a</span>
+      <button id="ir1" data-ir="inicio">El inicio</button>
+      <button id="ir2" data-ir="media-vuelta">Media vuelta</button>
+      <button id="ir3" data-ir="un-paso-antes">Un paso antes</button>
+      <button id="ir4" data-ir="regreso">El regreso</button>
+    </div>
+  </section>
+  <input type="range" id="barra" min="0" max="200067062" step="1" value="0" aria-label="Vuelta del viaje">
+
+  <section class="notas" aria-label="Cómo leer la lámina">
+    <div>
+      <h2>Diez ruedas</h2>
+      <p>La fórmula reparte los 65&#8239;536 números de 16 bits en diez ruedas cerradas. Miden 61&#8239;711, 3&#8239;242, 272, 261, 22, 22 y 3 pasos, y quedan tres números que nunca se mueven. Ningún número salta de una rueda a otra.</p>
+    </div>
+    <div>
+      <h2>Dos relojes</h2>
+      <p>La flor ocupa 72 números. Giran en las dos ruedas más grandes, así que la flor solo está completa cuando los dos relojes marcan cero al mismo tiempo.</p>
+    </div>
+    <div>
+      <h2>Un toroide</h2>
+      <p>61&#8239;711 y 3&#8239;242 no comparten ningún divisor. Por eso el hilo pasa por las 200&#8239;067&#8239;062 casillas del toroide, una sola vez por cada una, antes de cerrarse.</p>
+    </div>
+    <div>
+      <h2>Media vuelta</h2>
+      <p>En la vuelta 100&#8239;033&#8239;531 la rueda grande ya regresó y la chica va justo a la mitad. La flor casi está: le faltan 80 pixeles. Una vuelta antes del regreso le faltan 588.</p>
+    </div>
+  </section>
+
+  <section class="jardin" aria-label="Más toroides de la misma fórmula">
+    <h2 class="titulo">De un toroide salen más</h2>
+    <p class="explica">La fórmula tiene siete ruedas que se mueven, y cada par de ruedas forma su propio toroide: son <span id="cuantosPares">21</span>. Cuando las dos ruedas no comparten divisores, un solo hilo recorre todas las casillas, como el de la flor. Cuando comparten alguno, el toroide se reparte en varios hilos que nunca se tocan. Aquí van seis, cada hilo con su color.</p>
+    <div class="minis" id="minis"></div>
+    <div class="notas dos">
+      <div>
+        <h2>De dos en dos</h2>
+        <p>Si la fórmula se aplica de dos en dos vueltas, la rueda de 3&#8239;242 pasos se parte en dos de 1&#8239;621, y el toroide de la flor se vuelve dos toroides de la mitad. Las diez ruedas pasan a ser catorce.</p>
+      </div>
+      <div>
+        <h2>Más dimensiones</h2>
+        <p>Dos ruedas dan un toroide como estos. Tres ruedas dan uno de tres dimensiones, y cuatro, uno de cuatro. Con todas las ruedas a la vez, cualquier dibujo que se le dé a la fórmula regresa a más tardar en la vuelta 78&#8239;117&#8239;384&#8239;760&#8239;272.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cierre">
+    <p id="comprobado">Comprobando la cuenta en este dispositivo…</p>
+    <p>Fórmula F<sub>2c+1,c</sub> y <span class="junto">Toroide C-4</span>: Programa V.I.D.A. La fórmula es reversible: lo que revuelve lo puede deshacer en un solo paso. Aquí nunca se deshace; solo se deja girar. Pieza y cuenta: Claude, 28 de noviembre de 2026.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* ============================================================================
+   LA FÓRMULA, calculada aquí mismo (nada viene precalculado salvo la flor).
+   F_{2c+1,c}(h) = (((2c+1)·h + c) mod 2^16) XOR (h >> 1)
+   Toroide C-4   = cuatro rondas (c = 1, 36, 221, 250): F y luego invertir el orden de los bits.
+   ============================================================================ */
+const CONSTANTES = [1, 36, 221, 250];
+const invertir = x => {
+  x = ((x & 0x5555) << 1) | ((x >> 1) & 0x5555);
+  x = ((x & 0x3333) << 2) | ((x >> 2) & 0x3333);
+  x = ((x & 0x0f0f) << 4) | ((x >> 4) & 0x0f0f);
+  return ((x & 0x00ff) << 8) | ((x >> 8) & 0x00ff);
+};
+const F = (h, c) => ((((2 * c + 1) * h + c) & 0xffff) ^ (h >> 1));
+const toroide = h => { for (const c of CONSTANTES) h = invertir(F(h, c)); return h; };
+
+const T = new Uint16Array(65536);                 // a dónde manda la fórmula cada número
+for (let i = 0; i < 65536; i++) T[i] = toroide(i);
+
+/* Las ruedas: se sigue cada número hasta que vuelve a sí mismo. */
+const rueda = new Int16Array(65536).fill(-1);     // en qué rueda vive cada número
+const lugar = new Int32Array(65536);              // en qué paso de su rueda está
+const ruedas = [];
+for (let i = 0; i < 65536; i++) {
+  if (rueda[i] >= 0) continue;
+  const lista = [];
+  let x = i;
+  while (rueda[x] < 0) { rueda[x] = ruedas.length; lugar[x] = lista.length; lista.push(x); x = T[x]; }
+  ruedas.push(Uint16Array.from(lista));
+}
+
+/* La flor: 24 renglones de 48 pixeles; cada 16 pixeles son un número de 16 bits. */
+const FLOR = Uint16Array.of(
+  0x0000,0x0000,0x0000, 0x0000,0x003f,0x0000, 0x0000,0x00ff,0x8000, 0x0000,0x01ff,0xc000,
+  0x00fe,0x01ff,0xc000, 0x03ff,0xc3ff,0x8000, 0x03ff,0xf3ff,0x0000, 0x01ff,0xfbfe,0x0000,
+  0x00ff,0xfdfc,0x3f00, 0x001f,0xfff7,0xfff0, 0x0001,0xffff,0xfff8, 0x0001,0xffff,0xfff8,
+  0x001f,0xfff7,0xfff0, 0x00ff,0xfdfc,0x3f00, 0x01ff,0xfbfe,0x0000, 0x03ff,0xf3ff,0x0000,
+  0x03ff,0xc3ff,0x8000, 0x00fe,0x01ff,0xc000, 0x0000,0x01ff,0xc000, 0x0000,0x01ff,0x8000,
+  0x0000,0x01bf,0x0000, 0x0000,0x0180,0x0000, 0x0000,0x0180,0x0000, 0x0000,0x0180,0x0000);
+const ANCHO = 48, ALTO = 24, PIXELES = ANCHO * ALTO;
+
+const mcd = (a, b) => (b ? mcd(b, a % b) : a);
+const largos = [...new Set(Array.from(FLOR, w => ruedas[rueda[w]].length))].sort((a, b) => b - a);
+const GRANDE = largos[0], CHICA = largos[1] || 1;
+const PERIODO = GRANDE / mcd(GRANDE, CHICA) * CHICA;     // cuándo coinciden los dos relojes
+const CORRIMIENTO = GRANDE % CHICA;                      // cuánto se recorre el hilo en cada vuelta larga
+const estaEnChica = Array.from(FLOR, w => ruedas[rueda[w]].length === CHICA);
+
+const unos = x => { let n = 0; while (x) { n += x & 1; x >>= 1; } return n; };
+const palabra = (j, n) => { const r = ruedas[rueda[FLOR[j]]]; return r[(lugar[FLOR[j]] + n % r.length) % r.length]; };
+const fuera = n => { let d = 0; for (let j = 0; j < FLOR.length; j++) d += unos(palabra(j, n) ^ FLOR[j]); return d; };
+const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+/* La cuenta se comprueba en cada dispositivo, contra valores de referencia calculados aparte en Python. */
+const MOMENTOS = { "inicio": 0, "media-vuelta": Math.floor(PERIODO / 2), "un-paso-antes": PERIODO - 1, "regreso": PERIODO };
+/* Cuántas ruedas tiene la fórmula si se aplica de «paso» en «paso» vueltas. */
+const cuentaRuedas = paso => {
+  const visto = new Uint8Array(65536);
+  let cuenta = 0;
+  for (let i = 0; i < 65536; i++) {
+    if (visto[i]) continue;
+    cuenta++;
+    let x = i;
+    while (!visto[x]) { visto[x] = 1; for (let j = 0; j < paso; j++) x = T[x]; }
+  }
+  return cuenta;
+};
+const pruebas = [
+  ruedas.map(r => r.length).reduce((m, L) => m / mcd(m, L) * L, 1) === 78117384760272,
+  cuentaRuedas(2) === 14,
+  T[0] === 42803 && T[1] === 58355 && T[2] === 45882 && T[0x1234] === 55428 && T[0xffff] === 34642,
+  ruedas.map(r => r.length).sort((a, b) => b - a).join() === "61711,3242,272,261,22,22,3,1,1,1",
+  PERIODO === 200067062,
+  fuera(PERIODO) === 0 && fuera(PERIODO - 1) === 588 && fuera(MOMENTOS["media-vuelta"]) === 80,
+];
+document.getElementById("comprobado").innerHTML = pruebas.every(Boolean)
+  ? "<b>Comprobado en este dispositivo.</b> La fórmula calculada aquí coincide con la de referencia, salen las mismas diez ruedas y la flor regresa en la vuelta " + miles(PERIODO) + " con 0 pixeles fuera de lugar."
+  : "<b>La cuenta no coincide en este dispositivo.</b> Pruebas que pasaron: " + pruebas.map(p => (p ? "sí" : "no")).join(", ") + ".";
+
+/* ============================================================================
+   ESTADO Y DIBUJO
+   ============================================================================ */
+const $ = id => document.getElementById(id);
+const lienzoToro = $("toro"), lienzoFlor = $("flor");
+const capa = document.createElement("canvas");            // el hilo ya tendido se guarda aparte para no redibujarlo siempre
+let n = 0, andando = false, velocidad = 1500, resto = 0, previo = 0, pendiente = false;
+let claveTejido = "", ultimoTejido = 0;
+let C = {};
+
+function leerColores() {
+  const css = getComputedStyle(document.documentElement);
+  for (const k of ["fondo", "lamina", "tinta", "bruma", "linea", "petalo", "polen", "tallo"]) C[k] = css.getPropertyValue("--" + k).trim();
+  claveTejido = "";
+}
+
+function medir() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const aT = lienzoToro.clientWidth, aF = lienzoFlor.clientWidth;
+  if (!aT || !aF) return;
+  lienzoToro.width = capa.width = Math.round(aT * dpr);
+  lienzoToro.height = capa.height = Math.round(aT * 0.76 * dpr);
+  lienzoFlor.width = lienzoFlor.height = Math.round(aF * dpr);
+  claveTejido = "";
+  dibujarJardin();
+  pedir();
+}
+
+/* El toroide visto desde arriba y de frente. Devuelve dónde cae en la lámina cada punto y si mira hacia nosotros. */
+const R_MAYOR = 1, R_TUBO = 0.44, ELEV = 0.58, GIRO = -0.9, DOS_PI = Math.PI * 2;
+const sE = Math.sin(ELEV), cE = Math.cos(ELEV), sG = Math.sin(GIRO), cG = Math.cos(GIRO);
+function punto(theta, phi, s) {
+  const ct = Math.cos(theta), st = Math.sin(theta), cp = Math.cos(phi), sp = Math.sin(phi);
+  const r = R_MAYOR + R_TUBO * cp;
+  const x = r * ct * cG - r * st * sG, y = r * ct * sG + r * st * cG, z = R_TUBO * sp;
+  const ny = cp * ct * sG + cp * st * cG;
+  s.x = x; s.y = y * sE + z * cE; s.frente = (-ny * cE + sp * sE) > 0;
+}
+
+/* Añade a los trazos un tramo del hilo: «o» es cuánto va corrido alrededor del tubo; t va de 0 a 1 por la vuelta larga. */
+function trazar(o, t0, t1, frente, fondo, k) {
+  const pasos = Math.max(2, Math.ceil((t1 - t0) * 430));
+  const s = {}; let antes = null, ax = 0, ay = 0;
+  for (let i = 0; i <= pasos; i++) {
+    const t = t0 + (t1 - t0) * i / pasos;
+    punto(DOS_PI * t, DOS_PI * (o + t * GRANDE / CHICA), s);
+    const X = k.cx + k.e * s.x, Y = k.cy - k.e * s.y;
+    if (i) {
+      const camino = (s.frente ? frente : fondo);
+      if (antes !== s.frente) camino.moveTo(ax, ay);
+      camino.lineTo(X, Y);
+    } else { (s.frente ? frente : fondo).moveTo(X, Y); }
+    antes = s.frente; ax = X; ay = Y;
+  }
+}
+
+function tejer(vueltasLargas, k) {
+  const g = capa.getContext("2d");
+  g.clearRect(0, 0, capa.width, capa.height);
+  g.lineCap = "round"; g.lineJoin = "round";
+
+  // El cuerpo del toroide, apenas insinuado
+  const cuerpoF = new Path2D(), cuerpoA = new Path2D(), s = {};
+  for (const phi of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+    let antes = null, ax = 0, ay = 0;
+    for (let i = 0; i <= 160; i++) {
+      punto(DOS_PI * i / 160, phi, s);
+      const X = k.cx + k.e * s.x, Y = k.cy - k.e * s.y, camino = s.frente ? cuerpoF : cuerpoA;
+      if (i === 0 || antes !== s.frente) camino.moveTo(i ? ax : X, i ? ay : Y);
+      if (i) camino.lineTo(X, Y);
+      antes = s.frente; ax = X; ay = Y;
+    }
+  }
+  g.lineWidth = k.dpr; g.strokeStyle = C.linea;
+  g.globalAlpha = 0.9; g.stroke(cuerpoF); g.globalAlpha = 0.45; g.stroke(cuerpoA);
+
+  // La guía: por dónde irá la primera vuelta larga
+  const guiaF = new Path2D(), guiaA = new Path2D();
+  trazar(0, 0, 1, guiaF, guiaA, k);
+  g.strokeStyle = C.bruma; g.lineWidth = 0.8 * k.dpr;
+  g.globalAlpha = 0.38; g.stroke(guiaF); g.globalAlpha = 0.14; g.stroke(guiaA);
+
+  // El hilo ya tendido. En las primeras vueltas largas se dibuja cada una tal cual, y se ve cómo va rodeando
+  // el tubo. Después se dibuja una muestra pareja de 28 hebras que engorda conforme el toroide se llena:
+  // así se sigue viendo el tejido en lugar de una mancha.
+  const cuantas = Math.min(vueltasLargas, MUESTRA);
+  if (cuantas > 0) {
+    const frente = new Path2D(), fondo = new Path2D();
+    for (let j = 0; j < cuantas; j++) {
+      const o = vueltasLargas <= MUESTRA ? (j * CORRIMIENTO % CHICA) / CHICA : j / MUESTRA;
+      trazar(o, 0, 1, frente, fondo, k);
+    }
+    const lleno = Math.max(0, (vueltasLargas - MUESTRA) / (CHICA - MUESTRA));   // 0 en la primera pasada, 1 al regresar
+    const volumen = g.createLinearGradient(0, k.cy - k.e, 0, k.cy + k.e);
+    volumen.addColorStop(0, C.petalo);
+    volumen.addColorStop(1, mezcla(C.petalo, "#34182f", 0.45));
+    g.lineWidth = (0.9 + 1.2 * lleno) * k.dpr;        // nunca tan gruesa que tape el tejido
+    g.strokeStyle = C.petalo; g.globalAlpha = 0.16 + 0.12 * lleno; g.stroke(fondo);
+    g.strokeStyle = volumen; g.globalAlpha = 0.62 + 0.36 * lleno; g.stroke(frente);
+  }
+  g.globalAlpha = 1;
+}
+
+const MUESTRA = 28;
+/* Mezcla dos colores escritos como #rrggbb. */
+function mezcla(a, b, t) {
+  const partes = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = partes(a), B = partes(b);
+  return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")";
+}
+
+function dibujarToro(ahora) {
+  const w = lienzoToro.width, h = lienzoToro.height, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const k = { cx: w / 2, cy: h * 0.52, e: Math.min(w / 3.15, h / 2.2), dpr };
+  const m = n % GRANDE, vueltasLargas = Math.floor(n / GRANDE);
+  const clave = vueltasLargas <= MUESTRA ? "v" + vueltasLargas : "m" + Math.floor(vueltasLargas / 60);
+  if (clave !== claveTejido && (ahora - ultimoTejido > 220 || !andando || !claveTejido)) {
+    tejer(vueltasLargas, k); claveTejido = clave; ultimoTejido = ahora;
+  }
+  const g = lienzoToro.getContext("2d");
+  g.clearRect(0, 0, w, h);
+  g.drawImage(capa, 0, 0);
+  g.lineCap = "round"; g.lineJoin = "round";
+
+  // El hilo que se está tendiendo en esta vuelta larga
+  if (m > 0 && n < PERIODO) {
+    const frente = new Path2D(), fondo = new Path2D();
+    trazar((vueltasLargas * CORRIMIENTO % CHICA) / CHICA, 0, m / GRANDE, frente, fondo, k);
+    g.strokeStyle = C.polen; g.lineWidth = 1.5 * dpr;
+    g.globalAlpha = 0.95; g.stroke(frente); g.globalAlpha = 0.3; g.stroke(fondo);
+    g.globalAlpha = 1;
+  }
+
+  // El punto de partida
+  const s = {};
+  punto(0, 0, s);
+  const hx = k.cx + k.e * s.x, hy = k.cy - k.e * s.y;
+  g.fillStyle = C.lamina; g.beginPath(); g.arc(hx, hy, 9 * dpr, 0, DOS_PI); g.fill();      // fondo liso para que se lea sobre el tejido
+  g.strokeStyle = C.tallo; g.lineWidth = 2 * dpr;
+  g.beginPath(); g.arc(hx, hy, 7 * dpr, 0, DOS_PI); g.stroke();
+  g.font = `italic ${15 * dpr}px "IM Fell English", Palatino, Georgia, serif`;
+  g.textBaseline = "middle"; g.lineJoin = "round";
+  g.strokeStyle = C.lamina; g.lineWidth = 5 * dpr; g.strokeText("inicio", hx + 13 * dpr, hy + 1 * dpr);
+  g.fillStyle = C.tallo; g.fillText("inicio", hx + 13 * dpr, hy + 1 * dpr);
+
+  // Dónde va la flor ahora
+  punto(DOS_PI * m / GRANDE, DOS_PI * (n % CHICA) / CHICA, s);
+  const px = k.cx + k.e * s.x, py = k.cy - k.e * s.y;
+  g.globalAlpha = s.frente ? 0.3 : 0.14; g.fillStyle = C.polen;
+  g.beginPath(); g.arc(px, py, 11 * dpr, 0, DOS_PI); g.fill();
+  g.globalAlpha = s.frente ? 1 : 0.55;
+  g.beginPath(); g.arc(px, py, 4.5 * dpr, 0, DOS_PI); g.fill();
+  g.strokeStyle = C.lamina; g.lineWidth = 1.5 * dpr; g.stroke();
+  g.globalAlpha = 1;
+}
+
+function dibujarFlor() {
+  const w = lienzoFlor.width, h = lienzoFlor.height, g = lienzoFlor.getContext("2d");
+  const cw = w / ANCHO, ch = h / ALTO, rx = cw * 0.4, ry = ch * 0.4;
+  g.clearRect(0, 0, w, h);
+  for (let j = 0; j < FLOR.length; j++) {
+    const ahora = palabra(j, n), antes = FLOR[j], fila = Math.floor(j / 3), col0 = (j % 3) * 16;
+    const color = estaEnChica[j] ? C.polen : C.petalo;
+    for (let b = 0; b < 16; b++) {
+      const bit = 15 - b, x = (col0 + b + 0.5) * cw, y = (fila + 0.5) * ch;
+      if ((ahora >> bit) & 1) {
+        g.globalAlpha = 1; g.fillStyle = color;
+        g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, DOS_PI); g.fill();
+      } else if ((antes >> bit) & 1) {
+        g.globalAlpha = 0.55; g.strokeStyle = C.bruma; g.lineWidth = Math.max(1, cw * 0.07);
+        g.beginPath(); g.ellipse(x, y, rx * 0.8, ry * 0.8, 0, 0, DOS_PI); g.stroke();
+      } else {
+        g.globalAlpha = 1; g.fillStyle = C.linea;
+        g.beginPath(); g.arc(x, y, Math.max(0.6, cw * 0.07), 0, DOS_PI); g.fill();
+      }
+    }
+  }
+  g.globalAlpha = 1;
+}
+
+const ARO = 2 * Math.PI * 23;
+function pintarLectura() {
+  const d = fuera(n);
+  $("n").textContent = miles(n);
+  $("pasoGrande").textContent = miles(n % GRANDE);
+  $("pasoChica").textContent = miles(n % CHICA);
+  $("aroGrande").setAttribute("stroke-dasharray", `${ARO * (n % GRANDE) / GRANDE} ${ARO}`);
+  $("aroChica").setAttribute("stroke-dasharray", `${ARO * (n % CHICA) / CHICA} ${ARO}`);
+  $("barra").value = n;
+  $("andar").textContent = andando ? "Detener" : (n >= PERIODO ? "Volver a empezar" : "Echar a andar");
+  let frase;
+  if (n === 0) frase = "La flor está completa.";
+  else if (n >= PERIODO) frase = "La flor volvió. Ningún pixel fuera de lugar.";
+  else if (d === 0) frase = "La flor está completa.";
+  else if (n % GRANDE === 0) frase = `La rueda grande volvió a cero. Faltan ${miles(d)} pixeles.`;
+  else frase = `${miles(d)} de ${miles(PIXELES)} pixeles fuera de lugar.`;
+  if ($("estado").textContent !== frase) $("estado").textContent = frase;
+}
+
+function cuadro(ahora) {
+  pendiente = false;
+  if (andando) {
+    resto += velocidad * Math.min(0.1, (ahora - previo) / 1000);
+    const pasos = Math.floor(resto);
+    resto -= pasos; n += pasos;
+    if (n >= PERIODO) { n = PERIODO; andando = false; }
+  }
+  previo = ahora;
+  dibujarToro(ahora); dibujarFlor(); pintarLectura();
+  if (andando) pedir();
+}
+function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(cuadro); } }
+
+/* ============================================================================
+   EL JARDÍN: otros toroides que guarda la misma fórmula. Cada par de ruedas forma uno.
+   Dos ruedas de a y b pasos dan a·b casillas; si su divisor común es d, hay d hilos.
+   ============================================================================ */
+const JARDIN = [[22, 22], [22, 3], [272, 22], [261, 3], [261, 22], [272, 261]];
+const largosQueSeMueven = ruedas.map(r => r.length).filter(L => L > 1);
+
+function sembrar() {
+  const m = largosQueSeMueven.length;
+  $("cuantosPares").textContent = String(m * (m - 1) / 2);
+  const hay = (a, b) => (a === b
+    ? largosQueSeMueven.filter(L => L === a).length >= 2
+    : largosQueSeMueven.includes(a) && largosQueSeMueven.includes(b));
+  $("minis").innerHTML = JARDIN.filter(([a, b]) => hay(a, b)).map(([a, b]) => {
+    const d = mcd(a, b), pasos = a * b / d;
+    return `<figure class="mini"><canvas data-a="${a}" data-b="${b}" role="img" aria-label="Toroide de las ruedas de ${a} y ${b} pasos"></canvas>
+      <figcaption><b>Ruedas de ${miles(a)} y ${miles(b)} pasos</b>${d === 1 ? "Un solo hilo" : d + " hilos"} de ${miles(pasos)} pasos${d === 1 ? "" : " cada uno"}.</figcaption></figure>`;
+  }).join("");
+}
+
+function cuerpo(g, k) {
+  const delante = new Path2D(), detras = new Path2D(), s = {};
+  for (const phi of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+    let antes = null, ax = 0, ay = 0;
+    for (let i = 0; i <= 120; i++) {
+      punto(DOS_PI * i / 120, phi, s);
+      const X = k.cx + k.e * s.x, Y = k.cy - k.e * s.y, camino = s.frente ? delante : detras;
+      if (i === 0 || antes !== s.frente) camino.moveTo(i ? ax : X, i ? ay : Y);
+      if (i) camino.lineTo(X, Y);
+      antes = s.frente; ax = X; ay = Y;
+    }
+  }
+  g.lineWidth = k.dpr; g.strokeStyle = C.linea;
+  g.globalAlpha = 0.9; g.stroke(delante); g.globalAlpha = 0.45; g.stroke(detras);
+}
+
+function dibujarJardin() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), colores = [C.petalo, C.polen, C.tallo];
+  for (const lienzo of document.querySelectorAll("#minis canvas")) {
+    const ancho = lienzo.clientWidth;
+    if (!ancho) continue;
+    const w = lienzo.width = Math.round(ancho * dpr), h = lienzo.height = Math.round(ancho * 0.74 * dpr);
+    const k = { cx: w / 2, cy: h * 0.52, e: Math.min(w / 3.15, h / 2.2), dpr };
+    const g = lienzo.getContext("2d");
+    g.clearRect(0, 0, w, h); g.lineCap = "round"; g.lineJoin = "round";
+    cuerpo(g, k);
+    const a = Number(lienzo.dataset.a), b = Number(lienzo.dataset.b), d = mcd(a, b);
+    const largas = b / d, giros = a / d;                 // cada hilo da b/d vueltas largas y a/d giros al tubo
+    const pasos = Math.min(40000, Math.ceil(giros * 22 + largas * 60));
+    const s = {};
+    for (let r = 0; r < d; r++) {                        // el hilo r arranca r pasos más adelante alrededor del tubo
+      const frente = new Path2D(), fondo = new Path2D();
+      let antes = null, ax = 0, ay = 0;
+      for (let i = 0; i <= pasos; i++) {
+        const t = i / pasos;
+        punto(DOS_PI * t * largas, DOS_PI * (r / b + t * giros), s);
+        const X = k.cx + k.e * s.x, Y = k.cy - k.e * s.y, camino = s.frente ? frente : fondo;
+        if (i === 0 || antes !== s.frente) camino.moveTo(i ? ax : X, i ? ay : Y);
+        if (i) camino.lineTo(X, Y);
+        antes = s.frente; ax = X; ay = Y;
+      }
+      g.strokeStyle = colores[r % colores.length]; g.lineWidth = (d > 1 ? 1.3 : 1) * dpr;
+      g.globalAlpha = 0.2; g.stroke(fondo);
+      g.globalAlpha = 0.92; g.stroke(frente);
+    }
+    g.globalAlpha = 1;
+  }
+}
+
+/* ============================================================================
+   MANDOS
+   ============================================================================ */
+function irA(valor) { n = Math.max(0, Math.min(PERIODO, Math.round(valor))); resto = 0; claveTejido = ""; pedir(); }
+function momentoDelEnlace() {
+  const nombre = location.hash.replace("#", "");
+  if (nombre in MOMENTOS) { andando = false; irA(MOMENTOS[nombre]); }
+}
+
+$("andar").addEventListener("click", () => {
+  if (!andando && n >= PERIODO) n = 0;
+  andando = !andando; previo = performance.now(); resto = 0; pedir();
+});
+for (const b of document.querySelectorAll("[data-vel]")) {
+  b.addEventListener("click", () => {
+    velocidad = Number(b.dataset.vel);
+    for (const o of document.querySelectorAll("[data-vel]")) o.setAttribute("aria-pressed", String(o === b));
+  });
+}
+for (const b of document.querySelectorAll("[data-ir]")) {
+  b.addEventListener("click", () => {
+    andando = false;
+    if (location.hash.replace("#", "") === b.dataset.ir) irA(MOMENTOS[b.dataset.ir]);
+    else location.hash = b.dataset.ir;          // el enlace recuerda el momento; hashchange hace el salto
+  });
+}
+$("barra").addEventListener("input", e => irA(Number(e.target.value)));
+window.addEventListener("hashchange", momentoDelEnlace);
+window.addEventListener("resize", medir);
+if (window.ResizeObserver) new ResizeObserver(medir).observe(lienzoFlor);
+const oscuro = window.matchMedia("(prefers-color-scheme: dark)");
+(oscuro.addEventListener ? oscuro.addEventListener.bind(oscuro, "change") : oscuro.addListener.bind(oscuro))(() => { leerColores(); dibujarJardin(); pedir(); });
+new MutationObserver(() => { leerColores(); dibujarJardin(); pedir(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(pedir);
+
+function arrancar(guardado) {
+  leerColores();
+  sembrar();
+  if (guardado && Number.isFinite(guardado.n)) n = Math.max(0, Math.min(PERIODO, guardado.n));
+  medir();
+  momentoDelEnlace();
+  pedir();
+}
+const caliente = window.claude && window.claude.hot;
+if (caliente && caliente.snapshot) caliente.snapshot(() => ({ n }));
+if (caliente && caliente.ready) caliente.ready(arrancar); else arrancar((caliente && caliente.data) || {});
+})();
+</script>
+</body>
+</html>

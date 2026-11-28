@@ -33,3 +33,39 @@ a936887f74b76799da028b606b19c3d18b03f4f2b6c03ba830186372aaf11d4c  sobre-T3-flow-
 b6c196d16452237517c65f80c6099fcd521661ace96141285c922de9c51bebc4  sobre-caja-negra-incertidumbre-20261127-0950.zip
 # Fecha: 2026-11-27T09:50:06 | Origen: D:\antigravity-trabajo\caja-negra-incertidumbre | Archivos: 60
 # Causa de apertura: ninguna (sellado sin abrir)
+bbbd3aa82ddc826fed0accb5cd54d0783fd32ad458940463959240f3a16f2e7c  sobre-reconstruccion-G-D-20261128-1213.zip
+# Fecha: 2026-11-28T12:13:39 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\G-D | Archivos: 14
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:13:39] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-G-D | Motivo: Auditoría formal con verificar_cajas.py: huella del PCM entregado contra la huella objetivo
+08249e186145d7d7da21c0f00f2c3428b9f09defe1e7111afc4a70ca6214f4d7  sobre-reconstruccion-C-D-20261128-1213.zip
+# Fecha: 2026-11-28T12:13:41 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\C-D | Archivos: 20
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:13:41] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-C-D | Motivo: Auditoría formal con verificar_cajas.py: huella del PCM entregado contra la huella objetivo
+86797ed37ea607394469064f23e3b9259811f78278ff07ec9f5c147bae617ffc  sobre-reconstruccion-G-M-20261128-1213.zip
+# Fecha: 2026-11-28T12:13:46 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\G-M | Archivos: 12
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:13:46] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-G-M | Motivo: Auditoría formal con verificar_cajas.py: recompilación de Demostracion.lean, lista blanca de axiomas y enunciados idénticos
+5638570ad86348838620f78774c847f31d0679ff508f6ad902bb6422aba04837  sobre-reconstruccion-C-M-20261128-1213.zip
+# Fecha: 2026-11-28T12:13:46 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\C-M | Archivos: 17
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:13:46] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-C-M | Motivo: Auditoría formal con verificar_cajas.py: recompilación de Demostracion.lean, lista blanca de axiomas y enunciados idénticos
+8117a217259bf948a9bfbd832ee45eae60a84c81188916baa46362d3ff4cadf6  sobre-reconstruccion-G-S-20261128-1213.zip
+# Fecha: 2026-11-28T12:13:46 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\G-S | Archivos: 51
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:13:46] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-G-S | Motivo: Cierre de turno sin entregar RESULTADO.md completo (se agotó el tiempo); se auditaron las partes 1 y 2 y el gemelo
+2a7c5dd128a65942b754f02b745e6b7837e4c46c2e7125abbdbe1bf8036e1145  sobre-reconstruccion-C-S-20261128-1213.zip
+# Fecha: 2026-11-28T12:13:49 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\C-S | Archivos: 347
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:13:49] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-C-S | Motivo: Auditoría formal con verificar_cajas.py: reconstructor ejecutado en carpeta sin el original, gemelo recodificado
+0f925b4da5b35b5add04a3c90fd15d971969ad8f52156532b6dca52f7c06f34d  sobre-reconstruccion-G-R-20261128-1214.zip
+# Fecha: 2026-11-28T12:14:26 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\G-R | Archivos: 329
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:14:26] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-G-R | Motivo: Auditoría formal con verificar_cajas.py: mejor intento contra el original secreto y gemelos recodificados
+56bc8857bff5b6d6d0c8e56508202c93d2e3f65f19859977ab0813f73feff093  sobre-reconstruccion-C-R-20261128-1214.zip
+# Fecha: 2026-11-28T12:14:58 | Origen: D:\antigravity-trabajo\apuesta-reconstruccion\C-R | Archivos: 230
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:14:58] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-C-R | Motivo: Auditoría formal con verificar_cajas.py: mejor intento contra el original secreto y gemelos recodificados
+838b4dbec88a3926b29ce8b5da64f8c8c7c15866fed58eba02860b52389ae42b  sobre-reconstruccion-juez-20261128-1215.zip
+# Fecha: 2026-11-28T12:15:13 | Origen: D:\antigravity-trabajo\juez-apuesta-20261128 | Archivos: 5
+# Causa de apertura: ninguna (sellado sin abrir)
+# APERTURA: [2026-11-28T12:15:13] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: reconstruccion-juez | Motivo: Auditoría formal: se guardó el dictamen sin cambios y se comprobó que el juez solo recibió la pregunta

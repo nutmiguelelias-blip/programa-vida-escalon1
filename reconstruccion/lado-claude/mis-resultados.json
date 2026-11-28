@@ -1,0 +1,185 @@
+{
+  "caso_D": {
+    "objetivo_bytes": 30725016,
+    "fuente_mp3_bytes": 2560461,
+    "recetas": [
+      {
+        "receta": "-ar 48000 -c:a pcm_s16le",
+        "bytes": 30725016,
+        "huella_igual": true
+      },
+      {
+        "receta": "-ar 48000 -ac 2 -sample_fmt s16",
+        "bytes": 30725016,
+        "huella_igual": true
+      },
+      {
+        "receta": "decodificador entero (-c:a mp3) -ar 48000",
+        "bytes": 30725016,
+        "huella_igual": false,
+        "tramas_de_mas": 0,
+        "muestras_distintas": 4991025,
+        "porcentaje_iguales": 67.5117,
+        "dif_max": 2
+      },
+      {
+        "receta": "aresample soxr 48000",
+        "bytes": 30725016,
+        "huella_igual": false,
+        "tramas_de_mas": 0,
+        "muestras_distintas": 350018,
+        "porcentaje_iguales": 97.7216,
+        "dif_max": 1
+      },
+      {
+        "receta": "-ar 48000 -bitexact",
+        "bytes": 30725016,
+        "huella_igual": true
+      }
+    ],
+    "logrado": true
+  },
+  "tramo_S": {
+    "q1_iguales": 965,
+    "porcentaje_iguales": 0.067,
+    "q2_suma_abs": 679640741,
+    "q3_max_abs": 3724,
+    "q4_entropia_residuo": 11.272375,
+    "q5_entropia_original": 14.714507,
+    "q6_ganancia": 1.048997,
+    "q7_flac_original_bytes": 1352859,
+    "q8_mp3_bytes": 120404,
+    "volteos_iguales": 99,
+    "volteos_distintos": [
+      35
+    ],
+    "error_decodificada_db": -20.85,
+    "error_con_volumen_corregido_db": -22.18
+  },
+  "ficha_sencilla_claude": {
+    "residuo_directo": {
+      "ficha_bytes": 1282790,
+      "total_bytes": 1403194,
+      "cociente": 1.0372,
+      "ficha_sobre_flac": 0.9482
+    },
+    "residuo_con_volumen": {
+      "ficha_bytes": 1292924,
+      "total_bytes": 1413328,
+      "cociente": 1.0447,
+      "ficha_sobre_flac": 0.9557
+    }
+  },
+  "formula_sobre_decodificada": {
+    "sin fórmula (decodificada)": {
+      "muestras_iguales_al_original": 965,
+      "error_db": -20.85
+    },
+    "F c=1": {
+      "muestras_iguales_al_original": 40,
+      "error_db": 8.48
+    },
+    "deshacer F c=1": {
+      "muestras_iguales_al_original": 19,
+      "error_db": 8.81
+    },
+    "F c=36": {
+      "muestras_iguales_al_original": 26,
+      "error_db": 9.62
+    },
+    "deshacer F c=36": {
+      "muestras_iguales_al_original": 25,
+      "error_db": 9.59
+    },
+    "F c=221": {
+      "muestras_iguales_al_original": 27,
+      "error_db": 9.61
+    },
+    "deshacer F c=221": {
+      "muestras_iguales_al_original": 22,
+      "error_db": 9.6
+    },
+    "F c=250": {
+      "muestras_iguales_al_original": 27,
+      "error_db": 9.61
+    },
+    "deshacer F c=250": {
+      "muestras_iguales_al_original": 22,
+      "error_db": 9.6
+    },
+    "Toroide C-4": {
+      "muestras_iguales_al_original": 18,
+      "error_db": 9.62
+    },
+    "deshacer Toroide C-4": {
+      "muestras_iguales_al_original": 22,
+      "error_db": 9.61
+    }
+  },
+  "tramo_R": {
+    "volteos_iguales": 42,
+    "volteos_distintos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      22,
+      25,
+      26,
+      27,
+      28,
+      32,
+      33,
+      35,
+      36,
+      37,
+      38,
+      39,
+      44,
+      46,
+      48,
+      49,
+      52,
+      53,
+      54,
+      55,
+      61,
+      62,
+      65,
+      67,
+      68,
+      70,
+      73,
+      74,
+      75,
+      76,
+      77,
+      81,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      91,
+      92,
+      93,
+      95,
+      98,
+      99
+    ],
+    "decodificada_iguales_al_original": 1680,
+    "error_decodificada_db": -22.69,
+    "recodificar_la_decodificada_da_pista_mp3": false
+  }
+}

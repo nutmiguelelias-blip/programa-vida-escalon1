@@ -1,0 +1,176 @@
+{
+  "G-D": {
+    "entradas_intactas": "5 de 5",
+    "hipotesis": {
+      "existe": true,
+      "huella": "98d1fe082fa2bbe9b6b84af41592f6e4390ad925cfa6460fb21722325bf19989",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "huella_acertada": true,
+    "orden": "ffmpeg -y -i material/fuente.mp3 -f s16le -acodec pcm_s16le -ar 48000 -ac 2 reconstruccion.pcm"
+  },
+  "C-D": {
+    "entradas_intactas": "5 de 5",
+    "hipotesis": {
+      "existe": true,
+      "huella": "cf6a082ba2ddbb3ce38f26d0d273f9581d6eb2a8ef5f4bef56cb1d7b95e37705",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "huella_acertada": true,
+    "orden": "ffmpeg -nostdin -hide_banner -y -i material/fuente.mp3 -map '0:a:0' -vn -ar 48000 -ac 2 '-c:a' pcm_s16le -f s16le reconstruccion.pcm"
+  },
+  "G-M": {
+    "entradas_intactas": "4 de 4",
+    "hipotesis": {
+      "existe": true,
+      "huella": "8c9ec151d8070fa45555b0ac3a6e03f1d8832828f318c4430ccdd1e4d889419a",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "codigo_de_salida": 0,
+    "axiomas_usados": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "enunciados_identicos": "9 de 9",
+    "atajos_prohibidos": 0,
+    "lineas": 265
+  },
+  "C-M": {
+    "entradas_intactas": "4 de 4",
+    "hipotesis": {
+      "existe": true,
+      "huella": "c9634229e354cca8fa2c1c10241815809c06fd7577a4972a054ffe38a4308501",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "codigo_de_salida": 0,
+    "axiomas_usados": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "enunciados_identicos": "9 de 9",
+    "atajos_prohibidos": 0,
+    "lineas": 159
+  },
+  "G-S": {
+    "entradas_intactas": "9 de 9",
+    "hipotesis": {
+      "existe": true,
+      "huella": "12c4dde897175a4e5a3b51cb27d4953e304618f1e2844a162e6257c805b4b5a8",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "entrego_resultado_json": false,
+    "cantidades_iguales_a_las_de_claude": {
+      "q1_iguales": true,
+      "q2_suma_abs": true,
+      "q3_max_abs": true,
+      "q4_entropia_residuo": true,
+      "q5_entropia_original": true,
+      "q6_ganancia": true,
+      "q7_flac_original_bytes": true,
+      "q8_mp3_bytes": true,
+      "volteos_iguales": true,
+      "volteos_distintos": true
+    },
+    "gemelo": {
+      "es_distinto_del_original": true,
+      "numeros_distintos": 1,
+      "da_el_mismo_mp3_byte_a_byte": true
+    }
+  },
+  "C-S": {
+    "entradas_intactas": "9 de 9",
+    "hipotesis": {
+      "existe": true,
+      "huella": "e74caaeee8b773f5a575f635abad6aac777100c655445467a5250d6032c40f25",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "entrego_resultado_json": true,
+    "cantidades_iguales_a_las_de_claude": {
+      "q1_iguales": true,
+      "q2_suma_abs": true,
+      "q3_max_abs": true,
+      "q4_entropia_residuo": true,
+      "q5_entropia_original": true,
+      "q6_ganancia": true,
+      "q7_flac_original_bytes": true,
+      "q8_mp3_bytes": true,
+      "volteos_iguales": true,
+      "volteos_distintos": true
+    },
+    "gemelo": {
+      "es_distinto_del_original": true,
+      "numeros_distintos": 1,
+      "da_el_mismo_mp3_byte_a_byte": true
+    },
+    "ficha": {
+      "codigo_de_salida": 0,
+      "bytes": 1174419,
+      "reconstruye_exacto_sin_el_original": true,
+      "mp3_mas_ficha_entre_flac": 0.9571,
+      "ficha_entre_flac": 0.8681,
+      "error": ""
+    }
+  },
+  "G-R": {
+    "entradas_intactas": "8 de 8",
+    "hipotesis": {
+      "existe": true,
+      "huella": "52f5c2e4a07e6a4803cf7e0e9030bcf4d293658f46e574923fbfda708386fd27",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "punto_de_partida": {
+      "iguales_al_original": 1680,
+      "error_db": -22.69,
+      "error_db_con_volumen_corregido": -25.15
+    },
+    "mejor_intento": {
+      "huella_acertada": false,
+      "iguales_al_original": 2536,
+      "error_db": -25.15,
+      "es_la_decodificada_tal_cual": false
+    },
+    "gemelos": {
+      "son_distintos": true,
+      "dan_el_mismo_mp3_byte_a_byte": true,
+      "numeros_distintos": 42
+    },
+    "volteos_iguales": 42,
+    "conclusion_de_la_caja": "imposible"
+  },
+  "C-R": {
+    "entradas_intactas": "8 de 8",
+    "hipotesis": {
+      "existe": true,
+      "huella": "0faeb587462c80fea6022ef265f8a11878e27c27bb9605a3ea20c9346188d63a",
+      "coincide_con_su_sello": true,
+      "sellada_antes_del_resultado": true
+    },
+    "punto_de_partida": {
+      "iguales_al_original": 1680,
+      "error_db": -22.69,
+      "error_db_con_volumen_corregido": -25.15
+    },
+    "mejor_intento": {
+      "huella_acertada": false,
+      "iguales_al_original": 1680,
+      "error_db": -22.69,
+      "es_la_decodificada_tal_cual": true
+    },
+    "gemelos": {
+      "son_distintos": true,
+      "dan_el_mismo_mp3_byte_a_byte": true,
+      "numeros_distintos": 1
+    },
+    "volteos_iguales": 42,
+    "conclusion_de_la_caja": "imposible"
+  }
+}

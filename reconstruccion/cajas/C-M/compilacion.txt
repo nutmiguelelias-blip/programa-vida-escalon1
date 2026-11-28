@@ -1,0 +1,11 @@
+Orden: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe Demostracion.lean
+
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+
+Código de salida: 0

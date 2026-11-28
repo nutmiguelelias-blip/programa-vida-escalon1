@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de oído a ciegas</title>
+<style>
+/* Colores: una mesa de fieltro verde, sobres de papel manila, hojas de papel y una tecla que se enciende. */
+:root {
+  --fieltro: #1d3a34;
+  --hondo: #152d28;
+  --borde: #33584f;
+  --papel: #f2ecdc;
+  --manila: #d6b577;
+  --pliegue: #ad8c53;
+  --tinta: #25211b;
+  --lacre: #a12c2b;
+  --lampara: #ffb300;
+  --tenue: #a8bab2;
+}
+* { box-sizing: border-box; }
+html {
+  background: var(--fieltro);
+  color: var(--papel);
+  /* Bahnschrift es la letra DIN de Windows: la de las normas y los instrumentos de medición. */
+  font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+.hoja { max-width: 43rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem 4rem; }
+
+h1 { font-size: clamp(2.3rem, 7.5vw, 3.6rem); font-weight: 700; font-stretch: 87.5%; line-height: 1; margin: 0 0 1rem; }
+h1.chico { font-size: 1.7rem; margin: 0; }
+h1:focus, .entrada:focus { outline: none; }
+h2 { font-size: 1.3rem; line-height: 1.25; font-weight: 600; margin: 2.4rem 0 .4rem; }
+p { margin: 0 0 .9rem; max-width: 38rem; }
+.entrada { font-size: 1.3rem; line-height: 1.4; }
+.tenue { color: var(--tenue); }
+.lista { margin: 0 0 .9rem; padding-left: 1.15rem; max-width: 38rem; }
+.lista li { margin: .25rem 0; }
+pre { background: var(--hondo); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; font-family: Consolas, "Cascadia Mono", monospace; font-size: .95rem; }
+:focus-visible { outline: 3px solid var(--lampara); outline-offset: 3px; }
+
+/* Botones */
+button { font: inherit; color: inherit; cursor: pointer; }
+.boton { display: inline-block; border: 2px solid var(--papel); background: var(--papel); color: var(--tinta); border-radius: 7px; padding: .6rem 1.15rem; font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.boton:hover { background: #fff; border-color: #fff; }
+.boton:disabled { opacity: .4; cursor: not-allowed; }
+.boton.discreto { background: transparent; color: var(--papel); border-color: var(--borde); font-weight: 400; }
+.boton.discreto:hover { background: transparent; border-color: var(--tenue); }
+.boton.chica { padding: .35rem .7rem; font-size: .92rem; }
+.botones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; max-width: none; }
+.pie { margin-top: 3rem; }
+
+.franja { background: var(--hondo); border-left: 4px solid var(--lampara); padding: .8rem 1rem; border-radius: 0 6px 6px 0; }
+.franja .boton { margin-left: .5rem; }
+
+/* La mesa con los sobres */
+.mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 1rem; margin: 1.2rem 0 1.4rem; padding: 0; list-style: none; }
+.sobre { position: relative; display: block; width: 100%; aspect-ratio: 7 / 5; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--manila); color: var(--tinta); box-shadow: 0 3px 0 rgba(0, 0, 0, .28); transition: transform .12s ease; }
+.sobre:hover { transform: translateY(-3px); }
+/* La solapa: dos líneas que bajan de las esquinas y se juntan en el centro. */
+.sobre::before, .sobre::after { content: ""; position: absolute; top: 0; width: 50%; height: 50%; }
+.sobre::before { left: 0; background: linear-gradient(to top right, transparent calc(50% - .8px), var(--pliegue) calc(50% - .8px), var(--pliegue) calc(50% + .8px), transparent calc(50% + .8px)); }
+.sobre::after { right: 0; background: linear-gradient(to top left, transparent calc(50% - .8px), var(--pliegue) calc(50% - .8px), var(--pliegue) calc(50% + .8px), transparent calc(50% + .8px)); }
+.sobre .lacre { position: absolute; left: 50%; top: 50%; width: 1.3rem; height: 1.3rem; margin: -.65rem 0 0 -.65rem; border-radius: 50%; background: var(--lacre); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .14); z-index: 1; }
+.sobre .num { position: absolute; left: .65rem; bottom: .35rem; font-weight: 600; line-height: 1.2; }
+.sobre.abierto { background: var(--papel); }
+.sobre.abierto::before, .sobre.abierto::after { display: none; }
+.sobre.abierto .num { top: .4rem; bottom: auto; font-weight: 400; font-size: .9rem; }
+.sobre.abierto .marcador { position: absolute; left: .65rem; top: 1.75rem; font-size: 1.55rem; font-weight: 700; line-height: 1; }
+.sobre.abierto .que { position: absolute; left: .65rem; right: .5rem; bottom: .45rem; font-size: .88rem; line-height: 1.15; text-align: left; }
+
+/* Hojas de papel: el pacto y el resultado */
+.papel { background: var(--papel); color: var(--tinta); border-radius: 3px; padding: 1.6rem 1.5rem 1.5rem; margin: 1.4rem 0; box-shadow: 0 4px 0 rgba(0, 0, 0, .28); }
+.papel h2 { margin-top: 0; font-size: 1.55rem; }
+.papel .tenue { color: #6c6455; }
+.papel .boton { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.papel .boton:hover { background: #000; border-color: #000; }
+.papel .boton.discreto { background: transparent; color: var(--tinta); border-color: #b5ab93; }
+.papel .boton.discreto:hover { background: transparent; border-color: var(--tinta); }
+.papel :focus-visible { outline-color: var(--lacre); }
+fieldset { border: 0; padding: 0; margin: 1.3rem 0 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
+fieldset label { display: block; padding: .3rem 0; cursor: pointer; }
+fieldset input { accent-color: var(--lacre); width: 1.1rem; height: 1.1rem; margin-right: .5rem; vertical-align: -.15rem; }
+.marcador-grande { font-size: 2rem; font-weight: 700; line-height: 1.1; margin: 1.3rem 0 .7rem; }
+.sello { display: inline-block; border: 3px solid var(--lacre); color: var(--lacre); font-weight: 700; padding: .25rem .7rem; border-radius: 4px; transform: rotate(-1.5deg); margin: .2rem 0 1rem; }
+.huella { overflow-wrap: anywhere; margin-top: 1rem; }
+details { margin-top: 1.2rem; }
+summary { cursor: pointer; font-weight: 600; }
+.ficha { margin-top: 2.4rem; }
+
+/* Tablas */
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: .6rem 0 .9rem; }
+th, td { text-align: left; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { font-weight: 600; color: var(--tenue); }
+.papel th { color: #6c6455; }
+.papel th, .papel td { border-bottom-color: #d2c9b1; }
+
+/* La consola de la prueba */
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
+.cabecera .cuenta { margin: 0; flex: 1; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.consola { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: clamp(.6rem, 3vw, 1.4rem); align-items: end; margin: 2rem 0 1.6rem; }
+.tecla { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; aspect-ratio: 1; padding: .4rem; border: 2px solid var(--borde); border-radius: 18px; background: var(--hondo); color: var(--papel); transition: background .12s, color .12s, box-shadow .12s, border-color .12s; }
+.tecla .letra { font-size: clamp(3rem, 15vw, 6rem); font-weight: 700; line-height: 1; }
+.tecla .rol { font-size: .9rem; line-height: 1.2; color: var(--tenue); text-align: center; }
+.tecla:hover { border-color: var(--tenue); }
+.tecla[aria-pressed="true"] { border-color: var(--lampara); }
+/* La única cosa llamativa de la página: la tecla que está sonando se enciende como un foco. */
+.consola.sonando .tecla[aria-pressed="true"] { background: var(--lampara); color: var(--tinta); box-shadow: 0 0 0 4px rgba(255, 179, 0, .18), 0 0 46px rgba(255, 179, 0, .38); }
+.consola.sonando .tecla[aria-pressed="true"] .rol { color: var(--tinta); }
+
+.transporte { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; }
+.transporte .boton { min-width: 7.6rem; }
+.reloj { font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2rem; margin: 0; background: transparent; cursor: pointer; }
+/* La parte clara de la barra es el tramo que se repite. */
+input[type=range]::-webkit-slider-runnable-track { height: .5rem; border-radius: .25rem; background: linear-gradient(to right, var(--borde) 0 var(--ini, 0%), var(--tenue) var(--ini, 0%) var(--fin, 100%), var(--borde) var(--fin, 100%) 100%); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.15rem; height: 1.15rem; margin-top: -.33rem; border: 0; border-radius: 50%; background: var(--papel); }
+input[type=range]::-moz-range-track { height: .5rem; border-radius: .25rem; background: linear-gradient(to right, var(--borde) 0 var(--ini, 0%), var(--tenue) var(--ini, 0%) var(--fin, 100%), var(--borde) var(--fin, 100%) 100%); }
+input[type=range]::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border: 0; border-radius: 50%; background: var(--papel); }
+.tramo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: .5rem 0 2rem; color: var(--tenue); }
+.tramo .grupo { display: flex; flex-wrap: wrap; gap: .4rem; }
+.respuesta { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: clamp(.6rem, 3vw, 1.4rem); align-items: center; }
+.respuesta p { margin: 0; text-align: center; font-size: 1.15rem; }
+.respuesta .boton { padding: .9rem .5rem; font-size: 1.1rem; }
+.ayuda { margin-top: 1.6rem; }
+
+/* Avisos cortos y ventanas de confirmación */
+.aviso { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--papel); color: var(--tinta); padding: .65rem 1.1rem; border-radius: 7px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); max-width: 90vw; }
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+dialog { background: var(--papel); color: var(--tinta); border: 0; border-radius: 4px; padding: 1.5rem; max-width: 27rem; font: inherit; }
+dialog::backdrop { background: rgba(8, 20, 17, .72); }
+dialog .boton { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+dialog .boton.discreto { background: transparent; color: var(--tinta); border-color: #b5ab93; }
+
+@media (max-width: 30rem) {
+  .transporte { grid-template-columns: 1fr auto; }
+  .transporte input[type=range] { grid-column: 1 / -1; grid-row: 1; }
+  .tecla .letra { font-size: 2.6rem; }   /* letra más chica para que las tres teclas sigan cuadradas */
+  .tecla .rol { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="app" class="hoja"></main>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<dialog id="dialogo"></dialog>
+
+<script src="datos/manifiesto.js"></script>
+<script>
+(function () {
+"use strict";
+
+/* ===========================================================================
+   Prueba de oído a ciegas (ABX)
+   A = el original.   B = la copia.   X = una de las dos, elegida en secreto.
+   En cada intento tu tarea es decir si X es A o es B.
+   =========================================================================== */
+
+const M = window.__manifiestoPrueba;                 // lo deja preparar.py en la carpeta «datos»
+const app = document.getElementById("app");
+const cajaAviso = document.getElementById("aviso");
+const dialogo = document.getElementById("dialogo");
+const MUDO = new URLSearchParams(location.search).has("mudo");   // para revisar la página sin que suene nada
+
+if (!M) {
+  // Algunas vistas previas (como la del panel de la app de Claude) enseñan solo una «foto» de la página
+  // y no pueden cargar los archivos de audio. Ahí conviene decir la verdad en vez de «falta preparar».
+  const esVistaPrevia = !/^(file|https?):$/.test(location.protocol);
+  app.innerHTML = esVistaPrevia ? `
+    <h1>Esto es solo una vista previa</h1>
+    <p class="entrada">Aquí la página no puede cargar el audio. Para usarla, abre el archivo index.html con doble clic, para que se abra en tu navegador (Chrome o Edge).</p>` : `
+    <h1>Falta preparar el audio</h1>
+    <p class="entrada">Esta página necesita que primero se recorte tu canción y se creen las copias.</p>
+    <p>Abre PowerShell en esta carpeta y corre:</p>
+    <pre>python preparar.py "D:\\ruta\\de\\tu_cancion.wav"</pre>
+    <p>Cuando termine, vuelve a cargar esta página.</p>`;
+  return;
+}
+
+// Las reglas se fijan ANTES de escuchar: eso es lo que hace honesta la prueba.
+const PACTO = { intentos: 16, umbral: 12 };
+const CALENTAMIENTO = M.condiciones.find(c => c.papel === "calentamiento");
+const SELLADAS = M.condiciones.filter(c => c.papel === "sobre");
+const condDe = id => M.condiciones.find(c => c.id === id);
+
+// ------------------------------------------------------------- utilidades
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const nf = (x, d = 0) => Number(x).toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+const reloj = s => Math.floor(Math.max(0, s) / 60) + ":" + String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0");
+
+/* Un entero al azar entre 0 y n-1, con el generador seguro del navegador. */
+function enteroAlAzar(n) {
+  const tope = Math.floor(0x100000000 / n) * n;
+  const a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= tope);
+  return a[0] % n;
+}
+const volado = () => (enteroAlAzar(2) === 0 ? "A" : "B");
+
+/* Probabilidad de sacar k aciertos o más en n intentos si solo estuvieras adivinando. */
+function probAlAzar(n, k) {
+  let suma = 0, maneras = 1;                // maneras = formas de sacar exactamente i aciertos
+  for (let i = 0; i <= n; i++) {
+    if (i >= k) suma += maneras;
+    maneras = maneras * (n - i) / (i + 1);
+  }
+  return suma / Math.pow(2, n);
+}
+function fraseAzar(n, k) {
+  const p = probAlAzar(n, k);
+  const cuantas = p >= 0.02 ? `unas ${Math.round(p * 100)} de cada 100 veces` : `1 de cada ${nf(Math.round(1 / p))} veces`;
+  return `Adivinando al azar, sacar ${k} o más de ${n} pasa ${cuantas}.`;
+}
+
+let relojAviso = 0;
+function avisar(texto) {
+  cajaAviso.textContent = texto;
+  cajaAviso.classList.add("visible");
+  clearTimeout(relojAviso);
+  relojAviso = setTimeout(() => cajaAviso.classList.remove("visible"), 2600);
+}
+
+function preguntar(html, textoSi, alAceptar) {
+  dialogo.innerHTML = `${html}<p class="botones"><button class="boton" data-d="si">${textoSi}</button><button class="boton discreto" data-d="no">Seguir aquí</button></p>`;
+  dialogo.onclick = e => {
+    const b = e.target.closest("[data-d]");
+    if (!b) return;
+    dialogo.close();
+    if (b.dataset.d === "si") alAceptar();
+  };
+  dialogo.showModal();
+}
+
+// ---------------------------------------------------- lo que se recuerda
+// Se guarda en el navegador para que puedas cerrar la página y seguir después.
+// Va revuelto para que no se lea por accidente qué hay en cada sobre.
+
+const CLAVE = "prueba-de-oido:" + M.huella;
+const revolver = o => {
+  let s = "";
+  for (const b of new TextEncoder().encode(JSON.stringify(o))) s += String.fromCharCode(b);
+  return btoa(s).split("").reverse().join("");
+};
+const aclarar = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.split("").reverse().join("")), ch => ch.charCodeAt(0))));
+
+function estadoNuevo() {
+  const ids = SELLADAS.map(c => c.id);
+  for (let i = ids.length - 1; i > 0; i--) {          // barajar los sobres
+    const j = enteroAlAzar(i + 1);
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  return { sobres: ids.map((c, i) => ({ n: i + 1, c })), corridas: [], enCurso: null, selladoEn: new Date().toISOString() };
+}
+function guardar() {
+  try { localStorage.setItem(CLAVE, revolver(E)); } catch (err) { /* sin almacenamiento: se sigue en memoria */ }
+}
+function cargar() {
+  try {
+    const t = localStorage.getItem(CLAVE);
+    if (t) return aclarar(t);
+  } catch (err) { /* estado ilegible: se empieza de nuevo */ }
+  return null;
+}
+let E = cargar();
+if (!E) { E = estadoNuevo(); guardar(); }
+
+// ------------------------------------------------------------- el sonido
+// A y B suenan SIEMPRE a la vez y sincronizadas; solo una se deja oír.
+// Cambiar de tecla es subir una y bajar la otra, así no se pierde el lugar de la canción.
+
+let ctx = null, maestro, env, gA, gB;
+let bufA = null, bufB = null;
+const buffers = {};            // audio ya abierto
+let fuentes = null;            // lo que está sonando ahora
+let vuelta = 0;                // sirve para ignorar avisos viejos de «ya terminó»
+const R = { sonando: false, t0: 0, pos0: 0, posPausa: 0, tramo: [0, 0], oyendo: "A", x: "A" };
+const FUNDIDO = 0.012;         // segundos de entrada y salida suave, para que no truene
+const CRUCE = 0.03;            // segundos que tarda el cambio entre A y B
+
+function encender() {
+  if (ctx) return;
+  // Se pide la misma frecuencia de muestreo que el audio, para que el navegador no lo convierta.
+  try { ctx = new AudioContext({ sampleRate: M.hz, latencyHint: "interactive" }); }
+  catch (err) { ctx = new AudioContext(); }
+  maestro = ctx.createGain(); env = ctx.createGain(); gA = ctx.createGain(); gB = ctx.createGain();
+  gA.connect(env); gB.connect(env); env.connect(maestro); maestro.connect(ctx.destination);
+  maestro.gain.value = MUDO ? 0 : Math.pow(10, M.margen_db / 20);   // margen común: todo baja por igual
+  gA.gain.value = 1; gB.gain.value = 0; env.gain.value = 0;
+}
+
+async function abrirAudio(id) {
+  if (buffers[id]) return buffers[id];
+  await new Promise((ok, mal) => {
+    const s = document.createElement("script");
+    s.src = "datos/audio-" + id + ".js";
+    s.onload = () => { s.remove(); ok(); };
+    s.onerror = () => { s.remove(); mal(new Error("No encontré el archivo datos/audio-" + id + ".js. Vuelve a correr preparar.py.")); };
+    document.head.appendChild(s);
+  });
+  const texto = window.__audioPrueba[id];
+  delete window.__audioPrueba[id];
+  const crudo = atob(texto);
+  const bytes = new Uint8Array(crudo.length);
+  for (let i = 0; i < crudo.length; i++) bytes[i] = crudo.charCodeAt(i);
+  buffers[id] = await ctx.decodeAudioData(bytes.buffer);
+  return buffers[id];
+}
+
+function posicion() {
+  if (!R.sonando) return R.posPausa;
+  return Math.min(Math.max(R.pos0 + (ctx.currentTime - R.t0), R.tramo[0]), R.tramo[1]);
+}
+
+function callar() {
+  if (!fuentes) return;
+  vuelta++;
+  const t = ctx.currentTime;
+  env.gain.cancelScheduledValues(t);
+  env.gain.setValueAtTime(env.gain.value, t);
+  env.gain.linearRampToValueAtTime(0, t + 0.01);
+  for (const f of fuentes) { try { f.stop(t + 0.012); } catch (err) { /* ya había terminado */ } }
+  fuentes = null;
+}
+
+function sonar(desde) {
+  callar();
+  const [ini, fin] = R.tramo;
+  let pos = desde == null ? ini : desde;
+  if (!(pos >= ini && pos < fin - 0.05)) pos = ini;
+  const t0 = ctx.currentTime + 0.02, dur = fin - pos;
+  const a = ctx.createBufferSource(), b = ctx.createBufferSource();
+  a.buffer = bufA; b.buffer = bufB;
+  a.connect(gA); b.connect(gB);
+  a.start(t0, pos, dur); b.start(t0, pos, dur);         // las dos arrancan en el mismo instante
+  env.gain.cancelScheduledValues(t0);
+  env.gain.setValueAtTime(0, t0);
+  env.gain.linearRampToValueAtTime(1, t0 + FUNDIDO);
+  env.gain.setValueAtTime(1, t0 + dur - FUNDIDO);
+  env.gain.linearRampToValueAtTime(0, t0 + dur);
+  const mia = ++vuelta;
+  a.onended = () => { if (mia === vuelta && R.sonando) sonar(R.tramo[0]); };   // al llegar al final, se repite
+  fuentes = [a, b];
+  R.sonando = true; R.t0 = t0; R.pos0 = pos;
+}
+
+function pausar() {
+  if (!ctx || !R.sonando) return;
+  R.posPausa = posicion();
+  callar();
+  R.sonando = false;
+}
+
+/* Deja oír A, B o X. X es A o B en secreto: por dentro se hace exactamente lo mismo que al elegir esa letra. */
+function canal(cual, enSilencio) {
+  R.oyendo = cual;
+  const real = cual === "X" ? R.x : cual;
+  const t = ctx.currentTime;
+  for (const [g, encendida] of [[gA, real === "A"], [gB, real === "B"]]) {
+    g.gain.cancelScheduledValues(t);
+    if (enSilencio) {
+      // Entre intentos: se espera a que el sonido anterior se apague del todo y se cambia de golpe.
+      // Así el final de un intento no deja oír ni un instante de la otra versión.
+      g.gain.setValueAtTime(encendida ? 1 : 0, t + 0.02);
+    } else {
+      g.gain.setValueAtTime(g.gain.value, t);
+      g.gain.linearRampToValueAtTime(encendida ? 1 : 0, t + CRUCE);
+    }
+  }
+}
+
+/* Cuenta cuántos números difieren entre dos audios ya abiertos (para comprobar la copia exacta). */
+function distintos(x, y) {
+  if (!x || !y || x.length !== y.length || x.numberOfChannels !== y.numberOfChannels) return -1;
+  let n = 0;
+  for (let c = 0; c < x.numberOfChannels; c++) {
+    const a = x.getChannelData(c), b = y.getChannelData(c);
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++;
+  }
+  return n;
+}
+
+// ------------------------------------------------------------- la prueba
+
+let vista = "mesa";
+let P = null;      // la prueba que está corriendo
+
+async function empezar(modo) {
+  const condId = modo === "practica" ? CALENTAMIENTO.id : E.enCurso.cond;
+  encender();                              // el navegador solo deja sonar después de un clic: por eso va aquí
+  const despierto = ctx.resume();
+  pintar(`<p class="entrada" tabindex="-1">Abriendo el audio…</p>`);
+  try {
+    await despierto;
+    bufA = await abrirAudio("ref");
+    bufB = await abrirAudio(condId);
+  } catch (err) {
+    pintar(`<h1 tabindex="-1">No se pudo abrir el audio</h1><p>${esc(err && err.message ? err.message : err)}</p>
+      <p><button class="boton" data-accion="mesa">Volver a la mesa</button></p>`);
+    return;
+  }
+  for (const id of Object.keys(buffers)) if (id !== "ref" && id !== condId) delete buffers[id];   // soltar memoria
+  P = modo === "practica"
+    ? { modo, intentos: [] }
+    : { modo, intentos: E.enCurso.intentos, secuencia: E.enCurso.secuencia };
+  R.tramo = [0, bufA.duration]; R.posPausa = 0; R.sonando = false;
+  verPrueba();
+  nuevoIntento();
+}
+
+function nuevoIntento() {
+  const i = P.intentos.length;
+  if (P.modo !== "practica" && i >= E.enCurso.pacto.intentos) return terminar();
+  R.x = P.modo === "practica" ? volado() : P.secuencia[i];
+  P.oyoX = false; P.cambios = 0; P.t0 = performance.now();
+  canal("A", true);                        // cada intento arranca en A y en silencio
+  pintarPrueba();
+}
+
+function oir(cual) {
+  if (cual !== R.oyendo) P.cambios++;
+  if (cual === "X") P.oyoX = true;
+  canal(cual);
+  if (!R.sonando) sonar(R.posPausa);
+  pintarPrueba();
+}
+
+function responder(r) {
+  if (!P.oyoX) return;                     // primero hay que escuchar X
+  const x = R.x, ok = r === x;
+  pausar();                                // silencio entre intentos: así el cambio de X no da pistas
+  P.intentos.push({ x, r, ok, ms: Math.round(performance.now() - P.t0), cambios: P.cambios });
+  if (P.modo === "practica") avisar(ok ? `Acertaste: X era ${x}.` : `No: X era ${x}.`);
+  else guardar();
+  nuevoIntento();
+}
+
+function terminar() {
+  pausar();
+  const c = E.enCurso;
+  c.aciertos = c.intentos.filter(t => t.ok).length;
+  c.p = probAlAzar(c.pacto.intentos, c.aciertos);
+  c.terminado = new Date().toISOString();
+  c.abandonado = false;
+  c.navegador = navigator.userAgent;
+  c.hzSalida = ctx.sampleRate;
+  c.mudo = MUDO;
+  delete c.secuencia;
+  E.corridas.push(c);
+  E.enCurso = null;
+  guardar();
+  verResultado(E.corridas.length - 1);
+}
+
+function lectura(c) {
+  const cond = condDe(c.cond), n = c.pacto.intentos, paso = c.aciertos >= c.pacto.umbral;
+  const azar = fraseAzar(n, c.aciertos);
+  if (cond.exacta) {
+    return paso
+      ? { paso, titulo: "Pasaste el umbral, pero fue suerte", texto: `Aquí no había nada que oír: eran los mismos números que el original, así que cada acierto fue un volado. ${azar} Te tocó uno de esos casos raros, y por eso un solo resultado no basta: si repites el sobre, lo normal es que salga cerca de ${n / 2}.` }
+      : { paso, titulo: "No la distinguiste, como debe ser", texto: `Aquí no había nada que oír: eran los mismos números que el original, así que cada acierto fue un volado. ${azar}` };
+  }
+  return paso
+    ? { paso, titulo: "Sí la distingues", texto: `Llegaste al umbral del pacto (${c.pacto.umbral} o más). ${azar} Es poco probable que haya sido suerte.` }
+    : { paso, titulo: "No hay evidencia de que la distingas", texto: `No llegaste al umbral del pacto (${c.pacto.umbral} o más). ${azar} Eso no demuestra que suenen igual: solo que en esta prueba, con estos audífonos y este tramo, no lo notaste.` };
+}
+
+function fichaCond(c) {
+  if (c.exacta) return `Los mismos números que el original. Pasó por ${esc(c.via_nombre)} y regresó idéntica; guardada así ocupa el ${nf(c.porcentaje_del_wav)} % de lo que pesa el WAV.`;
+  let t = `Pesa ${nf(c.veces_menos, c.veces_menos < 10 ? 1 : 0)} veces menos que el original.`;
+  if (c.corte_hz) t += ` Ya no conserva casi nada por encima de ${nf(c.corte_hz / 1000, 1)} kHz.`;
+  if (c.compensacion_db) t += ` Para que la comparación fuera justa se le ${c.compensacion_db > 0 ? "subieron" : "bajaron"} ${nf(Math.abs(c.compensacion_db), 2)} dB de volumen.`;
+  return t;
+}
+
+/* El acta: un archivo con todo lo que pasó, y su huella para saber que nadie lo cambió después. */
+async function armarActa(idx) {
+  const c = E.corridas[idx], cond = condDe(c.cond);
+  const acta = {
+    documento: "Acta de prueba de oído a ciegas (ABX)",
+    cancion: M.cancion,
+    tramo_en_segundos: [M.tramo.inicio_s, M.tramo.inicio_s + M.tramo.duracion_s],
+    audio_preparado: M.creado,
+    huella_del_original: M.referencia.sha256_pcm,
+    sobre: c.sobre,
+    corrida: c.tipo,
+    guardaba: {
+      nombre: cond.nombre, exacta: !!cond.exacta, kbps: cond.kbps || null,
+      ajuste_de_volumen_db: cond.compensacion_db, diferencia_de_sonoridad_lu: cond.sonoridad_dif_lu,
+      recorta_agudos_desde_hz: cond.corte_hz,
+    },
+    pacto: { intentos: c.pacto.intentos, aciertos_para_pasar: c.pacto.umbral, sellado: c.selladoEn },
+    prediccion: c.prediccion === "si" ? "sí la voy a distinguir" : "no la voy a distinguir",
+    intentos: c.intentos.map((t, i) => ({ intento: i + 1, x_era: t.x, respuesta: t.r, acierto: t.ok, segundos: Math.round(t.ms / 100) / 10, cambios_de_tecla: t.cambios })),
+    aciertos: c.aciertos,
+    probabilidad_de_sacar_eso_o_mas_adivinando: c.p,
+    lectura: lectura(c).titulo,
+    terminado: c.terminado,
+    navegador: c.navegador,
+    hz_de_salida: c.hzSalida,
+    sin_sonido: !!c.mudo,
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(acta, null, 2) + "\n");
+  let huella = "";
+  if (window.crypto && crypto.subtle) {
+    const h = await crypto.subtle.digest("SHA-256", bytes);
+    huella = Array.from(new Uint8Array(h), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // El nombre del archivo lleva la fecha y la hora de tu reloj (dentro del acta van en hora universal).
+  const f = new Date(c.terminado), dos = n => String(n).padStart(2, "0");
+  const nombre = `acta-sobre-${c.sobre}-${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())}-${dos(f.getHours())}${dos(f.getMinutes())}.json`;
+  return { nombre, bytes, huella };
+}
+
+// ----------------------------------------------------------- las pantallas
+
+function pintar(html) {
+  app.innerHTML = html;
+  const foco = app.querySelector("[tabindex='-1']");
+  if (foco) foco.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function sobreHtml(s) {
+  const hechas = E.corridas.filter(c => c.sobre === s.n && !c.abandonado);
+  if (!hechas.length) {
+    return `<li><button class="sobre" data-accion="abrir" data-sobre="${s.n}" aria-label="Sobre ${s.n}, sellado">
+      <span class="lacre" aria-hidden="true"></span><span class="num">Sobre ${s.n}</span></button></li>`;
+  }
+  const u = hechas[hechas.length - 1], cond = condDe(s.c);
+  return `<li><button class="sobre abierto" data-accion="abrir" data-sobre="${s.n}" aria-label="Sobre ${s.n}, abierto: ${esc(cond.nombre)}">
+    <span class="num">Sobre ${s.n}</span><span class="marcador">${u.aciertos} de ${u.pacto.intentos}</span>
+    <span class="que">${esc(cond.exacta ? "Copia exacta" : cond.nombre)}</span></button></li>`;
+}
+
+function tablaHtml() {
+  const filas = E.corridas.map((c, i) => ({ c, i })).filter(f => !f.c.abandonado);
+  if (!filas.length) return "";
+  return `<h2>Lo que llevas</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Sobre</th><th>Qué guardaba</th><th>Aciertos</th><th>Lectura</th><th></th></tr></thead>
+      <tbody>${filas.map(({ c, i }) => `<tr><td>${c.sobre}</td><td>${esc(condDe(c.cond).nombre)}</td>
+        <td>${c.aciertos} de ${c.pacto.intentos}</td><td>${esc(lectura(c).titulo)}</td>
+        <td><button class="boton discreto chica" data-accion="resultado" data-idx="${i}">Ver</button></td></tr>`).join("")}</tbody>
+    </table></div>
+    <p class="tenue">Ojo con la suerte: con varios sobres, alguno puede salir «sí la distingues» por pura casualidad (pasa unas 4 veces de cada 100 por sobre). Si un resultado te sorprende, repite ese sobre.</p>`;
+}
+
+function fichaHtml() {
+  const filas = M.condiciones.map(c => `<tr><td>${esc(c.nombre)}</td>
+    <td>${c.compensacion_db ? (c.compensacion_db > 0 ? "+" : "−") + nf(Math.abs(c.compensacion_db), 2) + " dB" : "sin ajuste"}</td>
+    <td>${(c.sonoridad_dif_lu > 0 ? "+" : c.sonoridad_dif_lu < 0 ? "−" : "") + nf(Math.abs(c.sonoridad_dif_lu), 2)} LU${Math.abs(c.sonoridad_dif_lu) > 0.1 ? " (fuera de la regla de 0.1)" : ""}</td>
+    <td>${c.corte_hz ? nf(c.corte_hz / 1000, 1) + " kHz" : "no recorta"}</td></tr>`).join("");
+  const tope = M.referencia.musica_hasta_hz;
+  return `<details class="ficha"><summary>Cómo se preparó el audio</summary>
+    <p>Todas las copias quedaron alineadas con el original muestra por muestra y con el volumen igualado. Al reproducir, todo baja ${nf(Math.abs(M.margen_db), 1)} dB por igual para que ningún pico sature.${tope ? ` El original tiene música hasta unos ${nf(tope / 1000, 1)} kHz.` : ""}</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Copia</th><th>Ajuste de volumen</th><th>Sonoridad frente al original</th><th>Recorta agudos desde</th></tr></thead>
+      <tbody>${filas}</tbody></table></div>
+    <p class="tenue">Los sobres son un pacto de honor: la página no puede impedir que alguien mire su código.</p>
+  </details>`;
+}
+
+function verMesa() {
+  vista = "mesa";
+  pausar();
+  const fin = M.tramo.inicio_s + M.tramo.duracion_s;
+  pintar(`
+    <h1 tabindex="-1">Prueba de oído a ciegas</h1>
+    <p class="entrada">¿De verdad distingues tu canción original de una copia comprimida, o solo crees que sí? Aquí lo compruebas con reglas que no te dejan hacerte trampa.</p>
+    <p class="tenue">Suena «${esc(M.cancion)}», del segundo ${nf(M.tramo.inicio_s)} al ${nf(fin)}. ${esc(M.nota || "")}</p>
+    ${MUDO ? `<p class="franja">Modo sin sonido. Sirve para revisar que la página funciona, no para hacer la prueba.</p>` : ""}
+    ${E.enCurso ? `<p class="franja">Dejaste el sobre ${E.enCurso.sobre} a medias, en el intento ${E.enCurso.intentos.length + 1} de ${E.enCurso.pacto.intentos}.
+      <button class="boton" data-accion="continuar">Continuar</button></p>` : ""}
+
+    <h2>Antes de empezar</h2>
+    <ul class="lista">
+      <li>Usa audífonos con cable. Por Bluetooth todo pasa por otra compresión.</li>
+      <li>Pon un volumen cómodo y no lo muevas mientras dure un sobre.</li>
+      <li>Busca un lugar callado y descansa entre sobres: el oído se cansa.</li>
+    </ul>
+
+    <h2>Calentamiento</h2>
+    <p>Una copia muy comprimida (${esc(CALENTAMIENTO.nombre)}), a la vista y sin puntaje. Sirve para aprender los controles y a qué suena la compresión.</p>
+    <p><button class="boton" data-accion="practicar">Practicar</button></p>
+
+    <h2>Sobres sellados</h2>
+    <p>Cada sobre guarda una copia distinta de tu canción, y una de ellas es exacta. No sabrás cuál te tocó hasta terminar sus ${PACTO.intentos} intentos.</p>
+    <ul class="mesa">${E.sobres.map(sobreHtml).join("")}</ul>
+    ${tablaHtml()}
+    ${fichaHtml()}
+    <p class="pie"><button class="boton discreto" data-accion="resellar">Volver a sellar todo</button></p>`);
+}
+
+function verPacto(n) {
+  vista = "pacto";
+  const repeticion = E.corridas.some(c => c.sobre === n && !c.abandonado);
+  pintar(`
+    <h1 tabindex="-1">Sobre ${n}</h1>
+    <section class="papel">
+      <h2>El pacto</h2>
+      <p>Antes de escuchar nada, las reglas quedan fijas:</p>
+      <ul class="lista">
+        <li>Son ${PACTO.intentos} intentos, ni uno menos.</li>
+        <li>Con ${PACTO.umbral} aciertos o más cuenta como «sí la distingo». Adivinando, eso pasa menos de 4 veces de cada 100.</li>
+        <li>No verás tus aciertos hasta el final.</li>
+      </ul>
+      ${repeticion ? `<p class="tenue">Es una repetición: ya sabes qué guarda este sobre, pero en cada intento X sigue siendo un secreto.</p>` : ""}
+      <fieldset>
+        <legend>Tu predicción, que también queda sellada</legend>
+        <label><input type="radio" name="pred" value="si">Sí la voy a distinguir</label>
+        <label><input type="radio" name="pred" value="no">No la voy a distinguir</label>
+      </fieldset>
+      <p class="botones">
+        <button class="boton" data-accion="sellar" data-sobre="${n}" disabled>Sellar el pacto y empezar</button>
+        <button class="boton discreto" data-accion="mesa">Volver a la mesa</button>
+      </p>
+    </section>`);
+}
+
+function verPrueba() {
+  vista = "prueba";
+  const sellada = P.modo !== "practica";
+  pintar(`
+    <div class="cabecera">
+      <h1 tabindex="-1" class="chico">${sellada ? "Sobre " + E.enCurso.sobre : "Calentamiento"}</h1>
+      <p id="cuenta" class="cuenta"></p>
+      <button class="boton discreto" data-accion="salir">${sellada ? "Abandonar" : "Terminar"}</button>
+    </div>
+    <div class="consola" id="consola" role="group" aria-label="Qué quieres escuchar">
+      <button class="tecla" data-accion="oir" data-canal="A" aria-pressed="false" aria-label="Escuchar A, el original"><span class="letra">A</span><span class="rol">el original</span></button>
+      <button class="tecla" data-accion="oir" data-canal="X" aria-pressed="false" aria-label="Escuchar X, la que hay que adivinar"><span class="letra">X</span><span class="rol">¿es A o es B?</span></button>
+      <button class="tecla" data-accion="oir" data-canal="B" aria-pressed="false" aria-label="Escuchar B, ${sellada ? "la copia del sobre" : "la copia comprimida"}"><span class="letra">B</span><span class="rol">${sellada ? "la copia del sobre" : "la copia comprimida"}</span></button>
+    </div>
+    <div class="transporte">
+      <button class="boton" id="play" data-accion="play">Reproducir</button>
+      <input type="range" id="pos" min="0" max="${bufA.duration}" step="0.01" value="0" aria-label="Posición dentro del tramo">
+      <span id="reloj" class="reloj"></span>
+    </div>
+    <div class="tramo">
+      <span id="tramoTexto"></span>
+      <span class="grupo">
+        <button class="boton discreto chica" data-accion="marcaIni">Empezar aquí</button>
+        <button class="boton discreto chica" data-accion="marcaFin">Terminar aquí</button>
+        <button class="boton discreto chica" data-accion="tramoTodo">Todo</button>
+      </span>
+    </div>
+    <div class="respuesta">
+      <button class="boton" data-accion="responder" data-r="A">X es A</button>
+      <p id="pregunta">¿Cuál es X?</p>
+      <button class="boton" data-accion="responder" data-r="B">X es B</button>
+    </div>
+    <p class="tenue ayuda">Con el teclado: A, B y X para escuchar, y la barra espaciadora para pausar. Repetir un tramo corto ayuda a comparar.</p>`);
+  requestAnimationFrame(latido);
+}
+
+/* Actualiza lo que cambia durante la prueba sin volver a dibujar toda la pantalla. */
+function pintarPrueba() {
+  if (vista !== "prueba") return;
+  const i = P.intentos.length;
+  const cuenta = document.getElementById("cuenta");
+  if (P.modo === "practica") {
+    const bien = P.intentos.filter(t => t.ok).length;
+    cuenta.textContent = `Intento ${i + 1}.` + (i ? ` Llevas ${bien} de ${i}.` : "");
+  } else {
+    cuenta.textContent = `Intento ${Math.min(i + 1, E.enCurso.pacto.intentos)} de ${E.enCurso.pacto.intentos}`;
+  }
+  document.getElementById("consola").classList.toggle("sonando", R.sonando);
+  for (const t of app.querySelectorAll(".tecla")) t.setAttribute("aria-pressed", String(t.dataset.canal === R.oyendo));
+  document.getElementById("play").textContent = R.sonando ? "Pausa" : "Reproducir";
+  for (const b of app.querySelectorAll("[data-accion='responder']")) b.disabled = !P.oyoX;
+  document.getElementById("pregunta").textContent = P.oyoX ? "¿Cuál es X?" : "Primero escucha X";
+  const dur = bufA.duration, barra = document.getElementById("pos");
+  barra.style.setProperty("--ini", (100 * R.tramo[0] / dur) + "%");
+  barra.style.setProperty("--fin", (100 * R.tramo[1] / dur) + "%");
+  const todo = R.tramo[0] < 0.01 && R.tramo[1] > dur - 0.01;
+  document.getElementById("tramoTexto").textContent = todo
+    ? "Se repite todo el tramo."
+    : `Se repite del segundo ${nf(R.tramo[0], 1)} al ${nf(R.tramo[1], 1)}.`;
+}
+
+function latido() {
+  if (vista !== "prueba") return;
+  const pos = posicion();
+  const barra = document.getElementById("pos"), r = document.getElementById("reloj");
+  if (barra) barra.value = pos;
+  if (r) r.textContent = reloj(pos) + " / " + reloj(bufA.duration);
+  requestAnimationFrame(latido);
+}
+
+function verResultado(idx) {
+  vista = "resultado";
+  pausar();
+  const c = E.corridas[idx], cond = condDe(c.cond), L = lectura(c);
+  const abandonos = E.corridas.filter(x => x.sobre === c.sobre && x.abandonado && x.selladoEn < c.selladoEn).length;
+  const dijoSi = c.prediccion === "si";
+  let comprobado = "";
+  if (cond.exacta && buffers.ref && buffers[cond.id]) {
+    const d = distintos(buffers.ref, buffers[cond.id]);
+    if (d >= 0) comprobado = `<p>Comprobado ahora mismo en tu navegador: ${nf(buffers.ref.length)} números por canal y ${d === 0 ? "ninguno distinto" : nf(d) + " distintos"}.</p>`;
+  }
+  pintar(`
+    <h1 tabindex="-1">Sobre ${c.sobre}</h1>
+    <section class="papel">
+      <h2>Guardaba: ${esc(cond.nombre)}</h2>
+      <p>${fichaCond(cond)}</p>
+      ${comprobado}
+      <p class="marcador-grande">Acertaste ${c.aciertos} de ${c.pacto.intentos}.</p>
+      <p class="sello">${esc(L.titulo)}</p>
+      <p>${esc(L.texto)}</p>
+      <p>Tu predicción sellada fue «${dijoSi ? "sí la voy a distinguir" : "no la voy a distinguir"}»: ${dijoSi === L.paso ? "se cumplió" : "no se cumplió"}.</p>
+      ${abandonos ? `<p class="tenue">Antes de esta corrida abandonaste este sobre ${abandonos === 1 ? "una vez" : abandonos + " veces"}.</p>` : ""}
+      ${c.mudo ? `<p class="tenue">Esta corrida se hizo en modo sin sonido: no cuenta como prueba de oído.</p>` : ""}
+      <details><summary>Los ${c.pacto.intentos} intentos, uno por uno</summary>
+        <div class="tabla"><table>
+          <thead><tr><th>Intento</th><th>X era</th><th>Dijiste</th><th>¿Acierto?</th><th>Segundos</th><th>Cambios de tecla</th></tr></thead>
+          <tbody>${c.intentos.map((t, i) => `<tr><td>${i + 1}</td><td>${t.x}</td><td>${t.r}</td><td>${t.ok ? "sí" : "no"}</td><td>${nf(t.ms / 1000, 1)}</td><td>${t.cambios}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </details>
+      <p class="botones">
+        <button class="boton" data-accion="acta" data-idx="${idx}">Descargar el acta</button>
+        <button class="boton discreto" data-accion="repetir" data-sobre="${c.sobre}">Repetir este sobre</button>
+        <button class="boton discreto" data-accion="mesa">Volver a la mesa</button>
+      </p>
+      <p id="huella" class="tenue huella"></p>
+    </section>`);
+}
+
+// ------------------------------------------------------- qué hace cada botón
+
+const acciones = {
+  mesa: () => verMesa(),
+  practicar: () => empezar("practica"),
+  continuar: () => empezar("sellada"),
+  abrir(b) {
+    const n = +b.dataset.sobre;
+    if (E.enCurso) return avisar(`Primero termina el sobre ${E.enCurso.sobre}, que dejaste a medias.`);
+    const hechas = E.corridas.map((c, i) => ({ c, i })).filter(f => f.c.sobre === n && !f.c.abandonado);
+    if (hechas.length) verResultado(hechas[hechas.length - 1].i); else verPacto(n);
+  },
+  repetir: b => verPacto(+b.dataset.sobre),
+  resultado: b => verResultado(+b.dataset.idx),
+  sellar(b) {
+    const n = +b.dataset.sobre, pred = app.querySelector("input[name='pred']:checked");
+    if (!pred) return;
+    const repeticion = E.corridas.some(c => c.sobre === n && !c.abandonado);
+    E.enCurso = {
+      sobre: n, cond: E.sobres.find(s => s.n === n).c, tipo: repeticion ? "repetición" : "primera vez",
+      pacto: { ...PACTO }, prediccion: pred.value,
+      secuencia: Array.from({ length: PACTO.intentos }, volado),     // qué será X en cada intento, decidido desde ya
+      intentos: [], selladoEn: new Date().toISOString(),
+    };
+    guardar();
+    empezar("sellada");
+  },
+  oir: b => oir(b.dataset.canal),
+  play() {
+    if (R.sonando) pausar(); else sonar(R.posPausa);
+    pintarPrueba();
+  },
+  marcaIni() {
+    const p = posicion();
+    if (R.tramo[1] - p < 0.5) return avisar("El tramo debe durar al menos medio segundo.");
+    R.tramo[0] = p;
+    if (R.sonando) sonar(p); else R.posPausa = p;
+    pintarPrueba();
+  },
+  marcaFin() {
+    const p = posicion();
+    if (p - R.tramo[0] < 0.5) return avisar("El tramo debe durar al menos medio segundo.");
+    R.tramo[1] = p;
+    if (R.sonando) sonar(R.tramo[0]); else R.posPausa = R.tramo[0];
+    pintarPrueba();
+  },
+  tramoTodo() {
+    const p = posicion();
+    R.tramo = [0, bufA.duration];
+    if (R.sonando) sonar(p);
+    pintarPrueba();
+  },
+  responder: b => responder(b.dataset.r),
+  salir() {
+    if (P.modo === "practica") return verMesa();
+    preguntar(`<p><b>¿Abandonar el sobre ${E.enCurso.sobre}?</b></p><p>El pacto era terminar los ${E.enCurso.pacto.intentos} intentos. Si lo dejas, queda anotado como abandonado y el sobre sigue sellado.</p>`,
+      "Abandonar", () => {
+        pausar();
+        const c = E.enCurso;
+        c.abandonado = true; c.terminado = new Date().toISOString(); c.aciertos = null;
+        delete c.secuencia;
+        E.corridas.push(c); E.enCurso = null;
+        guardar(); verMesa();
+      });
+  },
+  async acta(b) {
+    const { nombre, bytes, huella } = await armarActa(+b.dataset.idx);
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    const h = document.getElementById("huella");
+    if (h) h.textContent = huella
+      ? `Acta guardada como ${nombre}. Su huella SHA-256 es ${huella}. Para comprobarla en PowerShell: Get-FileHash ${nombre}`
+      : `Acta guardada como ${nombre}.`;
+  },
+  resellar() {
+    preguntar(`<p><b>¿Volver a sellar todo?</b></p><p>Se borran los resultados guardados en esta página y los sobres se barajan de nuevo. Las actas que ya descargaste no se tocan.</p>`,
+      "Volver a sellar", () => { E = estadoNuevo(); guardar(); verMesa(); });
+  },
+};
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-accion]");
+  if (b && !b.disabled && acciones[b.dataset.accion]) acciones[b.dataset.accion](b);
+});
+app.addEventListener("change", e => {
+  if (e.target.name !== "pred") return;
+  const b = app.querySelector("[data-accion='sellar']");
+  if (b) b.disabled = false;
+});
+app.addEventListener("input", e => {
+  if (e.target.id !== "pos") return;
+  const v = Math.min(Math.max(+e.target.value, R.tramo[0]), R.tramo[1] - 0.05);
+  if (R.sonando) sonar(v); else R.posPausa = v;
+});
+document.addEventListener("keydown", e => {
+  if (vista !== "prueba" || dialogo.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "a" || k === "b" || k === "x") { e.preventDefault(); oir(k.toUpperCase()); }
+  else if (e.code === "Space" && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); acciones.play(); }
+});
+document.addEventListener("keyup", e => {
+  // Sin esto, la barra espaciadora también «pulsaría» el botón que tenga el foco.
+  if (vista === "prueba" && e.code === "Space" && e.target instanceof HTMLButtonElement) e.preventDefault();
+});
+
+// Solo en modo sin sonido: una ventanita para revisar por dentro que todo funciona.
+if (MUDO) {
+  window.__depurar = {
+    estado: () => ({ vista, hz: ctx && ctx.sampleRate, audio: ctx && ctx.state, sonando: R.sonando, oyendo: R.oyendo, tramo: R.tramo.slice(),
+      pos: ctx ? posicion() : 0, largoA: bufA && bufA.length, largoB: bufB && bufB.length, gA: gA && gA.gain.value, gB: gB && gB.gain.value,
+      intentos: P ? P.intentos.length : null, corridas: E.corridas.length, enCurso: !!E.enCurso }),
+    x: () => R.x,
+    sobres: () => E.sobres,
+    corridas: () => E.corridas,
+    probAlAzar, armarActa, distintos, buffers,
+    abrir: async id => { encender(); return abrirAudio(id); },
+  };
+}
+
+verMesa();
+})();
+</script>
+</body>
+</html>

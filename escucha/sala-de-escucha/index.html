@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala de escucha</title>
+<style>
+/* Misma mesa que la prueba de oído: fieltro verde, papel y una tecla que se enciende. */
+:root {
+  --fieltro: #1d3a34;
+  --hondo: #152d28;
+  --borde: #33584f;
+  --papel: #f2ecdc;
+  --tinta: #25211b;
+  --lacre: #a12c2b;
+  --lampara: #ffb300;
+  --tenue: #a8bab2;
+}
+* { box-sizing: border-box; }
+html {
+  background: var(--fieltro);
+  color: var(--papel);
+  font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+.hoja { max-width: 46rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem 4rem; }
+h1 { font-size: clamp(2.3rem, 7.5vw, 3.6rem); font-weight: 700; font-stretch: 87.5%; line-height: 1; margin: 0 0 1rem; }
+h2 { font-size: 1.3rem; line-height: 1.25; font-weight: 600; margin: 2.4rem 0 .4rem; }
+p { margin: 0 0 .9rem; max-width: 38rem; }
+.entrada { font-size: 1.3rem; line-height: 1.4; }
+.tenue { color: var(--tenue); }
+pre { background: var(--hondo); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; font-family: Consolas, "Cascadia Mono", monospace; font-size: .95rem; }
+:focus-visible { outline: 3px solid var(--lampara); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.boton { display: inline-block; border: 2px solid var(--papel); background: var(--papel); color: var(--tinta); border-radius: 7px; padding: .6rem 1.15rem; font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.boton:hover { background: #fff; border-color: #fff; }
+.boton.discreto { background: transparent; color: var(--papel); border-color: var(--borde); font-weight: 400; }
+.boton.discreto:hover { background: transparent; border-color: var(--tenue); }
+.boton.chica { padding: .35rem .7rem; font-size: .92rem; }
+.franja { background: var(--hondo); border-left: 4px solid var(--lampara); padding: .8rem 1rem; border-radius: 0 6px 6px 0; }
+
+/* El mando se queda pegado arriba para que siempre esté a la mano. */
+.mando { position: sticky; top: 0; z-index: 2; background: var(--fieltro); padding: .9rem 0 .7rem; margin: 1.2rem 0 0; border-bottom: 1px solid var(--borde); }
+.transporte { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; }
+.transporte .boton { min-width: 7.6rem; }
+.reloj { font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2rem; margin: 0; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: .5rem; border-radius: .25rem; background: linear-gradient(to right, var(--borde) 0 var(--ini, 0%), var(--tenue) var(--ini, 0%) var(--fin, 100%), var(--borde) var(--fin, 100%) 100%); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.15rem; height: 1.15rem; margin-top: -.33rem; border: 0; border-radius: 50%; background: var(--papel); }
+input[type=range]::-moz-range-track { height: .5rem; border-radius: .25rem; background: linear-gradient(to right, var(--borde) 0 var(--ini, 0%), var(--tenue) var(--ini, 0%) var(--fin, 100%), var(--borde) var(--fin, 100%) 100%); }
+input[type=range]::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border: 0; border-radius: 50%; background: var(--papel); }
+.tramo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-top: .3rem; color: var(--tenue); font-size: .95rem; }
+.tramo .grupo { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ahora { margin: .7rem 0 0; max-width: none; min-height: 3rem; }
+.ahora b { color: var(--lampara); font-weight: 700; }
+
+/* Cada versión es una tecla. La que suena se enciende. */
+.versiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .7rem; margin: .8rem 0 0; }
+.version { display: flex; flex-direction: column; gap: .15rem; text-align: left; padding: .75rem .9rem; border: 2px solid var(--borde); border-radius: 12px; background: var(--hondo); color: var(--papel); transition: background .12s, color .12s, box-shadow .12s, border-color .12s; }
+.version .nombre { font-weight: 600; font-size: 1.08rem; line-height: 1.2; }
+.version .dato { font-size: .9rem; color: var(--tenue); line-height: 1.25; }
+.version:hover, .celda:hover { border-color: var(--tenue); }
+.version[aria-pressed="true"], .celda[aria-pressed="true"] { border-color: var(--lampara); }
+.sonando .version[aria-pressed="true"], .sonando .celda[aria-pressed="true"] { background: var(--lampara); color: var(--tinta); box-shadow: 0 0 0 4px rgba(255, 179, 0, .18), 0 0 40px rgba(255, 179, 0, .34); }
+.sonando .version[aria-pressed="true"] .dato, .sonando .celda[aria-pressed="true"] small { color: var(--tinta); }
+.version.abriendo, .celda.abriendo { opacity: .55; }
+
+/* La tabla de códecs: filas = códec, columnas = calidad. */
+.tabla { overflow-x: auto; }
+.matriz { border-collapse: separate; border-spacing: .45rem; margin: .5rem 0 0 -.45rem; }
+.matriz th { font-weight: 600; color: var(--tenue); text-align: center; padding: 0 .2rem; }
+.matriz th[scope=row] { text-align: left; color: var(--papel); padding-right: .6rem; }
+.celda { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 5.4rem; height: 3.6rem; border: 2px solid var(--borde); border-radius: 10px; background: var(--hondo); color: var(--papel); font-weight: 600; font-variant-numeric: tabular-nums; transition: background .12s, color .12s, box-shadow .12s, border-color .12s; }
+.celda small { font-weight: 400; font-size: .8rem; color: var(--tenue); }
+.matriz td.vacia { color: var(--borde); text-align: center; }
+
+details { margin-top: 2.6rem; }
+summary { cursor: pointer; font-weight: 600; }
+table.datos { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: .6rem 0 .9rem; }
+table.datos th, table.datos td { text-align: left; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.datos th { font-weight: 600; color: var(--tenue); }
+.aviso { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--papel); color: var(--tinta); padding: .65rem 1.1rem; border-radius: 7px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); max-width: 90vw; }
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 30rem) {
+  .transporte { grid-template-columns: 1fr auto; }
+  .transporte input[type=range] { grid-column: 1 / -1; grid-row: 1; }
+  .celda { width: 4.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="app" class="hoja"></main>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<script src="datos/manifiesto.js"></script>
+<script>
+(function () {
+"use strict";
+
+/* ===========================================================================
+   Sala de escucha
+   Todas las versiones del mismo tramo, con nombre. Aquí nada va a ciegas:
+   es para oír y comparar. La prueba a ciegas vive en la carpeta prueba-de-oido.
+   =========================================================================== */
+
+const M = window.__sala;                             // lo deja preparar_sala.py en la carpeta «datos»
+const app = document.getElementById("app");
+const cajaAviso = document.getElementById("aviso");
+const MUDO = new URLSearchParams(location.search).has("mudo");   // para revisar la página sin que suene nada
+
+if (!M) {
+  app.innerHTML = `
+    <h1>Faltan los audios</h1>
+    <p class="entrada">Esta página necesita que primero se generen las versiones.</p>
+    <p>Abre PowerShell en esta carpeta y corre:</p>
+    <pre>python preparar_sala.py</pre>
+    <p>Cuando termine, vuelve a cargar esta página.</p>`;
+  return;
+}
+
+const V = {};
+for (const v of M.versiones) V[v.id] = v;
+const TITULOS = {
+  base: ["Original y FLOW puro", "El punto de partida y lo que devuelve FLOW después de guardarlo."],
+  codecs: ["Códecs diferentes", "Cada fila es un códec y cada columna una calidad en kbps: menos kbps es un archivo más chico. En cada tecla va lo que pesa el tramo."],
+  reconstrucciones: ["Reconstrucciones con FLOW", "Lo que se recupera exacto, número por número."],
+  espacial: ["Sonido espacial", "Versiones pensadas para audífonos."],
+  entender: ["Para entender qué se pierde", "No son versiones de la canción: son demostraciones."],
+};
+const ORDEN = ["base", "codecs", "reconstrucciones", "espacial", "entender"];
+
+// ------------------------------------------------------------- utilidades
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const nf = (x, d = 0) => Number(x).toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+const reloj = s => Math.floor(Math.max(0, s) / 60) + ":" + String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0");
+const peso = b => (b >= 995000 ? nf(b / 1e6, 2) + " MB" : nf(b / 1e3, 0) + " kB");
+
+let relojAviso = 0;
+function avisar(texto) {
+  cajaAviso.textContent = texto;
+  cajaAviso.classList.add("visible");
+  clearTimeout(relojAviso);
+  relojAviso = setTimeout(() => cajaAviso.classList.remove("visible"), 2800);
+}
+
+/* Lo que se cuenta de cada versión cuando está sonando. */
+function describir(v) {
+  const frases = [];
+  if (v.grupo === "codecs") {
+    frases.push(`Pesa ${peso(v.bytes)}: ${nf(v.veces_menos, v.veces_menos < 10 ? 1 : 0)} veces menos que el WAV.`);
+    frases.push(v.corte_hz ? `Ya no conserva casi nada por encima de ${nf(v.corte_hz / 1000, 1)} kHz.` : "Conserva los agudos del original.");
+    if (v.compensacion_db) frases.push(`Se le ${v.compensacion_db > 0 ? "subieron" : "bajaron"} ${nf(Math.abs(v.compensacion_db), 2)} dB para igualar el volumen.`);
+  } else {
+    if (v.nota) frases.push(v.nota);
+    if (v.exacta && v.id !== "original") {
+      if (v.comprobado === 0) frases.push("Comprobado ahora mismo en tu navegador: ningún número es distinto del original.");
+      else if (v.comprobado > 0) frases.push(`OJO: tu navegador encontró ${nf(v.comprobado)} números distintos del original.`);
+    }
+  }
+  return frases.join(" ");
+}
+function datoCorto(v) {
+  if (v.exacta) return v.id === "original" ? peso(v.bytes) : `${peso(v.bytes)}, mismos números`;
+  if (v.ganancia_db) return `bajado ${nf(Math.abs(v.ganancia_db))} dB`;
+  if (v.nivel_db != null) return `${nf(Math.abs(v.nivel_db))} dB más bajo que la música`;
+  return v.bytes ? peso(v.bytes) : "";
+}
+
+// ------------------------------------------------------------- el sonido
+// Suena una sola versión a la vez. Al cambiar, la nueva arranca en el mismo punto de la canción
+// mientras la anterior se apaga en tres centésimas de segundo: por eso no se nota el corte.
+
+let ctx = null, maestro = null;
+const buffers = {}, cargando = {};
+let fuente = null;             // lo que suena ahora
+let vuelta = 0;                // para ignorar avisos viejos de «ya terminó»
+let pedido = 0;                // para quedarse solo con el último clic
+let precargando = false;
+const R = { sonando: false, t0: 0, pos0: 0, posPausa: 0, tramo: [0, M.tramo.duracion_s], id: "original", anterior: null };
+const FUNDIDO = 0.012, CRUCE = 0.03;
+
+function encender() {
+  if (ctx) return;
+  try { ctx = new AudioContext({ sampleRate: M.hz, latencyHint: "interactive" }); }
+  catch (err) { ctx = new AudioContext(); }
+  maestro = ctx.createGain();
+  maestro.connect(ctx.destination);
+  maestro.gain.value = MUDO ? 0 : Math.pow(10, M.margen_db / 20);   // margen común: todo baja por igual
+}
+
+function abrir(id) {
+  if (buffers[id]) return Promise.resolve(buffers[id]);
+  if (cargando[id]) return cargando[id];
+  cargando[id] = new Promise((ok, mal) => {
+    const s = document.createElement("script");
+    s.src = "datos/audio-" + id + ".js";
+    s.onload = () => { s.remove(); ok(); };
+    s.onerror = () => { s.remove(); mal(new Error("No encontré datos/audio-" + id + ".js. Vuelve a correr preparar_sala.py.")); };
+    document.head.appendChild(s);
+  }).then(() => {
+    const texto = window.__audioSala[id];
+    delete window.__audioSala[id];
+    const crudo = atob(texto);
+    const bytes = new Uint8Array(crudo.length);
+    for (let i = 0; i < crudo.length; i++) bytes[i] = crudo.charCodeAt(i);
+    return ctx.decodeAudioData(bytes.buffer);
+  }).then(buf => { buffers[id] = buf; delete cargando[id]; return buf; },
+          err => { delete cargando[id]; throw err; });
+  return cargando[id];
+}
+
+function posicionEn(t) {
+  if (!R.sonando) return R.posPausa;
+  return Math.min(Math.max(R.pos0 + (t - R.t0), R.tramo[0]), R.tramo[1]);
+}
+
+function apagar(f, t, cuanto) {
+  f.g.gain.cancelScheduledValues(t);
+  f.g.gain.setValueAtTime(f.g.gain.value, t);
+  f.g.gain.linearRampToValueAtTime(0, t + cuanto);
+  try { f.src.stop(t + cuanto + 0.01); } catch (err) { /* ya había terminado */ }
+}
+
+/* Pone a sonar la versión «id» desde «pos», a partir del instante «t». */
+function arrancar(id, pos, t, entrada) {
+  const [ini, fin] = R.tramo;
+  if (!(pos >= ini && pos < fin - 0.05)) pos = ini;
+  const src = ctx.createBufferSource(), g = ctx.createGain();
+  src.buffer = buffers[id];
+  src.connect(g); g.connect(maestro);
+  const nivel = Math.pow(10, (V[id].ganancia_db || 0) / 20), dur = fin - pos;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(nivel, t + entrada);
+  g.gain.setValueAtTime(nivel, Math.max(t + entrada, t + dur - FUNDIDO));
+  g.gain.linearRampToValueAtTime(0, t + dur);
+  src.start(t, pos, dur);
+  const mia = ++vuelta;
+  src.onended = () => {                                   // al llegar al final del tramo, se repite
+    if (mia !== vuelta || !R.sonando) return;
+    fuente = null;
+    arrancar(R.id, R.tramo[0], ctx.currentTime + 0.02, FUNDIDO);
+  };
+  if (fuente) apagar(fuente, t, entrada);
+  fuente = { src, g };
+  R.sonando = true; R.t0 = t; R.pos0 = pos;
+}
+
+function pausar() {
+  if (!ctx || !R.sonando) return;
+  const t = ctx.currentTime;
+  R.posPausa = posicionEn(t);
+  vuelta++;
+  if (fuente) apagar(fuente, t, 0.01);
+  fuente = null;
+  R.sonando = false;
+}
+
+/* Cuenta cuántos números difieren entre dos audios ya abiertos. */
+function distintos(x, y) {
+  if (!x || !y || x.length !== y.length || x.numberOfChannels !== y.numberOfChannels) return -1;
+  let n = 0;
+  for (let c = 0; c < x.numberOfChannels; c++) {
+    const a = x.getChannelData(c), b = y.getChannelData(c);
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++;
+  }
+  return n;
+}
+function comprobarExactas() {
+  if (!buffers.original) return;
+  for (const v of M.versiones) {
+    if (v.exacta && v.id !== "original" && buffers[v.id] && v.comprobado === undefined) v.comprobado = distintos(buffers.original, buffers[v.id]);
+  }
+}
+
+/* Abre el resto de los audios por detrás, para que los siguientes cambios sean inmediatos. */
+async function precargar() {
+  if (precargando) return;
+  precargando = true;
+  const ids = ["original"].concat(M.versiones.map(v => v.id).filter(id => id !== "original"));
+  for (let i = 0; i < ids.length; i++) {
+    try { await abrir(ids[i]); } catch (err) { /* se avisa si la eligen */ }
+    comprobarExactas();
+    const c = document.getElementById("carga");
+    if (c) c.textContent = i + 1 < ids.length ? `Abriendo audios: ${i + 1} de ${ids.length}.` : "";
+    if (ids[i] === R.id || V[R.id].exacta) pintar();
+  }
+}
+
+async function elegir(id) {
+  encender();
+  const despierto = ctx.resume();
+  const mio = ++pedido;
+  const tecla = app.querySelector(`[data-id="${id}"]`);
+  if (tecla && !buffers[id]) tecla.classList.add("abriendo");
+  try { await despierto; await abrir(id); }
+  catch (err) { if (tecla) tecla.classList.remove("abriendo"); avisar(err.message || String(err)); return; }
+  if (tecla) tecla.classList.remove("abriendo");
+  if (mio !== pedido) return;                           // llegó otro clic después: gana el último
+  if (id !== R.id) { R.anterior = R.id; R.id = id; }
+  const t = ctx.currentTime + 0.02;
+  arrancar(id, R.sonando ? posicionEn(t) : R.posPausa, t, R.sonando ? CRUCE : FUNDIDO);
+  comprobarExactas();
+  pintar();
+  precargar();
+}
+
+// ----------------------------------------------------------- la pantalla
+
+function teclaHtml(v) {
+  return `<button class="version" data-id="${esc(v.id)}" aria-pressed="false">
+    <span class="nombre">${esc(v.nombre)}</span><span class="dato">${esc(datoCorto(v))}</span></button>`;
+}
+
+function matrizHtml() {
+  const filas = M.codecs.map(codec => {
+    const celdas = M.calidades.map(k => {
+      const v = M.versiones.find(x => x.grupo === "codecs" && x.codec === codec && x.kbps === k);
+      return v
+        ? `<td><button class="celda" data-id="${esc(v.id)}" aria-pressed="false" aria-label="${esc(v.nombre)}, pesa ${esc(peso(v.bytes))}">${esc(peso(v.bytes))}<small>${nf(v.veces_menos, v.veces_menos < 10 ? 1 : 0)}× menos</small></button></td>`
+        : `<td class="vacia" aria-hidden="true">–</td>`;
+    }).join("");
+    return `<tr><th scope="row">${esc(codec)}</th>${celdas}</tr>`;
+  }).join("");
+  return `<div class="tabla"><table class="matriz">
+    <thead><tr><th></th>${M.calidades.map(k => `<th scope="col">${k} kbps</th>`).join("")}</tr></thead>
+    <tbody>${filas}</tbody></table></div>`;
+}
+
+function fichaHtml() {
+  const filas = M.versiones.map(v => `<tr><td>${esc(v.nombre)}</td>
+    <td>${v.bytes ? esc(peso(v.bytes)) : ""}</td>
+    <td>${v.exacta ? "exacta" : (v.error_db != null ? nf(v.error_db, 1) + " dB" : "")}</td>
+    <td>${v.sonoridad_dif_lu != null && v.grupo !== "entender" ? (v.sonoridad_dif_lu > 0 ? "+" : v.sonoridad_dif_lu < 0 ? "−" : "") + nf(Math.abs(v.sonoridad_dif_lu), 2) + " LU" : ""}</td>
+    <td>${v.grupo === "codecs" ? (v.corte_hz ? nf(v.corte_hz / 1000, 1) + " kHz" : "no recorta") : ""}</td></tr>`).join("");
+  return `<details><summary>Los números de cada versión</summary>
+    <p class="tenue">«Lo que cambió» compara cada copia con el original: más negativo quiere decir que cambió menos. Ojo: ese número no dice cuál suena mejor. Opus, AAC y Vorbis rellenan los agudos con sonido parecido al original; al oído funciona, pero los números cambian más. La sonoridad dice qué tan fuerte se percibe frente al original; todas quedaron igualadas.</p>
+    <div class="tabla"><table class="datos">
+      <thead><tr><th>Versión</th><th>Peso del tramo</th><th>Lo que cambió</th><th>Sonoridad</th><th>Recorta agudos desde</th></tr></thead>
+      <tbody>${filas}</tbody></table></div>
+    <p class="tenue">Al reproducir, todo baja ${nf(Math.abs(M.margen_db), 1)} dB por igual para que ningún pico sature.</p>
+  </details>`;
+}
+
+function construir() {
+  const fin = M.tramo.inicio_s + M.tramo.duracion_s;
+  let cuerpo = "";
+  for (const g of ORDEN) {
+    const lista = M.versiones.filter(v => v.grupo === g);
+    if (!lista.length) continue;
+    const [titulo, bajada] = TITULOS[g] || [g, ""];
+    cuerpo += `<h2>${esc(titulo)}</h2><p class="tenue">${esc(bajada)}</p>`;
+    cuerpo += g === "codecs" ? matrizHtml() : `<div class="versiones">${lista.map(teclaHtml).join("")}</div>`;
+  }
+  app.innerHTML = `
+    <h1>Sala de escucha</h1>
+    <p class="entrada">Todas las versiones del mismo tramo, alineadas y al mismo volumen. Toca una para oírla: el cambio es al instante y la música no se detiene.</p>
+    <p class="tenue">Suena «${esc(M.cancion)}», del segundo ${nf(M.tramo.inicio_s)} al ${nf(fin)}. Usa audífonos con cable y empieza con el volumen bajo.</p>
+    ${MUDO ? `<p class="franja">Modo sin sonido. Sirve para revisar que la página funciona, no para escuchar.</p>` : ""}
+    <div class="mando">
+      <div class="transporte">
+        <button class="boton" id="play">Reproducir</button>
+        <input type="range" id="pos" min="0" max="${M.tramo.duracion_s}" step="0.01" value="0" aria-label="Posición dentro del tramo">
+        <span id="reloj" class="reloj">0:00 / ${reloj(M.tramo.duracion_s)}</span>
+      </div>
+      <div class="tramo">
+        <span id="tramoTexto"></span>
+        <span class="grupo">
+          <button class="boton discreto chica" id="volver">Ir al original y volver</button>
+          <button class="boton discreto chica" id="marcaIni">Empezar aquí</button>
+          <button class="boton discreto chica" id="marcaFin">Terminar aquí</button>
+          <button class="boton discreto chica" id="tramoTodo">Todo</button>
+        </span>
+      </div>
+      <p class="ahora" id="ahora"></p>
+      <p class="tenue" id="carga" style="margin:0"></p>
+    </div>
+    <div id="teclas">${cuerpo}</div>
+    ${fichaHtml()}
+    <p class="tenue" style="margin-top:2rem">Con el teclado: barra espaciadora para pausar y la letra O para ir al original y volver.</p>`;
+  pintar();
+  requestAnimationFrame(latido);
+}
+
+function pintar() {
+  const v = V[R.id];
+  document.getElementById("teclas").classList.toggle("sonando", R.sonando);
+  for (const t of app.querySelectorAll("[data-id]")) t.setAttribute("aria-pressed", String(t.dataset.id === R.id));
+  document.getElementById("play").textContent = R.sonando ? "Pausa" : "Reproducir";
+  document.getElementById("ahora").innerHTML = `<b>${esc(v.nombre)}.</b> ${esc(describir(v))}`;
+  const dur = M.tramo.duracion_s, barra = document.getElementById("pos");
+  barra.style.setProperty("--ini", (100 * R.tramo[0] / dur) + "%");
+  barra.style.setProperty("--fin", (100 * R.tramo[1] / dur) + "%");
+  const todo = R.tramo[0] < 0.01 && R.tramo[1] > dur - 0.01;
+  document.getElementById("tramoTexto").textContent = todo ? "Se repite todo el tramo." : `Se repite del segundo ${nf(R.tramo[0], 1)} al ${nf(R.tramo[1], 1)}.`;
+}
+
+function latido() {
+  const pos = ctx ? posicionEn(ctx.currentTime) : R.posPausa;
+  const barra = document.getElementById("pos"), r = document.getElementById("reloj");
+  if (barra) barra.value = pos;
+  if (r) r.textContent = reloj(pos) + " / " + reloj(M.tramo.duracion_s);
+  requestAnimationFrame(latido);
+}
+
+// ------------------------------------------------------- qué hace cada cosa
+
+function alternarPlay() {
+  if (R.sonando) { pausar(); pintar(); }
+  else elegir(R.id);
+}
+function irAlOriginal() {
+  if (R.id !== "original") elegir("original");
+  else if (R.anterior) elegir(R.anterior);
+  else avisar("Ya estás en el original. Elige otra versión y este botón te lleva y te trae.");
+}
+
+app.addEventListener("click", e => {
+  const tecla = e.target.closest("[data-id]");
+  if (tecla) return void elegir(tecla.dataset.id);
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "play") return alternarPlay();
+  if (b.id === "volver") return irAlOriginal();
+  if (!ctx) return avisar("Primero pon a sonar algo.");
+  const p = posicionEn(ctx.currentTime), t = ctx.currentTime + 0.02;
+  if (b.id === "marcaIni") {
+    if (R.tramo[1] - p < 0.5) return avisar("El tramo debe durar al menos medio segundo.");
+    R.tramo[0] = p;
+    if (R.sonando) arrancar(R.id, p, t, FUNDIDO); else R.posPausa = p;
+  } else if (b.id === "marcaFin") {
+    if (p - R.tramo[0] < 0.5) return avisar("El tramo debe durar al menos medio segundo.");
+    R.tramo[1] = p;
+    if (R.sonando) arrancar(R.id, R.tramo[0], t, FUNDIDO); else R.posPausa = R.tramo[0];
+  } else if (b.id === "tramoTodo") {
+    R.tramo = [0, M.tramo.duracion_s];
+    if (R.sonando) arrancar(R.id, p, t, FUNDIDO);
+  }
+  pintar();
+});
+app.addEventListener("input", e => {
+  if (e.target.id !== "pos") return;
+  const v = Math.min(Math.max(+e.target.value, R.tramo[0]), R.tramo[1] - 0.05);
+  if (R.sonando) arrancar(R.id, v, ctx.currentTime + 0.02, FUNDIDO); else R.posPausa = v;
+});
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key.toLowerCase() === "o") { e.preventDefault(); irAlOriginal(); }
+  else if (e.code === "Space" && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); alternarPlay(); }
+});
+document.addEventListener("keyup", e => {
+  // Sin esto, la barra espaciadora también «pulsaría» la tecla que tenga el foco.
+  if (e.code === "Space" && e.target instanceof HTMLButtonElement) e.preventDefault();
+});
+
+// Solo en modo sin sonido: una ventanita para revisar por dentro que todo funciona.
+if (MUDO) {
+  window.__depurar = {
+    estado: () => ({ audio: ctx && ctx.state, hz: ctx && ctx.sampleRate, sonando: R.sonando, id: R.id, anterior: R.anterior,
+      pos: ctx ? posicionEn(ctx.currentTime) : 0, tramo: R.tramo.slice(), abiertos: Object.keys(buffers).length, de: M.versiones.length,
+      largos: Object.fromEntries(Object.entries(buffers).map(([k, b]) => [k, b.length])),
+      exactas: M.versiones.filter(v => v.exacta).map(v => [v.id, v.comprobado]) }),
+    distintos, buffers,
+  };
+}
+
+construir();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "caja": "D",
+  "logrado": true,
+  "sha256_obtenida": "8448882648c115424679d0023814588812d4caab9084657f25bab6ef002399a1",
+  "tramas_obtenidas": 7681254,
+  "orden_exacta": "ffmpeg -y -i material/fuente.mp3 -f s16le -acodec pcm_s16le -ar 48000 -ac 2 reconstruccion.pcm",
+  "intentos": 6,
+  "notas": "Coincidencia exacta de SHA-256 (8448882648c115424679d0023814588812d4caab9084657f25bab6ef002399a1) y geometría (7681254 tramas, 30725016 bytes). El archivo material/fuente.mp3 (44100 Hz, estéreo, 128 kb/s CBR, 6126 paquetes MP3 = 7057152 muestras, sin cabecera Xing/LAME) decodificado con mp3float y remuestreado a 48000 Hz con libswresample a pcm_s16le en ffmpeg 9.0.2 produce exactamente X (confirmando el Caso B de HIPOTESIS-SELLADAS.md)."
+}

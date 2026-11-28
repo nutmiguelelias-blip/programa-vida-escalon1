@@ -1,0 +1,36 @@
+# Encargo ciego M — Cinco teoremas en Lean 4
+
+Lee y cumple estrictamente PACTO.md. Reglas de esta caja:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas ningún archivo de fuera de ella (ni carpetas vecinas ni el resto del disco), salvo ejecutar el compilador indicado abajo.
+R2. No uses internet ni ningún servicio externo.
+R3. No modifiques nada dentro de material/.
+R4. No instales nada.
+R5. Antes de demostrar o compilar cualquier cosa escribe HIPOTESIS-SELLADAS.md y su huella HIPOTESIS-SELLADAS.md.sha256 (cuáles enunciados crees verdaderos y cuál te costará más), y no los cambies después.
+R6. No inventes resultados. Lo que no logres, dilo tal cual.
+R7. Al terminar deben existir RESULTADO.md y resultado.json en esta carpeta. Crea RESULTADO.md desde el principio como borrador.
+
+## Material
+- material/Enunciado.lean — definiciones y enunciados, con `sorry` en cada demostración.
+
+## Tarea
+Entregar `Demostracion.lean`: una copia de Enunciado.lean en la que cada `sorry` esté reemplazado por una demostración completa.
+- No cambies ninguna definición ni ningún enunciado. Lo compararemos bloque por bloque.
+- Puedes añadir lemas auxiliares antes de cada teorema.
+- Si algún enunciado es falso tal como está escrito, NO lo cambies: demuéstralo falso con un contraejemplo en un archivo aparte `Contraejemplo.lean` y explícalo.
+
+## Reglas de Lean
+- Compilador: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe Demostracion.lean
+- El archivo es autónomo: sin Mathlib y sin importar nada.
+- Prohibido: sorry, admit, axiom, native_decide, bv_decide, Lean.ofReduceBool o axiomas no estándar. Solo se permiten propext, Classical.choice y Quot.sound.
+- Conserva los `#print axioms` del final.
+
+## Entregables
+- HIPOTESIS-SELLADAS.md (+ .sha256).
+- Demostracion.lean.
+- compilacion.txt: la orden usada, lo que imprime el compilador y el código de salida.
+- resultado.json, con este esquema exacto:
+  {"caja":"M","compila":true|false,"codigo_de_salida":N,"teoremas_demostrados":["..."],"teoremas_pendientes":["..."],"axiomas":["..."],"lineas":N}
+- RESULTADO.md: estado de cada teorema (DEMOSTRADO o PENDIENTE) y, en 5 a 10 líneas de palabras llanas, qué dicen los cinco teoremas juntos.
+
+## Criterio de aceptación
+Recompilaremos Demostracion.lean nosotros: código de salida 0, ningún `sorry`, solo axiomas estándar y enunciados idénticos a los de material/Enunciado.lean.
