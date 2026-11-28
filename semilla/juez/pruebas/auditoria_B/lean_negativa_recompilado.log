@@ -1,0 +1,27 @@
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+'Negativa.capacidad_necesaria' depends on axioms: [propext, Quot.sound]
+'Negativa.capacidad_sobreyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativa.cuenta_exacta' depends on axioms: [propext, Quot.sound]
+'Negativa.faltan_semillas' depends on axioms: [propext, Quot.sound]
+'Negativa.no_cobertura_corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativa.semilla_fija_unica' does not depend on any axioms
+'Negativa.no_recurrencia_un_estado' does not depend on any axioms
+'Negativa.colisiones_irrecuperables' does not depend on any axioms
+'Negativa.transformar_no_separa' does not depend on any axioms
+'Negativa.bits_laterales_necesarios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativa.reversible_es_inyectiva' does not depend on any axioms
+'Negativa.identidad_reconstruye' does not depend on any axioms
+'Negativa.cada_objeto_tiene_semilla' does not depend on any axioms
+'Negativa.generado_reconstruible' does not depend on any axioms
+'Negativa.inyectiva_tiene_inversa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativa.cuenta_monotona' depends on axioms: [propext, Quot.sound]
+'Negativa.indice_inyectivo' depends on axioms: [propext, Quot.sound]
+'Negativa.catalogo_finito' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativa.ceros_infinitos' does not depend on any axioms
+'Negativa.diagonal_infinita' depends on axioms: [propext]

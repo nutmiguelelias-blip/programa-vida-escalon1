@@ -1,0 +1,190 @@
+{
+  "A_demostraciones": {
+    "negativa": {
+      "codigo_de_salida": 0,
+      "axiomas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "respuestas_de_axiomas": 27,
+      "sin_ningun_axioma": 12,
+      "atajos_prohibidos": 0,
+      "errores": 0,
+      "lineas": 372,
+      "enunciados_base_intactos": "10 de 10"
+    },
+    "juez": {
+      "codigo_de_salida": 0,
+      "axiomas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "respuestas_de_axiomas": 31,
+      "sin_ningun_axioma": 9,
+      "atajos_prohibidos": 0,
+      "errores": 0,
+      "lineas": 642,
+      "enunciados_base_intactos": "10 de 10"
+    },
+    "teoremas_que_cita_el_dictamen": {
+      "citados": 18,
+      "no_encontrados": []
+    }
+  },
+  "B_semillas_diminutas": {
+    "C4_2880k": {
+      "bytes_de_la_semilla": 18,
+      "de_ellos_cabecera": 16,
+      "de_ellos_numeros": 2,
+      "bytes_que_reconstruye": 2880000,
+      "regla": "Toroide C-4 desde 4242",
+      "pasos_que_no_cumplen_mi_formula": 0,
+      "el_reconstructor_devuelve_el_objetivo_exacto": true,
+      "aviso": "",
+      "se_repite_cada_palabras": 61711,
+      "con_zlib_9": 2880886,
+      "con_xz_maximo": 124000
+    },
+    "F16_2880k": {
+      "bytes_de_la_semilla": 20,
+      "de_ellos_cabecera": 16,
+      "de_ellos_numeros": 4,
+      "bytes_que_reconstruye": 2880000,
+      "regla": "F con c = 36 desde 12345",
+      "pasos_que_no_cumplen_mi_formula": 0,
+      "el_reconstructor_devuelve_el_objetivo_exacto": true,
+      "aviso": "",
+      "se_repite_cada_palabras": 50684,
+      "con_zlib_9": 2880886,
+      "con_xz_maximo": 102504
+    },
+    "F16_8k": {
+      "bytes_de_la_semilla": 20,
+      "de_ellos_cabecera": 16,
+      "de_ellos_numeros": 4,
+      "bytes_que_reconstruye": 8192,
+      "regla": "F con c = 221 desde 12345",
+      "pasos_que_no_cumplen_mi_formula": 0,
+      "el_reconstructor_devuelve_el_objetivo_exacto": true,
+      "aviso": "",
+      "se_repite_cada_palabras": 0,
+      "con_zlib_9": 8203,
+      "con_xz_maximo": 8252
+    },
+    "F16_estereo": {
+      "bytes_de_la_semilla": 24,
+      "de_ellos_cabecera": 16,
+      "de_ellos_numeros": 8,
+      "bytes_que_reconstruye": 65536,
+      "regla": "F con c = 1 desde 1111 (izquierda) y c = 250 desde 2222 (derecha)",
+      "pasos_que_no_cumplen_mi_formula": 0,
+      "el_reconstructor_devuelve_el_objetivo_exacto": true,
+      "aviso": "",
+      "se_repite_cada_palabras": 0,
+      "con_zlib_9": 65562,
+      "con_xz_maximo": 65600
+    },
+    "LCG16": {
+      "bytes_de_la_semilla": 22,
+      "de_ellos_cabecera": 16,
+      "de_ellos_numeros": 6,
+      "bytes_que_reconstruye": 65536,
+      "regla": "generador lineal: siguiente = (25173 x actual + 13849) mod 65536, desde 777",
+      "pasos_que_no_cumplen_mi_formula": 0,
+      "el_reconstructor_devuelve_el_objetivo_exacto": true,
+      "aviso": "",
+      "se_repite_cada_palabras": 0,
+      "con_zlib_9": 65562,
+      "con_xz_maximo": 65600
+    }
+  },
+  "C_musica_real": {
+    "original_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+    "original_bytes": 2880000,
+    "es_el_mismo_tramo_que_el_de_la_apuesta_del_volumen": true,
+    "entrega_original_pcm_flac_full": {
+      "bytes_de_la_semilla": 1300329,
+      "porcentaje_del_original": 45.1503,
+      "modo": 8,
+      "el_reconstructor_devuelve_el_original_exacto": true,
+      "aviso": "",
+      "la_carga_es_un_flac_que_ffmpeg_abre_y_da_el_original": true
+    },
+    "entrega_original_pcm_flac_subset": {
+      "bytes_de_la_semilla": 1320577,
+      "porcentaje_del_original": 45.8534,
+      "modo": 8,
+      "el_reconstructor_devuelve_el_original_exacto": true,
+      "aviso": "",
+      "la_carga_es_un_flac_que_ffmpeg_abre_y_da_el_original": true
+    },
+    "entrega_original_pcm_nativo_lpc": {
+      "bytes_de_la_semilla": 1357465,
+      "porcentaje_del_original": 47.1342,
+      "modo": 7,
+      "el_reconstructor_devuelve_el_original_exacto": true,
+      "aviso": ""
+    }
+  },
+  "D_control_incompresible": {
+    "bytes_originales": 65536,
+    "bytes_de_la_semilla": 65552,
+    "la_semilla_es_el_archivo_mas_16_de_cabecera": true,
+    "con_zlib_9": 65562,
+    "con_xz_maximo": 65600
+  },
+  "E_codec_nuevo": {
+    "musica_modo_semilla": {
+      "bytes": 1300444,
+      "vuelve_exacto_en_carpeta_limpia": true,
+      "aviso": ""
+    },
+    "musica_modo_semilla_nativa": {
+      "bytes": 1357580,
+      "vuelve_exacto_en_carpeta_limpia": true,
+      "aviso": ""
+    },
+    "sintetico_modo_semilla": {
+      "bytes": 136,
+      "vuelve_exacto_en_carpeta_limpia": true,
+      "aviso": ""
+    },
+    "ejemplo_del_juez_original-semilla.flow": {
+      "bytes": 1300444,
+      "vuelve_exacto": true,
+      "aviso": ""
+    },
+    "ejemplo_del_juez_original-semilla-nativa.flow": {
+      "bytes": 1357580,
+      "vuelve_exacto": true,
+      "aviso": ""
+    },
+    "ejemplo_del_juez_sint_F16_2880k.flow": {
+      "bytes": 136,
+      "vuelve_exacto": true,
+      "aviso": ""
+    },
+    "compatibilidad_con_el_flow_de_antes": {
+      "bytes_viejo": 1325760,
+      "bytes_nuevo": 1325760,
+      "escriben_lo_mismo_byte_a_byte": true,
+      "el_nuevo_abre_un_archivo_del_viejo_y_da_el_original": true
+    },
+    "pruebas_del_reconstructor": {
+      "codigo_de_salida": 0,
+      "resumen": "Ran 8 tests in 22.367s",
+      "ok": 8,
+      "fallos": 0,
+      "final": ""
+    },
+    "pruebas_del_codec": {
+      "codigo_de_salida": 0,
+      "resumen": "Ran 4 tests in 28.222s",
+      "ok": 4,
+      "fallos": 0,
+      "final": ""
+    }
+  }
+}

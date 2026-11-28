@@ -1,0 +1,14 @@
+'deshace_redondear_g_ge_1' depends on axioms: [propext, Quot.sound]
+'sin_gemelos_g_ge_1' depends on axioms: [propext, Quot.sound]
+'deshace_cualquier_redondeo_g_gt_1' depends on axioms: [propext, Quot.sound]
+'gemelos_g_lt_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'irreversible_g_lt_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gemelos_por_recorte_superior' depends on axioms: [propext, Quot.sound]
+'gemelos_16bits_dominio_completo' depends on axioms: [propext, Quot.sound]
+'flujo_reversible_no_salva_gemelos' does not depend on any axioms
+'recupera_exacto_en_margen' depends on axioms: [propext, Quot.sound]
+'recupera_senal_completa_en_margen' depends on axioms: [propext, Quot.sound]
+'original_supera_menos1_dbfs' depends on axioms: [propext, Quot.sound]
+'original_cabe_en_0_dbfs' depends on axioms: [propext, Quot.sound]
+'metadato_ganancia_reversible' does not depend on any axioms
+'ficha_minima_saturacion' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,203 @@
+AUDITORIA ORIGINAL
+ORIGEN: material/oculta/pruebas/Teoremas4D.lean
+SHA256: 8763006464a2185a622f60d3ad8ab9d8f6b8147fe2d3b893f47ab105025e5428
+ORDEN: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe auditoria_formal\Teoremas4D.lean
+STDOUT:
+'foa16_no_cabe_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cinco_canales_no_caben_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_foa16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_espacio4D_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reversible_antes_no_permite_4D_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'biyeccion_en_cuatro_canales' depends on axioms: [propext]
+'construccion_D3_cota_alcanzable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lifting4D_ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'lifting4D_vuelta_e_ida' depends on axioms: [propext, Quot.sound]
+'lifting4DSenal_exacto' depends on axioms: [propext, Quot.sound]
+'d2_binaural_cabe_en_estereo16' does not depend on any axioms
+'d4_estereo_mas_metadatos_no_cabe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_igual_en_32bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftingMulticanal_reversible' depends on axioms: [propext, Quot.sound]
+
+STDERR:
+
+CODIGO SALIDA: 0
+
+AUDITORIA ORIGINAL
+ORIGEN: material/herramientas/Teoremas.lean
+SHA256: 0fc70f9bf4b5b8ec77d1bcdac0e5c4077bad5c7ca734d3dde507b1ecc49d7d41
+ORDEN: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe auditoria_formal\Teoremas.lean
+STDOUT:
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+
+STDERR:
+
+CODIGO SALIDA: 0
+
+DICTAMEN DEL JUEZ
+SHA256: 19c13ea30a17a489f20d6803b50315f013dd76c3fc6c20bec82bfd65133c88f3
+ORDEN: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe Dictamen.lean
+STDOUT:
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'cota_inyectiva' depends on axioms: [propext, Quot.sound]
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+'pow2_lt_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'embudo_bits_sin_inversa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cuatro_canales_no_caben_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'foa16_no_cabe_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cinco_canales_no_caben_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_4D_a_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_foa16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_espacio4D_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reversible_antes_no_permite_4D_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'biyeccion_en_cuatro_canales' depends on axioms: [propext]
+'construccion_D3_cota_alcanzable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lifting4D_ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'lifting4D_vuelta_e_ida' depends on axioms: [propext, Quot.sound]
+'lifting4DSenal_exacto' depends on axioms: [propext, Quot.sound]
+'d2_binaural_cabe_en_estereo16' does not depend on any axioms
+'d4_estereo_mas_metadatos_no_cabe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_cuatro_canales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_igual_en_32bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftingMulticanal_reversible' depends on axioms: [propext, Quot.sound]
+'render_constante_exige_ficha64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reparto_exacto_64_en_32_mas_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'contraejemplo_entrada_cabe_pcm16' does not depend on any axioms
+'contraejemplo_lifting_desborda_pcm16' does not depend on any axioms
+'base_restringida_mas_ficha32_insuficiente' depends on axioms: [propext, Quot.sound]
+'d5_modelo_tres_ejes' does not depend on any axioms
+'d5_modelo_cuatro_ejes' does not depend on any axioms
+
+STDERR:
+
+CODIGO SALIDA: 0
+
+DICTAMEN DEL JUEZ
+SHA256: de601bfc7edc63ae3f545c5b9a704fd1b0b1ae91f2804d0c78b90fb1a6911ea1
+ORDEN: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe Dictamen.lean
+STDOUT:
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'cota_inyectiva' depends on axioms: [propext, Quot.sound]
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+'pow2_lt_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'embudo_bits_sin_inversa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cuatro_canales_no_caben_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'foa16_no_cabe_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cinco_canales_no_caben_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_4D_a_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_foa16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_espacio4D_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reversible_antes_no_permite_4D_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'biyeccion_en_cuatro_canales' depends on axioms: [propext]
+'construccion_D3_cota_alcanzable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lifting4D_ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'lifting4D_vuelta_e_ida' depends on axioms: [propext, Quot.sound]
+'lifting4DSenal_exacto' depends on axioms: [propext, Quot.sound]
+'d2_binaural_cabe_en_estereo16' does not depend on any axioms
+'d4_estereo_mas_metadatos_no_cabe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_cuatro_canales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_igual_en_32bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftingMulticanal_reversible' depends on axioms: [propext, Quot.sound]
+'render_constante_exige_ficha64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reparto_exacto_64_en_32_mas_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'contraejemplo_entrada_cabe_pcm16' does not depend on any axioms
+'contraejemplo_lifting_desborda_pcm16' does not depend on any axioms
+'base_restringida_mas_ficha32_insuficiente' depends on axioms: [propext, Quot.sound]
+'headroom_numero_estados' does not depend on any axioms
+'headroom_ficha32_no_universal' depends on axioms: [propext, Quot.sound]
+'d5_modelo_tres_ejes' does not depend on any axioms
+'d5_modelo_cuatro_ejes' does not depend on any axioms
+
+STDERR:
+
+CODIGO SALIDA: 0
+
+AUDITORIA DE TODOS LOS TEOREMAS ORIGINALES
+ORIGEN: material\oculta\pruebas\Teoremas4D.lean
+ORDEN: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe auditoria_formal\1_Teoremas4D_todos_axiomas.lean
+STDOUT:
+'foa16_no_cabe_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cinco_canales_no_caben_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_foa16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_espacio4D_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reversible_antes_no_permite_4D_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'biyeccion_en_cuatro_canales' depends on axioms: [propext]
+'construccion_D3_cota_alcanzable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lifting4D_ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'lifting4D_vuelta_e_ida' depends on axioms: [propext, Quot.sound]
+'lifting4DSenal_exacto' depends on axioms: [propext, Quot.sound]
+'d2_binaural_cabe_en_estereo16' does not depend on any axioms
+'d4_estereo_mas_metadatos_no_cabe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_igual_en_32bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftingMulticanal_reversible' depends on axioms: [propext, Quot.sound]
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'cota_inyectiva' depends on axioms: [propext, Quot.sound]
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+'pow2_lt_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'embudo_bits_sin_inversa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cuatro_canales_no_caben_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'foa16_no_cabe_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cinco_canales_no_caben_en_estereo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_4D_a_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_foa16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima_espacio4D_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reversible_antes_no_permite_4D_en_estereo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'biyeccion_en_cuatro_canales' depends on axioms: [propext]
+'construccion_D3_cota_alcanzable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lifting4D_ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'lifting4D_vuelta_e_ida' depends on axioms: [propext, Quot.sound]
+'lifting4DSenal_exacto' depends on axioms: [propext, Quot.sound]
+'d2_binaural_cabe_en_estereo16' does not depend on any axioms
+'d4_estereo_mas_metadatos_no_cabe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_cuatro_canales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compromiso_resolucion_igual_en_32bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftingMulticanal_reversible' depends on axioms: [propext, Quot.sound]
+
+STDERR:
+
+CODIGO SALIDA: 0
+
+AUDITORIA DE TODOS LOS TEOREMAS ORIGINALES
+ORIGEN: material\herramientas\Teoremas.lean
+ORDEN: D:/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe auditoria_formal\2_Teoremas_todos_axiomas.lean
+STDOUT:
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+'gemelos_impiden_deshacer' does not depend on any axioms
+'pasos_reversibles_no_quitan_gemelos' does not depend on any axioms
+'cota_inyectiva' depends on axioms: [propext, Quot.sound]
+'mas_entradas_que_salidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ficha_minima' depends on axioms: [propext, Quot.sound]
+'ficha_minima_en_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_reversible' does not depend on any axioms
+'control_ficha' depends on axioms: [propext, Quot.sound]
+
+STDERR:
+
+CODIGO SALIDA: 0
+

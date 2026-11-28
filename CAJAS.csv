@@ -11,3 +11,17 @@ diagnostico caja-1,Gemini 4 Neon High,inyeccion de fallas,entregada,8e827687
 diagnostico caja-2,Gemini 4 Argon High,inyeccion de fallas,entregada,9da0e34b
 diagnostico caja-3,Claude Sonnet 5.5 High,inyeccion de fallas,entregada,00be5e19
 caja-negra,Gemini 4 Neon XHigh,diagnostico con oraculos secretos,entregada,dfd772fa
+reconstruccion G-D,Gemini 4 Argon High,regenerar un WAV desde su MP3 fuente,entregada,bbbd3aa8
+reconstruccion C-D,GPT-6 Astra High (Codex),regenerar un WAV desde su MP3 fuente,entregada,08249e18
+reconstruccion G-M,Gemini 4 Neon XHigh,cinco teoremas del embudo y la ficha en Lean,entregada,86797ed3
+reconstruccion C-M,GPT-6 Astra High (Codex),cinco teoremas del embudo y la ficha en Lean,entregada,5638570a
+reconstruccion G-S,Gemini 4 Neon XHigh,la ficha mas pequena para volver exacto desde un MP3,incompleta (sin ficha),8117a217
+reconstruccion C-S,GPT-6 Astra High (Codex),la ficha mas pequena para volver exacto desde un MP3,entregada,2a7c5dd1
+reconstruccion G-R,Gemini 4 Neon XHigh,recuperar un tramo solo con su MP3,entregada,0f925b4d
+reconstruccion C-R,GPT-6 Astra High (Codex),recuperar un tramo solo con su MP3,entregada,56bc8857
+reconstruccion juez,GPT-6 Astra Max (Codex),dictamen sobre pregunta neutral (juez suplente),entregada,838b4dbe
+volumen G-JUEZ,Gemini 4 Neon XHigh,juez y constructor: subir el volumen de forma limpia,entregada,64f548b2
+semilla C-NEGATIVA,GPT-6 Astra Max (Codex),alegato negativo: una semilla no reconstruye todo,entregada,5d6849e9
+semilla G-JUEZ,Gemini Neon modo orquestador,juez y armador: dictamen y reconstructor desde semilla,entregada,f9557d99
+4d G-OCULTA,Gemini 4 Neon XHigh,hipotesis oculta y prototipo de sonido espacial,entregada,29e19930
+4d JUEZ,GPT-6 Astra Ultra (Codex),dictamen en unos y ceros y mejora estereo mas ficha,entregada en el segundo lanzamiento,028aa0f2

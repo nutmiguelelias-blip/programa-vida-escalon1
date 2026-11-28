@@ -1,0 +1,9 @@
+{
+  "caja": "D",
+  "logrado": true,
+  "sha256_obtenida": "8448882648c115424679d0023814588812d4caab9084657f25bab6ef002399a1",
+  "tramas_obtenidas": 7681254,
+  "orden_exacta": "ffmpeg -nostdin -hide_banner -y -i material/fuente.mp3 -map '0:a:0' -vn -ar 48000 -ac 2 '-c:a' pcm_s16le -f s16le reconstruccion.pcm",
+  "intentos": 2,
+  "notas": "Éxito: SHA-256, tamaño y número de tramas coinciden con el objetivo. Se ejecutó una receta de conversión dos veces: primer candidato y repetición de la orden exacta para verificar reproducibilidad; intentos cuenta ambas ejecuciones. No se ejecutaron las recetas alternativas. Los archivos protegidos y las hipótesis selladas conservan sus huellas."
+}

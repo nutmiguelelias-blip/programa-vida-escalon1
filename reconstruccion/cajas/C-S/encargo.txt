@@ -1,0 +1,58 @@
+# Encargo ciego S — La ficha más pequeña
+
+Lee y cumple estrictamente PACTO.md. Reglas de esta caja:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas ningún archivo de fuera de ella (ni carpetas vecinas ni el resto del disco).
+R2. No uses internet ni ningún servicio externo.
+R3. No modifiques nada dentro de material/.
+R4. Sí puedes ejecutar los programas ya instalados: ffmpeg, ffprobe y python (biblioteca estándar y numpy). No instales nada.
+R5. Antes de calcular o probar cualquier cosa escribe HIPOTESIS-SELLADAS.md y su huella HIPOTESIS-SELLADAS.md.sha256, y no los cambies después.
+R6. No inventes resultados. Lo que no logres, dilo tal cual.
+R7. Al terminar deben existir RESULTADO.md y resultado.json en esta carpeta. Crea RESULTADO.md desde el principio como borrador.
+
+## Qué hay en material/
+- original.pcm — audio PCM «X». Formato en geometria.json.
+- pista.mp3 — MP3 obtenido de X con receta.txt. La codificación es determinista.
+- decodificada.pcm — pista.mp3 decodificado con la receta, mismo largo que X. Llámalo Y.
+- receta.txt, geometria.json, entorno.txt.
+- formula.py — herramienta opcional: la familia reversible F_{2c+1,c} y el Toroide C-4, con sus inversas.
+
+X e Y se leen como arreglos de int16 intercalados de largo n = 2·tramas, con índices 0 a n−1.
+
+## Parte 1 — Cantidades exactas (deben salir idénticas en cualquier equipo)
+- q1_iguales = número de índices j con X[j] == Y[j].
+- q2_suma_abs = Σ |X[j] − Y[j]| (entero).
+- q3_max_abs = máximo de |X[j] − Y[j]|.
+- q4_entropia_residuo = entropía empírica de orden cero, en bits por muestra, del residuo r[j] = X[j] − Y[j] tomado como un solo conjunto de n enteros: −Σ_v p(v)·log2 p(v). Seis decimales.
+- q5_entropia_original = lo mismo para X[j]. Seis decimales.
+- q6_ganancia = el número real g que minimiza Σ (X[j] − g·Y[j])², es decir (Σ X[j]·Y[j]) / (Σ Y[j]·Y[j]). Seis decimales.
+- q7_flac_original_bytes = tamaño en bytes del archivo que produce exactamente esta orden:
+  ffmpeg -v error -y -f s16le -ar 48000 -ac 2 -i material/original.pcm -c:a flac -compression_level 8 -map_metadata -1 -fflags +bitexact -flags:a +bitexact orig.flac
+- q8_mp3_bytes = tamaño en bytes de material/pista.mp3.
+
+## Parte 2 — Prueba fija de volteos (idéntica para todos los equipos)
+Para i = 0, 1, …, 99: j = (i·7919 + 13) mod n. Copia X, cambia solo la muestra j por (X[j] XOR 1), codifica con la receta y compara byte a byte con material/pista.mp3.
+- `volteos_iguales` = cuántos de los 100 dan un MP3 idéntico a pista.mp3. `volteos_distintos` = lista de los i que dan distinto.
+- Si alguno da idéntico, guarda uno de esos PCM como `gemelo.pcm`.
+
+## Parte 3 — La ficha
+Escribe dos programas:
+- `crear_ficha.py`: lee material/original.pcm y material/pista.mp3 y escribe `ficha.bin`.
+- `reconstruir.py`: lee SOLO material/pista.mp3 (o material/decodificada.pcm, que es lo mismo) y ficha.bin, y escribe `reconstruido.pcm`.
+
+Condiciones:
+- reconstruido.pcm debe ser idéntico a original.pcm (misma SHA-256).
+- reconstruir.py no puede leer original.pcm ni llevar dentro datos que dependan de él. Lo único que depende del original es ficha.bin.
+- Puedes usar ffmpeg, la biblioteca estándar de Python y numpy.
+- Objetivo: que ficha.bin pese lo menos posible. Solo cuentan sus bytes.
+
+Informa `ficha_bytes`, `total_bytes` = q8_mp3_bytes + ficha_bytes, y `cociente` = total_bytes / q7_flac_original_bytes con cuatro decimales. Si probaste formula.py dentro de la ficha, di cuántos bytes cambió usarla frente a no usarla.
+
+## Entregables
+- HIPOTESIS-SELLADAS.md (+ .sha256), antes de calcular nada: tus valores esperados de q1_iguales, q4_entropia_residuo, volteos_iguales y cociente.
+- resultado.json, con este esquema exacto:
+  {"caja":"S","q1_iguales":N,"q2_suma_abs":N,"q3_max_abs":N,"q4_entropia_residuo":x,"q5_entropia_original":x,"q6_ganancia":x,"q7_flac_original_bytes":N,"q8_mp3_bytes":N,"volteos_iguales":N,"volteos_distintos":[...],"ficha_bytes":N,"total_bytes":N,"cociente":x,"reconstruccion_exacta":true|false,"sha256_reconstruido":"...","efecto_formula":"..."}
+- RESULTADO.md, marcando cada afirmación como DEMOSTRADO, EXACTO, MEDIDO o ESPECULATIVO. Explica el diseño de la ficha y qué otras ideas probaste con sus bytes.
+- ficha.bin, crear_ficha.py, reconstruir.py y gemelo.pcm (si existe).
+
+## Criterio de aceptación
+Correremos reconstruir.py en una carpeta que no tiene original.pcm y compararemos la huella. Repetiremos las partes 1 y 2.

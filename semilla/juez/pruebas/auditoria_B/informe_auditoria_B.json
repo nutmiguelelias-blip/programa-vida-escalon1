@@ -1,0 +1,464 @@
+{
+  "segundos_totales": 34.535,
+  "pcm_bytes": 2880000,
+  "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+  "todas_coinciden": true,
+  "auditoria": [
+    {
+      "id": "B1",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "B2",
+      "tipo": "lean",
+      "declarado": 0,
+      "reproducido": 0,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "B3",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "B4",
+      "tipo": "lean",
+      "declarado": 0,
+      "reproducido": 0,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "B5",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "B6",
+      "tipo": "calculo",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Comprobación exhaustiva sobre 65536 palabras de 16 bits."
+    },
+    {
+      "id": "B7",
+      "tipo": "calculo",
+      "declarado": 0,
+      "reproducido": 0,
+      "coincide": true,
+      "nota": "Certificados de sucesores distintos verificados en intercalada, izquierda y derecha + teorema formal."
+    },
+    {
+      "id": "B8",
+      "tipo": "calculo",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "330 pruebas re-ejecutadas con 0 éxitos."
+    },
+    {
+      "id": "B9",
+      "tipo": "calculo",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "4 semillas BGS1 de 19 bytes verificadas y regeneradas: todas fallan sobre original.pcm."
+    },
+    {
+      "id": "B10",
+      "tipo": "medicion",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "67 candidatos completos decodificados + re-codificación independiente FLAC/FLOW/BSE1."
+    },
+    {
+      "id": "B11",
+      "tipo": "lean",
+      "declarado": 0,
+      "reproducido": 0,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "A1",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "A2",
+      "tipo": "calculo",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "6 controles sintéticos de 8192 bytes reconstruidos exactamente desde 19 bytes."
+    },
+    {
+      "id": "A3",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "A4",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "A5",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    },
+    {
+      "id": "A6",
+      "tipo": "lean",
+      "declarado": 1,
+      "reproducido": 1,
+      "coincide": true,
+      "nota": "Recompilado en Lean 4.36.0 sin sorry y con axiomas estándar."
+    }
+  ],
+  "lean": {
+    "correcto": true,
+    "exit_code": 0,
+    "segundos": 2.0203,
+    "concat_coincide_con_Teoremas_y_Adicionales": true,
+    "teoremas_intacto_como_prefijo": true,
+    "palabras_prohibidas_en_fuente": [],
+    "sorryAx_en_salida": false,
+    "declaraciones_auditadas": 27,
+    "axiomas_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "solo_axiomas_estandar": true,
+    "mapa_axiomas": {
+      "mas_entradas_que_salidas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ficha_minima": [
+        "propext",
+        "Quot.sound"
+      ],
+      "ficha_minima_en_bits": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "control_ficha": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Negativa.capacidad_necesaria": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Negativa.capacidad_sobreyectiva": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Negativa.cuenta_exacta": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Negativa.faltan_semillas": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Negativa.no_cobertura_corta": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Negativa.bits_laterales_necesarios": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Negativa.inyectiva_tiene_inversa": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Negativa.cuenta_monotona": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Negativa.indice_inyectivo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Negativa.catalogo_finito": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Negativa.diagonal_infinita": [
+        "propext"
+      ],
+      "gemelos_impiden_deshacer": [],
+      "pasos_reversibles_no_quitan_gemelos": [],
+      "control_reversible": [],
+      "Negativa.semilla_fija_unica": [],
+      "Negativa.no_recurrencia_un_estado": [],
+      "Negativa.colisiones_irrecuperables": [],
+      "Negativa.transformar_no_separa": [],
+      "Negativa.reversible_es_inyectiva": [],
+      "Negativa.identidad_reconstruye": [],
+      "Negativa.cada_objeto_tiene_semilla": [],
+      "Negativa.generado_reconstruible": [],
+      "Negativa.ceros_infinitos": []
+    },
+    "log": "pruebas/auditoria_B/lean_negativa_recompilado.log"
+  },
+  "B6": {
+    "correcto": true,
+    "transformaciones": [
+      {
+        "funcion": "F_1",
+        "distintas": 65536,
+        "err_inv_o_f": 0,
+        "err_f_o_inv": 0
+      },
+      {
+        "funcion": "F_36",
+        "distintas": 65536,
+        "err_inv_o_f": 0,
+        "err_f_o_inv": 0
+      },
+      {
+        "funcion": "F_221",
+        "distintas": 65536,
+        "err_inv_o_f": 0,
+        "err_f_o_inv": 0
+      },
+      {
+        "funcion": "F_250",
+        "distintas": 65536,
+        "err_inv_o_f": 0,
+        "err_f_o_inv": 0
+      },
+      {
+        "funcion": "Toroide_C4",
+        "distintas": 65536,
+        "err_inv_o_f": 0,
+        "err_f_o_inv": 0
+      }
+    ]
+  },
+  "B7_B8": {
+    "B7_certificados_todos_verificados": true,
+    "certificados": [
+      {
+        "secuencia": "intercalada",
+        "certificado": {
+          "i": 8090,
+          "j": 22880,
+          "estado": 0,
+          "sucesor_i": 3436,
+          "sucesor_j": 6651
+        },
+        "verificado": true
+      },
+      {
+        "secuencia": "izquierda",
+        "certificado": {
+          "i": 4045,
+          "j": 11440,
+          "estado": 0,
+          "sucesor_i": 373,
+          "sucesor_j": 516
+        },
+        "verificado": true
+      },
+      {
+        "secuencia": "derecha",
+        "certificado": {
+          "i": 32488,
+          "j": 69250,
+          "estado": 0,
+          "sucesor_i": 65520,
+          "sucesor_j": 65166
+        },
+        "verificado": true
+      }
+    ],
+    "B8_num_pruebas": 330,
+    "B8_num_pruebas_esperado": 330,
+    "B8_exitos": [],
+    "B8_correcto": true
+  },
+  "B9_A2": {
+    "B9_correcto": true,
+    "B9_intentos": [
+      {
+        "modo": 0,
+        "c": 26564,
+        "semilla_bytes": 19,
+        "muestras_distintas": 1439976,
+        "primera_muestra_distinta": 2,
+        "coincide_con_B": true
+      },
+      {
+        "modo": 1,
+        "c": 35172,
+        "semilla_bytes": 19,
+        "muestras_distintas": 1439981,
+        "primera_muestra_distinta": 2,
+        "coincide_con_B": true
+      },
+      {
+        "modo": 2,
+        "c": 0,
+        "semilla_bytes": 19,
+        "muestras_distintas": 1439975,
+        "primera_muestra_distinta": 1,
+        "coincide_con_B": true
+      },
+      {
+        "modo": 3,
+        "c": 0,
+        "semilla_bytes": 19,
+        "muestras_distintas": 1439975,
+        "primera_muestra_distinta": 1,
+        "coincide_con_B": true
+      }
+    ],
+    "A2_correcto": true,
+    "A2_controles": [
+      {
+        "c": 0,
+        "c_inferido": 0,
+        "semilla_bytes": 19,
+        "pcm_bytes": 8192,
+        "sha256_pcm": "e821d62084cf7cefb0e95494ef158ec874916384a83324577a5cd5728e29fbd3",
+        "coincide_con_B": true
+      },
+      {
+        "c": 1,
+        "c_inferido": 1,
+        "semilla_bytes": 19,
+        "pcm_bytes": 8192,
+        "sha256_pcm": "ab7baab3c01715645d42169136d930437b077005c8fe902d3e0020821e54d755",
+        "coincide_con_B": true
+      },
+      {
+        "c": 36,
+        "c_inferido": 36,
+        "semilla_bytes": 19,
+        "pcm_bytes": 8192,
+        "sha256_pcm": "e10703cc933f78abe5f070dbd08d1edf69e9da87272609115e23c779afcb39f2",
+        "coincide_con_B": true
+      },
+      {
+        "c": 221,
+        "c_inferido": 221,
+        "semilla_bytes": 19,
+        "pcm_bytes": 8192,
+        "sha256_pcm": "56a11a0df82f3ede54e142c01606385565c5d83715cc22fd9e63278e53fb3d8a",
+        "coincide_con_B": true
+      },
+      {
+        "c": 250,
+        "c_inferido": 250,
+        "semilla_bytes": 19,
+        "pcm_bytes": 8192,
+        "sha256_pcm": "3a04562967786eaa0124ea19e964cd9b6971d640a4bd31206a4cb196bdb083d8",
+        "coincide_con_B": true
+      },
+      {
+        "c": 65535,
+        "c_inferido": 65535,
+        "semilla_bytes": 19,
+        "pcm_bytes": 8192,
+        "sha256_pcm": "ff8c5cbb414c0f9f1225e6ae92ca5604705468517d68d3f9526ee2bcd127e626",
+        "coincide_con_B": true
+      }
+    ]
+  },
+  "B10": {
+    "total_candidatos_B": 67,
+    "todos_candidatos_ok": true,
+    "min_bytes_B": 1325629,
+    "ganador_archivo_ok": true,
+    "recodificacion_independiente": {
+      "flac_nivel_12_exacto": {
+        "bytes_bruto": 1325677,
+        "bytes_compacto": 1325629,
+        "sha256_compacto": "bbc9faed8afc269cea6305e6d53715788e4b2514dac1ecbb29c06b8f882277ef",
+        "coincide_bytes_con_B": true,
+        "coincide_sha256_con_B": true,
+        "pcm_exacto": true
+      },
+      "flow": {
+        "auto": {
+          "bytes": 1656582,
+          "bytes_B": 1656582,
+          "coincide_bytes_con_B": true,
+          "coincide_sha256_con_B": true,
+          "pcm_exacto": true,
+          "storage": "pcm"
+        },
+        "enigma-native": {
+          "bytes": 1624921,
+          "bytes_B": 1624921,
+          "coincide_bytes_con_B": true,
+          "coincide_sha256_con_B": true,
+          "pcm_exacto": true,
+          "storage": "pcm"
+        },
+        "enigma": {
+          "bytes": 1325760,
+          "bytes_B": 1325760,
+          "coincide_bytes_con_B": true,
+          "coincide_sha256_con_B": true,
+          "pcm_exacto": true,
+          "storage": "pcm_flac"
+        },
+        "enigma-pareja": {
+          "bytes": 1325760,
+          "bytes_B": 1325760,
+          "coincide_bytes_con_B": true,
+          "coincide_sha256_con_B": true,
+          "pcm_exacto": true,
+          "storage": "pcm_flac"
+        }
+      },
+      "bse_mejor": {
+        "bytes": 1658191,
+        "bytes_B": 1658191,
+        "coincide_bytes_con_B": true,
+        "coincide_sha256_con_B": true,
+        "pcm_exacto": true
+      }
+    },
+    "B10_correcto": true
+  }
+}

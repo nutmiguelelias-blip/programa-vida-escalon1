@@ -1,0 +1,398 @@
+{
+  "caja": "JUEZ-SEMILLA",
+  "auditoria": [
+    {
+      "id": "B1",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "B2",
+      "declarado": 0,
+      "reproducido": 0,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "B3",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "B4",
+      "declarado": 0,
+      "reproducido": 0,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "B5",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "B6",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "calculo",
+      "coincide": true
+    },
+    {
+      "id": "B7",
+      "declarado": 0,
+      "reproducido": 0,
+      "tipo": "calculo",
+      "coincide": true
+    },
+    {
+      "id": "B8",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "calculo",
+      "coincide": true
+    },
+    {
+      "id": "B9",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "calculo",
+      "coincide": true
+    },
+    {
+      "id": "B10",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "medicion",
+      "coincide": true
+    },
+    {
+      "id": "B11",
+      "declarado": 0,
+      "reproducido": 0,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "A1",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "A2",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "calculo",
+      "coincide": true
+    },
+    {
+      "id": "A3",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "A4",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "A5",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    },
+    {
+      "id": "A6",
+      "declarado": 1,
+      "reproducido": 1,
+      "tipo": "lean",
+      "coincide": true
+    }
+  ],
+  "veredicto": [
+    {
+      "definicion": "D1: Semilla sin cota de longitud (decodificador identidad) para cualquier cadena finita de bytes.",
+      "gana": "A",
+      "afirmacion": "Existe un decodificador fijo (identidad) tal que toda cadena finita de bytes tiene una semilla que la reconstruye exactamente.",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.semilla_sin_cota_cubre_todo (0 axiomas)."
+    },
+    {
+      "definicion": "D2: Semilla estrictamente más corta (< n bytes) bajo decodificador determinista fijo (total o parcial) para todos los archivos de n bytes.",
+      "gana": "B",
+      "afirmacion": "Existe un decodificador determinista fijo (total o parcial) que reconstruye todos los archivos de n bytes desde semillas de menos de n bytes.",
+      "valor": 0,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.cuenta_exacta_bytes, Dictamen.imposible_acortar_todos_bytes_parcial, Dictamen.imposible_acortar_todos_bits_parcial."
+    },
+    {
+      "definicion": "D3: Una única semilla fija sin entrada adicional bajo decodificador determinista para reconstruir al menos dos objetos distintos.",
+      "gana": "B",
+      "afirmacion": "Una misma semilla fija, sin parámetros ni índices adicionales, puede reconstruir dos objetos distintos bajo el mismo decodificador determinista.",
+      "valor": 0,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.una_semilla_no_reconstruye_dos_distintos (0 axiomas)."
+    },
+    {
+      "definicion": "D4a: Estado inicial de un enumerador computable fijo para listar el conjunto de todas las cadenas finitas de bytes (sin selección de un elemento concreto).",
+      "gana": "A",
+      "afirmacion": "Existe un enumerador computable fijo (enumConstructivo : Nat -> CadenaFinita) que alcanza toda cadena finita de bytes en un paso finito k.",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.enumerador_constructivo_sobreyectivo y Dictamen.enumListaBytes_sobreyectiva."
+    },
+    {
+      "definicion": "D4b: Enumerador universal fijo + índice de selección k para elegir cualquier archivo concreto de n bytes.",
+      "gana": "ambas",
+      "afirmacion": "El catálogo universal contiene toda cadena finita, pero seleccionar cualquier archivo de n bytes exige índices hasta al menos 256^n - 1 (no acorta universalmente a < n bytes).",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.enumerador_constructivo_sobreyectivo + Dictamen.indice_catalogo_no_acorta_bytes."
+    },
+    {
+      "definicion": "D5: Semilla paramétrica diminuta de tamaño constante (18-24 B) para señales de longitud arbitraria dentro de la imagen Im(G) de un generador determinista fijo.",
+      "gana": "A",
+      "afirmacion": "Para todo generador determinista fijo G (como F_{2c+1,c}, Toroide C-4 o LCG16), una semilla de tamaño constante reconstruye exactamente señales de longitud arbitraria en Im(G) (verificado en 18-20 B -> 2 880 000 B exactos).",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.familia_generadora_si_reconstruye (0 axiomas) + cálculo exacto en reconstructor/ (pruebas/informe_parte2.json)."
+    },
+    {
+      "definicion": "D6: Semilla + ficha/residuo declarado aparte (b bits de salida y f bits de ficha) para todos los objetos de a bits.",
+      "gana": "ambas",
+      "afirmacion": "La reconstrucción exacta de todos los archivos de a bits mediante salida de b bits y ficha de f bits existe si y solo si a <= f + b.",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.reconstruccion_con_ficha_sii (equivalencia exacta <->)."
+    },
+    {
+      "definicion": "D7: Embudo o compresor con pérdida rodeado de transformaciones biyectivas reversibles (como F_{2c+1,c} o Toroide C-4) para todos los archivos.",
+      "gana": "B",
+      "afirmacion": "Anteponer o posponer transformaciones reversibles permite separar colisiones o cubrir todos los archivos de n bytes con semillas de menos de n bytes.",
+      "valor": 0,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: pasos_reversibles_no_quitan_gemelos, Dictamen.biyeccion_no_crea_semillas + comprobación exhaustiva B6 en 16 bits."
+    },
+    {
+      "definicion": "D8: Semilla autocontenida estrictamente menor que 2 880 000 B (con decodificador genérico sin acceso al original) para el audio concreto material/audio/original.pcm.",
+      "gana": "A",
+      "afirmacion": "Existe una semilla autocontenida más corta que 2 880 000 B que reconstruye exactamente los 2 880 000 B de material/audio/original.pcm (1 300 329 B en SEM1/FLAC; 1 357 465 B en SEM1/LPC puro Python+NumPy; 1 300 444 B en FLOW --mode semilla).",
+      "valor": 1,
+      "prueba": "Cálculo exacto y decodificación aislada (con material/audio/ bloqueado) + SHA-256 d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05 en pruebas/informe_parte2.json."
+    },
+    {
+      "definicion": "D9: Recurrencia autónoma de un único estado de 16 bits observada mediante cualquier biyección fija (sin reloj ni memoria extra) para material/audio/original.pcm.",
+      "gana": "B",
+      "afirmacion": "material/audio/original.pcm (intercalado, canal izquierdo o canal derecho) puede ser la trayectoria de un único estado de 16 bits observado mediante una biyección fija.",
+      "valor": 0,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.no_recurrencia_un_estado_con_biyeccion (0 axiomas) + 3 certificados exactos en pruebas/auditoria_B/informe_auditoria_B.json."
+    },
+    {
+      "definicion": "D10: Cadenas finitas de bytes (List UInt8) para reconstruir todas las secuencias booleanas infinitas (Nat -> Bool).",
+      "gana": "B",
+      "afirmacion": "Existe un decodificador D : List UInt8 -> (Nat -> Bool) que reconstruye todas las secuencias booleanas infinitas.",
+      "valor": 0,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.diagonal_infinita_bytes."
+    },
+    {
+      "definicion": "D11: Regla finita (x0, step) para evaluar posición a posición o en prefijos finitos una secuencia infinita computable concreta.",
+      "gana": "A",
+      "afirmacion": "Una semilla finita determina exactamente el valor de toda posición k : Nat (y todo prefijo finito) de una secuencia infinita computable concreta.",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.semilla_finita_define_secuencia_concreta (0 axiomas)."
+    },
+    {
+      "definicion": "D12: Existencia de un programa/semilla diminuta con estado y reloj arbitrarios (complejidad mínima absoluta / Kolmogorov) para el archivo concreto material/audio/original.pcm.",
+      "gana": "ninguna",
+      "afirmacion": "El argumento de conteo universal no refuta la existencia de una semilla corta para un archivo concreto fijo x0, pero ninguna búsqueda ejecutada ha hallado una semilla diminuta para original.pcm.",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.conteo_no_refuta_objeto_concreto (0 axiomas) + auditoría B8/B9 (0 recetas exactas en 330 pruebas)."
+    },
+    {
+      "definicion": "D13: Decodificador o tabla a medida por archivo bajo contabilidad honesta conjunta (decodificador, semilla) para todos los archivos de a bits.",
+      "gana": "B",
+      "afirmacion": "Cubrir todos los archivos de a bits eligiendo entre 2^b_dec decodificadores y 2^b_sem semillas sigue exigiendo a <= b_dec + b_sem.",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.contar_decodificador_y_semilla y Dictamen.contar_decodificador_y_semilla_bits."
+    },
+    {
+      "definicion": "D14: Enunciado literal de Postura A sin fijar definiciones de «semilla» ni de «todo».",
+      "gana": "ninguna",
+      "afirmacion": "Sin especificar el espacio de semillas ni el dominio de reconstrucción, la proposición admite tanto modelos verdaderos como modelos falsos (es contingente).",
+      "valor": 1,
+      "prueba": "Lean 4: pruebas/Dictamen.lean :: Dictamen.contingencia_sin_definiciones."
+    }
+  ],
+  "fallo_postura_A": "depende",
+  "condicion": "Verdadera (gana A) sin cota de longitud (identidad), sobre la imagen de un generador determinista fijo (semillas de 18-24 B -> hasta 2 880 000 B), sobre un archivo concreto comprimible como original.pcm (1 300 329 B en SEM1/FLAC; 1 357 465 B nativo puro Python+NumPy), para evaluar posición a posición una secuencia computable concreta o para enumerar el conjunto de cadenas finitas sin selección. Falsa (gana B) como compresión universal estricta (< n bytes) de todos los archivos de n bytes con decodificador fijo (total o parcial), como una sola semilla para dos archivos distintos, al intentar separar colisiones con biyecciones externas o esconder datos en decodificadores a medida (a <= b_dec + b_sem), para todas las secuencias infinitas desde semillas finitas, y para original.pcm como trayectoria de un único estado de 16 bits. Simultánea (ambas) en semilla+ficha (a <= f + b necesaria y suficiente) y selección en catálogo universal. Abierta/contingente (ninguna) sin definiciones y para la complejidad mínima absoluta (Kolmogorov) de original.pcm.",
+  "reconstructor": {
+    "casos": [
+      {
+        "nombre": "sintetico_C4_2880k",
+        "semilla_bytes": 18,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "C4_intercalado",
+        "archivo": "pruebas/reconstructor_casos/entrega_sintetico_C4_2880k.sem",
+        "pcm_sha256": "b195d1ec73984d56f8665ec1db22c0bc02563cb3732b96326c2bf343081b034d",
+        "semilla_sha256": "36df4d827ee4c0ed4a083a478db19426b0094e685fe3d6e5a645e95e2273bbcb"
+      },
+      {
+        "nombre": "sintetico_F16_2880k",
+        "semilla_bytes": 20,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "F16_intercalado",
+        "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_2880k.sem",
+        "pcm_sha256": "d020ccfbe7c92997ef7463383cdee09f9e579f783f5a0f5105e3853867a3238c",
+        "semilla_sha256": "2523578062b317b85612855f82a9efcee993f72380f32a79073ea1c1aef3ec2b"
+      },
+      {
+        "nombre": "sintetico_F16_2880k_con_sha256",
+        "semilla_bytes": 52,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "F16_intercalado",
+        "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_2880k_con_sha256.sem",
+        "pcm_sha256": "d020ccfbe7c92997ef7463383cdee09f9e579f783f5a0f5105e3853867a3238c",
+        "semilla_sha256": "2d729df61b6eea640772ccb51f3e2041c149e882d94f5932c1346c11ca2fe99d"
+      },
+      {
+        "nombre": "sintetico_F16_8k",
+        "semilla_bytes": 20,
+        "salida_bytes": 8192,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "F16_intercalado",
+        "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_8k.sem",
+        "pcm_sha256": "56a11a0df82f3ede54e142c01606385565c5d83715cc22fd9e63278e53fb3d8a",
+        "semilla_sha256": "5e0a2a975e11b55799c558ee6a1640664cebcca93d08e2b1f7d6dbfc1bd30d9b"
+      },
+      {
+        "nombre": "sintetico_LCG16_64k",
+        "semilla_bytes": 22,
+        "salida_bytes": 65536,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "LCG16_intercalado",
+        "archivo": "pruebas/reconstructor_casos/entrega_sintetico_LCG16_64k.sem",
+        "pcm_sha256": "004cddb1a6fa16c04cc12be746489c9067ff36cbbbe72c069613feebbf79a7c0",
+        "semilla_sha256": "321ed58c60ffdcc3bd2a2f94fe85c7ea3f62bf2f3cc4a9707512c1ca47af48c7"
+      },
+      {
+        "nombre": "sintetico_F16_estereo_64k",
+        "semilla_bytes": 24,
+        "salida_bytes": 65536,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "F16_estereo",
+        "archivo": "pruebas/reconstructor_casos/entrega_sintetico_F16_estereo_64k.sem",
+        "pcm_sha256": "cb0d63546ecb58b07275f8169d9f174be07202d50b45c82e741dd8305b0d3125",
+        "semilla_sha256": "bc0b99e8df1cbf2cdfe18fa6547012d002ed96a297ce85802f91d810f8a49b67"
+      },
+      {
+        "nombre": "original_pcm_flac_full",
+        "semilla_bytes": 1300329,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "flac_compacto",
+        "archivo": "pruebas/reconstructor_casos/entrega_original_pcm_flac_full.sem",
+        "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+        "semilla_sha256": "fe7d23ab01b7a20b7886057a55b909cf63d951eb25e9705508528f3fe2e5d97b"
+      },
+      {
+        "nombre": "original_pcm_flac_subset",
+        "semilla_bytes": 1320577,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "flac_compacto",
+        "archivo": "pruebas/reconstructor_casos/entrega_original_pcm_flac_subset.sem",
+        "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+        "semilla_sha256": "7a4bf9d20808fc5392c5a61aba067fc8667332b535a74a8b65d13e3ba504f106"
+      },
+      {
+        "nombre": "original_pcm_nativo_lpc",
+        "semilla_bytes": 1357465,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "nativo_lpc_residuo",
+        "archivo": "pruebas/reconstructor_casos/entrega_original_pcm_nativo_lpc.sem",
+        "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+        "semilla_sha256": "d9d65f89feb8d4cf4e930a9e47ec91c90411adfd77ffe7cc8a3c65d1bf8d3c2e"
+      },
+      {
+        "nombre": "control_incompresible_64k",
+        "semilla_bytes": 65552,
+        "salida_bytes": 65536,
+        "exacto": true,
+        "formato": "SEM1",
+        "modo": "identidad",
+        "archivo": "pruebas/reconstructor_casos/entrega_control_incompresible_64k.sem",
+        "pcm_sha256": "3c193d68ec581f4ebc2aa0156186f6d42589a5cf2ec45e9686f5a6a0aa815392",
+        "semilla_sha256": "7965296ebe0c8e7c76add167c90a00ebf16047c09239133163ed8f6bda9c6e67"
+      },
+      {
+        "nombre": "flow_semilla_sintetico_F16_2880k",
+        "semilla_bytes": 136,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "FLOWWAV1",
+        "modo": "seed_parametric",
+        "archivo": "pruebas/codec_nuevo_casos/sint_F16_2880k.flow",
+        "pcm_sha256": "d020ccfbe7c92997ef7463383cdee09f9e579f783f5a0f5105e3853867a3238c",
+        "semilla_sha256": "5c3d7166b4eb1a7e3f695a079473e58c040c47f0887b857ea7418df0805ce354"
+      },
+      {
+        "nombre": "flow_semilla_original_pcm",
+        "semilla_bytes": 1300444,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "FLOWWAV1",
+        "modo": "pcm_flac",
+        "archivo": "pruebas/codec_nuevo_casos/original-semilla.flow",
+        "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+        "semilla_sha256": "44b16f58d62b3101ec15cbad64e19a7ce726fd6bb000337b7ca492dbb6bfa0b2"
+      },
+      {
+        "nombre": "flow_semilla_nativa_original_pcm",
+        "semilla_bytes": 1357580,
+        "salida_bytes": 2880000,
+        "exacto": true,
+        "formato": "FLOWWAV1",
+        "modo": "seed_lpc_native",
+        "archivo": "pruebas/codec_nuevo_casos/original-semilla-nativa.flow",
+        "pcm_sha256": "d7bba9bb4850d67eb7f2af62b5db31ba7e3c130e850c54727e02b0d286428f05",
+        "semilla_sha256": "8b4170399fa164e306aed63206de691b144d59595d68a3e35ca70b2faf5ca813"
+      }
+    ],
+    "pruebas_pasan": true
+  },
+  "resumen_formal": {
+    "lean_dictamen_declaraciones": 31,
+    "lean_dictamen_axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_dictamen_correcto": true,
+    "lean_auditoria_B_declaraciones": 27,
+    "lean_auditoria_B_axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_auditoria_B_correcto": true
+  },
+  "hipotesis_sha256": "53713d41be4db651087ab241c6135a98d0f79f2224551450426323bf55e004ff"
+}

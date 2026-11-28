@@ -1,0 +1,114 @@
+[
+  {
+    "archivo": "audios/01_original_sin_cambio.wav",
+    "metodo": "sin_cambio (referencia PCM16 original)",
+    "wav_bytes": 2880044,
+    "sha256": "c7a7980c786bb80ebc530962823d204e9e52d9a7691855532ab01fe713a60fea",
+    "ffprobe": {
+      "codec_name": "pcm_s16le",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_sample": 16,
+      "duration": "15.000000"
+    },
+    "mediciones": {
+      "exact_max_abs": 30081,
+      "exact_sample_peak_dbfs": -0.7432,
+      "exact_rms_dbfs": -13.8754,
+      "ffmpeg_volumedetect_max_db": -0.7,
+      "ffmpeg_volumedetect_mean_db": -13.9,
+      "ffmpeg_ebur128_i_lufs": -11.4,
+      "ffmpeg_ebur128_lra_lu": 1.5,
+      "ffmpeg_ebur128_sample_peak_dbfs": -0.7,
+      "ffmpeg_ebur128_true_peak_dbfs": -0.7
+    },
+    "pico_db": -0.7432,
+    "lufs": -11.4,
+    "reversible": true,
+    "nota": "Original sin modificar; coincide bit a bit con material/audio/original.pcm."
+  },
+  {
+    "archivo": "audios/02_lineal_exacto_0dbfs.wav",
+    "metodo": "lineal_exacto_g_32767_30081 (+0.7429 dB, --allow-above-minus1db)",
+    "wav_bytes": 2880044,
+    "sha256": "e79f027f0d287a7448f153d15739bc70d0ea8ed2e5fc9e7f6da39701bd5b1efd",
+    "ffprobe": {
+      "codec_name": "pcm_s16le",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_sample": 16,
+      "duration": "15.000000"
+    },
+    "mediciones": {
+      "exact_max_abs": 32767,
+      "exact_sample_peak_dbfs": -0.0003,
+      "exact_rms_dbfs": -13.1325,
+      "ffmpeg_volumedetect_max_db": -0.0,
+      "ffmpeg_volumedetect_mean_db": -13.1,
+      "ffmpeg_ebur128_i_lufs": -10.7,
+      "ffmpeg_ebur128_lra_lu": 1.5,
+      "ffmpeg_ebur128_sample_peak_dbfs": -0.0,
+      "ffmpeg_ebur128_true_peak_dbfs": -0.0
+    },
+    "pico_db": -0.0003,
+    "lufs": -10.7,
+    "reversible": true,
+    "nota": "Escalado lineal exacto redondear(32767, 30081, x) sin saturación; reversible exacto bit a bit desde el WAV (redondear(30081, 32767, y)) y desde FLOWVOL1 (--undo-gain). Supera -1 dBFS por petición explícita."
+  },
+  {
+    "archivo": "audios/03_limitador_flow_techo_m1dbfs.wav",
+    "metodo": "limitador_lookahead_flow (+3.0 dB, techo -1.0 dBFS)",
+    "wav_bytes": 2880044,
+    "sha256": "b35d058f612a25e54cf9662d0df8c1a5db0b5db4f9ba243fd4dfc9d0740746d7",
+    "ffprobe": {
+      "codec_name": "pcm_s16le",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_sample": 16,
+      "duration": "15.000000"
+    },
+    "mediciones": {
+      "exact_max_abs": 28937,
+      "exact_sample_peak_dbfs": -1.0799,
+      "exact_rms_dbfs": -11.5633,
+      "ffmpeg_volumedetect_max_db": -1.1,
+      "ffmpeg_volumedetect_mean_db": -11.6,
+      "ffmpeg_ebur128_i_lufs": -9.1,
+      "ffmpeg_ebur128_lra_lu": 0.8,
+      "ffmpeg_ebur128_sample_peak_dbfs": -1.1,
+      "ffmpeg_ebur128_true_peak_dbfs": -1.0
+    },
+    "pico_db": -1.0799,
+    "lufs": -9.1,
+    "reversible": false,
+    "nota": "Limitador lookahead de codec_nuevo (+3.0 dB, techo -1.0 dBFS). El WAV PCM16 por sí solo es irreversible (no se recupera el original desde sus muestras), pero el contenedor FLOWVOL1 con --keep-original (+24 B) sí deshace exacto al bit."
+  },
+  {
+    "archivo": "audios/04_loudnorm_ffmpeg_techo_m1dbfs.wav",
+    "metodo": "ffmpeg_loudnorm_2pasadas (objetivo -8.5 LUFS, TP -1.0 dBFS)",
+    "wav_bytes": 2880044,
+    "sha256": "bfd92798bdf75ff9da99a273b9a57e9a3b3ba2326d010556055f61356213ba03",
+    "ffprobe": {
+      "codec_name": "pcm_s16le",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_sample": 16,
+      "duration": "15.000000"
+    },
+    "mediciones": {
+      "exact_max_abs": 29045,
+      "exact_sample_peak_dbfs": -1.0476,
+      "exact_rms_dbfs": -11.9835,
+      "ffmpeg_volumedetect_max_db": -1.0,
+      "ffmpeg_volumedetect_mean_db": -12.0,
+      "ffmpeg_ebur128_i_lufs": -9.5,
+      "ffmpeg_ebur128_lra_lu": 0.5,
+      "ffmpeg_ebur128_sample_peak_dbfs": -1.0,
+      "ffmpeg_ebur128_true_peak_dbfs": -1.0
+    },
+    "pico_db": -1.0476,
+    "lufs": -9.5,
+    "reversible": false,
+    "nota": "Normalización dinámica EBU R128 de 2 pasadas con ffmpeg loudnorm respetando True Peak <= -1.0 dBFS; irreversible en el WAV."
+  }
+]

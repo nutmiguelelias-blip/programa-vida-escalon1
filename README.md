@@ -65,6 +65,16 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 | [`VEREDICTO-DESTINO.md`](VEREDICTO-DESTINO.md) | Final four-layer closing verdict (`D1`–`D4` + `oraculo`) |
 | [`VEREDICTO-TOROIDE.md`](VEREDICTO-TOROIDE.md) | Sealed double-blind Toroide verdict (`T1-lean`, `T2-mecanismo`, `T3-flow` vs `FLOW_VIDA_Milenario.zip`) |
 | [`VEREDICTO-INCERTIDUMBRE.md`](VEREDICTO-INCERTIDUMBRE.md) | Sealed double-blind verdict on exhaustive bijective $(a,c)$ pairs ($k=2..8$) & Shannon limit |
+| [`VEREDICTO-RECONSTRUCCION.md`](VEREDICTO-RECONSTRUCCION.md) | Sealed double-blind verdict (2026-11-28): can a worse codec rebuild the original? Derived case exact, token case exact, lossy-only case impossible (twins + 5 Lean theorems) |
+| [`reconstruccion/`](reconstruccion/LEEME.md) | Evidence for that verdict: sealed prediction, blind briefs, each box's deliverables & sealed hypotheses, audit script and results, judge question & ruling |
+| [`flor-que-regresa/`](flor-que-regresa/LEEME.md) | *The Returning Flower*: a 1,152-bit flower that the formula scrambles and that comes back by itself after 200,067,062 turns (interactive page, scripts, cycle structure) |
+| [`VEREDICTO-VOLUMEN.md`](VEREDICTO-VOLUMEN.md) | Sealed verdict (2026-11-28): can FLOW raise the volume cleanly? *It depends* — not as it was; yes once extended, three clean ways (14 Lean theorems, 24-byte recipe) |
+| [`volumen/`](volumen/LEEME.md) | Evidence for that verdict: sealed position, the judge's ruling and theorems, the audit, and the extended codec (`FLOWVOL1`) |
+| [`VEREDICTO-SEMILLA.md`](VEREDICTO-SEMILLA.md) | Sealed verdict (2026-11-28): can a seed rebuild everything? *It depends* — 14 definitions, each with a Lean theorem or exact computation; 18 bytes rebuild 2,880,000 |
+| [`semilla/`](semilla/LEEME.md) | Evidence for that verdict: sealed position, the opposing brief (Codex), the judge's ruling and theorems, the seed reconstructor, and tiny seed files anyone can expand |
+| [`VEREDICTO-4D.md`](VEREDICTO-4D.md) | Sealed verdict (2026-11-28): can a 4D sound be built? *Both in part* — it was built; four channels do not fit in plain stereo without extra bits (36 Lean declarations); the improvement is a normal stereo file plus an exact token |
+| [`sonido-4d/`](sonido-4d/LEEME.md) | Evidence for that verdict: sealed prediction, the hidden-hypothesis prototype (Gemini), the judge's ruling, theorems and corrected format, the audit with an independent decoder, and an audio-free demo |
+| [`escucha/`](escucha/LEEME.md) | Listening tools: blind ABX test with sealed envelopes, and a labelled listening room across codecs |
 | [`HUELLAS-sobres.txt`](HUELLAS-sobres.txt) | SHA-256 chain of custody log for all sealed `.zip` archives |
 | [`musica-flow/`](musica-flow/README.md) | FLOW V.I.D.A. lossless audio showcase (4 tracks, manifests, `C-4` hashes & native Windows/Mac/iOS player + universal codec adapter) |
 
@@ -87,3 +97,72 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 A companion demonstration applying the lossless `FLOW V.I.D.A.` codec (`0` bit errors, verified `SHA-256` WAV roundtrip) and Toroide `C-4` (`R_16` + `{1, 36, 221, 250}`) fingerprint to 4 legally cleared / original tracks—featuring *Clair de lune* (Debussy PD / Laurens Goedhart `CC BY 3.0`) and an original orchestral piece (*Regalo V.I.D.A. para la Humanidad*, `CC BY 4.0`)—is documented in [`musica-flow/README.md`](musica-flow/README.md) with playable `.mp3`, `.m4a` (ALAC), `.flac`, and `.flow` binaries hosted in Release [`v1.1-musica-flow`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/tag/v1.1-musica-flow).
 
 Native cross-platform playback (**Windows + macOS + iOS/iPadOS Safari PWA** in [`musica-flow/reproductor/`](musica-flow/reproductor/LEEME-REPRODUCTOR.md) and [`FLOW_Player_Windows_Mac_iOS.zip`](https://github.com/nutmiguelelias-blip/programa-vida-escalon1/releases/download/v1.1-musica-flow/FLOW_Player_Windows_Mac_iOS.zip)) includes hardware-adaptive speaker/headphone DSP (`Auto`, `Estudio Bit-Exact`, `Enhancer`, `Laptop`, `Audífonos`, `Bluetooth`, `Monitor`, `Mono`) plus the universal reversible formula & cross-codec converter [`adaptador_universal.py`](musica-flow/reproductor/adaptador_universal.py).
+
+---
+
+## 7. Addendum (2026-11-28) — Can a worse codec rebuild the original? The Returning Flower & listening tools
+
+A one-day pre-registered wager — author: *yes*; Claude: *no*, sealed with SHA-256 before any measurement — run as **two blind teams on byte-identical boxes** (Gemini via Antigravity, OpenAI Codex), then **re-computed by an audit** and put to a judge through a neutral question. Full verdict (Spanish): [`VEREDICTO-RECONSTRUCCION.md`](VEREDICTO-RECONSTRUCCION.md).
+
+```mermaid
+flowchart LR
+    A["Written wager"] --> B["Sealed prediction<br/>SHA-256"]
+    B --> C["Identical blind boxes<br/>brief without hypothesis"]
+    C --> G["Gemini team"]
+    C --> X["Codex team"]
+    G --> V["Audit: everything<br/>is recomputed"]
+    X --> V
+    V --> S["Sealed .zip envelopes"]
+    V --> F["Verdict"]
+    B --> J["Judge, neutral question"]
+    J --> F
+```
+
+| Case | Result | Status |
+| :--- | :--- | :--- |
+| **Derived** — rebuild the 30.73 MB WAV of track 4 from the 2.56 MB MP3 it was made from | Bit-exact (same SHA-256) by both blind teams and by the audit; FLAC of the same WAV is 9.87 MB | `EXACTO` — the author's hypothesis holds here |
+| **With a token** — MP3 64 kbps + a correction file | Bit-exact, re-run in a folder without the original; the best token (Codex team) makes MP3 + token 95.7% of direct FLAC on this excerpt | `EXACTO` |
+| **Lossy file alone** — recover a 15 s excerpt from its MP3 64 kbps only | No team hit the target hash; both delivered *twins* (different PCM, byte-identical MP3); 99 of 100 single-bit flips of the original leave the MP3 unchanged | `EXACTO` — impossible in general |
+| **Why** — five Lean 4 theorems (twins block inversion; bijections never remove twins; pigeonhole; minimum token size) | Proved independently by both teams, re-compiled: exit 0, standard axioms only, statements identical | `DEMOSTRADO` |
+
+**What the reversible formula does and does not do.** $F_{2c+1,c}$ and Toroide `C-4` round-trip all 65,536 16-bit words with 0 errors. Applied to MP3-decoded samples they do not move them closer to the original (965 matching samples drop to 18–40, chance level). A bijection cannot restore bits that another codec discarded; a **token** can, and its size is now measured.
+
+**The Returning Flower** ([`flor-que-regresa/`](flor-que-regresa/LEEME.md)). A 48×24-pixel flower goes through Toroide `C-4` and back with 0 differing pixels. Applied over and over *without ever undoing it*, the flower returns by itself at turn **200,067,062** = 61,711 × 3,242: the formula splits the 16-bit words into 10 closed wheels, the flower lives on the two largest, and since their lengths are coprime its journey is a single thread covering a whole torus. Every pair of wheels makes its own torus (21 in all), and any picture whatsoever returns by turn 78,117,384,760,272.
+
+```
+..........................######................
+........................#########...............
+.......................###########..............
+........#######........###########..............
+......############....###########...............
+......##############..##########................
+.......##############.#########.................
+........##############.#######....######........
+...........#################.###############....
+...............##############################...
+...............##############################...
+...........#################.###############....
+........##############.#######....######........
+.......##############.#########.................
+......##############..##########................
+......############....###########...............
+........#######........###########..............
+.......................###########..............
+.......................##########...............
+.......................##.######................
+```
+
+**Listening tools** ([`escucha/`](escucha/LEEME.md)). A blind ABX page with sealed envelopes (16 trials, pass at 12, no feedback until the end, one envelope is a bit-exact control) and a labelled listening room with the same excerpt in FLOW, MP3, Opus, AAC and Vorbis, time-aligned and loudness-matched within 0.05 LU.
+
+**Honest limits.** The Gemini token box ran out of time (its exact quantities were audited and match). The judge was a stand-in (GPT-6 Astra, max reasoning); the named judge is still pending. Track 4's "original" itself came from a 128 kbps MP3. One excerpt of one piece: size figures do not generalize. Both teams and the orchestrator are AI systems; human review is pending. Nobody has listened yet: the listening pages were tested muted. The counting argument is classical (pigeonhole, Shannon 1948) and lossy-core-plus-correction formats already exist; the value here is measuring it blind, with hashes, on this codec.
+
+**Three more wagers closed the same day** (verdicts in Spanish; one AI judge-and-builder each, then a full re-computation by the audit):
+
+- [`VEREDICTO-VOLUMEN.md`](VEREDICTO-VOLUMEN.md) — *"FLOW can also raise the volume cleanly."* Ruling: **it depends.** FLOW as it was had no volume control. Extended ([`volumen/codec_nuevo/`](volumen/LEEME.md)), it does it three clean ways: a **24-byte recipe** that leaves the audio untouched, an **exactly reversible gain** inside the headroom (+0.74 dB on this excerpt), and a look-ahead limiter that keeps the original inside the file (+2.3 LU, peaks at or below −1 dBFS, exact undo). Fourteen Lean theorems: a gain of 1 or more never merges two samples; a gain below 1 always does; no bijection undoes clipping. All seven rows of the clipping sweep were re-computed and match.
+- [`VEREDICTO-SEMILLA.md`](VEREDICTO-SEMILLA.md) — *"A seed can rebuild everything."* Ruling: **it depends**, split into 14 definitions. Yes for anything a known rule produced: an **18-byte seed rebuilds 2,880,000 bytes exactly** through Toroide `C-4`, every step re-checked against the original formula; the best general-purpose compressor needs 124,000 bytes because, without the rule, one turn of the 61,711-word wheel looks like noise. No as a universal promise: no fixed decoder shortens every file. For the real music excerpt the shortest seed found is 1,300,329 bytes (45.2% of the PCM) — for recorded music, a seed is simply its best lossless compression. The seed files are in [`semilla/semillas/`](semilla/LEEME.md); expand them yourself.
+
+- [`VEREDICTO-4D.md`](VEREDICTO-4D.md) — *"A 4D sound can be built."* Ruling: **both in part.** It was built: a four-channel sound field (first-order Ambisonics) with sources moving in time, its headphone render and a head-rotated render. It does **not** fit in plain 16-bit stereo without extra bits (64 bits per frame against 32; no bijection helps). The improvement is **a normal stereo file plus a token**: together they return the four channels exactly; stored with FLOW the pair is 15.4% lighter than the four channels stored directly. The judge found an overflow bug in the prototype's integer transform and fixed it; the audit re-implemented the format from the specification (0 differing samples in 2,880,000; 0 failures in 2,000,000 random frames, against 26.8% for the original scheme) and found that, for this scene, the four channels regenerate exactly from the original stereo plus the recipe.
+
+Limits of these three: one 15-second excerpt; nobody has listened to the louder or the spatial versions yet (the headphone render uses a simple synthetic head model); the three extensions live in separate copies and are not merged into FLOW; an automated review of the pull request found three defects in the volume extension, reproduced by the audit and listed in `VEREDICTO-VOLUMEN.md`; all agents and the audit are AI systems, and human review is pending.
+
+**Still open, hash published before the result:** a 600 nm light-wave table `36a9c8b4…f7c53c` (the three boxes have delivered; the comparison and the opening of the sealed prediction are pending).

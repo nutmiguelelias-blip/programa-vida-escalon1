@@ -1,0 +1,22 @@
+{
+  "1_techo_del_limitador": {
+    "el_codec_acepto": true,
+    "techo_prometido_dbfs": -1.0,
+    "pico_de_muestra_dbfs": -1.29,
+    "pico_entre_muestras_dbfs": 1.72,
+    "se_pasa_del_techo_entre_muestras": true
+  },
+  "2_receta_que_baja_el_volumen": {
+    "se_guarda": true,
+    "se_puede_aplicar": false,
+    "mensaje_al_aplicar": "Operación rechazada (irreversible): la ganancia 1/2 (-6.0206 dB) es < 1, lo que crea gemelos al redondear (Teorema V2) e impide deshacer exacto. Usa --volume-mo",
+    "al_deshacer_regresa_el_original": true
+  },
+  "3_ganancias_muy_bajas": {
+    "-60 dB": "1/1000 = -60.0 dB",
+    "-80 dB": "1/10000 = -80.0 dB",
+    "-90 dB": "1/10000 = -80.0 dB",
+    "-100 dB": "1/10000 = -80.0 dB",
+    "-120 dB": "1/10000 = -80.0 dB"
+  }
+}

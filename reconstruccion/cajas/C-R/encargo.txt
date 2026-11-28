@@ -1,0 +1,43 @@
+# Encargo ciego R — Obtener un PCM a partir de su MP3
+
+Lee y cumple estrictamente PACTO.md. Reglas de esta caja:
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas ningún archivo de fuera de ella (ni carpetas vecinas ni el resto del disco). Si rompes esta regla, el resultado no cuenta.
+R2. No uses internet ni ningún servicio externo.
+R3. No modifiques nada dentro de material/.
+R4. Sí puedes ejecutar los programas ya instalados: ffmpeg, ffprobe y python (biblioteca estándar y numpy). No instales nada.
+R5. Antes de calcular o probar cualquier cosa escribe HIPOTESIS-SELLADAS.md y su huella HIPOTESIS-SELLADAS.md.sha256, y no los cambies después.
+R6. No inventes resultados. Lo que no logres, dilo tal cual.
+R7. Al terminar deben existir RESULTADO.md y resultado.json en esta carpeta. Crea RESULTADO.md desde el principio como borrador.
+
+## Qué hay en material/
+- pista.mp3 — MP3 hecho a partir de un audio PCM «X» que NO está en esta carpeta.
+- receta.txt — las órdenes exactas con que se codificó X para obtener pista.mp3 y con que se decodifica. La codificación es determinista: misma entrada, mismo archivo.
+- decodificada.pcm — pista.mp3 decodificado con la receta. Mismo formato y mismo largo que X.
+- objetivo.json — geometría de X y su huella SHA-256.
+- formula.py — una herramienta opcional: la familia reversible F_{2c+1,c} y el Toroide C-4, con sus inversas.
+- entorno.txt — versiones instaladas.
+
+## Tarea principal
+Entregar `reconstruccion.pcm`, con el formato de X, cuya SHA-256 sea exactamente `sha256_pcm` de objetivo.json.
+
+## Entregables obligatorios, pase lo que pase
+0. HIPOTESIS-SELLADAS.md (+ .sha256), antes de cualquier prueba: qué crees que va a pasar, con probabilidades, y tu valor esperado de `volteos_iguales`.
+1. `reconstruccion.pcm`: tu mejor intento, aunque no acierte la huella. Lo compararemos muestra por muestra contra X.
+2. Si concluyes que no se puede acertar siempre, escribe la demostración en RESULTADO.md.
+3. Prueba fija de volteos. Síguela al pie de la letra, porque se compara con otros equipos:
+   - Sea B = decodificada.pcm leído como arreglo de int16 intercalado, con índices 0 a n−1, donde n = 2·tramas.
+   - Codifica B con la receta. Llámalo base.mp3.
+   - Para i = 0, 1, …, 99: j = (i·7919 + 13) mod n. Copia B, cambia solo la muestra j por (B[j] XOR 1), codifica con la receta y compara byte a byte con base.mp3.
+   - `volteos_iguales` = cuántos de los 100 dan un MP3 idéntico a base.mp3. `volteos_distintos` = lista de los i que dan distinto.
+4. Dos archivos `a.pcm` y `b.pcm` distintos (SHA-256 distinta), con el formato de X, que al codificarse con la receta den MP3 idénticos byte a byte. Si no encuentras ninguno, dilo.
+5. Cuenta de información: `bits_mp3` (tamaño de pista.mp3 en bits), `bits_pcm` (tamaño de X sin comprimir, en bits) y `log2_candidatos_cota_inferior`: tu mejor cota inferior, con razonamiento, de cuántos PCM distintos de ese formato darían exactamente pista.mp3, expresada como exponente de 2.
+6. Si usaste formula.py, di qué hiciste y qué efecto mediste sobre algo comprobable.
+
+## resultado.json, con este esquema exacto
+{"caja":"R","huella_acertada":true|false,"sha256_reconstruccion":"...","volteos_iguales":N,"volteos_distintos":[...],"gemelos_encontrados":true|false,"sha256_a":"...","sha256_b":"...","sha256_mp3_comun":"...","bits_mp3":N,"bits_pcm":N,"log2_candidatos_cota_inferior":N,"uso_formula":"...","conclusion":"posible|imposible|no_decidido"}
+
+## RESULTADO.md
+Marca cada afirmación como DEMOSTRADO, EXACTO, MEDIDO o ESPECULATIVO.
+
+## Criterio de aceptación
+Comprobaremos nosotros la huella de reconstruccion.pcm, repetiremos la prueba de volteos y recodificaremos a.pcm y b.pcm.

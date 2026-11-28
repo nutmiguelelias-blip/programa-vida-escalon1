@@ -1,0 +1,21 @@
+test_01_orbitas_rapidas_equivalen_a_bucle_ingenuo (reconstructor.test_reconstructor.TestReconstructorSEM1.test_01_orbitas_rapidas_equivalen_a_bucle_ingenuo)
+Verifica que la detección de ciclos en semilla_param coincide exactamente con iteración paso a paso. ... ok
+test_02_semillas_diminutas_funcionan_y_verifican_sha256 (reconstructor.test_reconstructor.TestReconstructorSEM1.test_02_semillas_diminutas_funcionan_y_verifican_sha256)
+Semillas de 18 a 24 bytes reconstruyen hasta 2 880 000 bytes exactos con SHA-256. ... ok
+test_03_semilla_diminuta_autoverificable_embed_sha256 (reconstructor.test_reconstructor.TestReconstructorSEM1.test_03_semilla_diminuta_autoverificable_embed_sha256)
+Semilla de 52 bytes (20 B + 32 B SHA-256 embebido) reconstruye 2 880 000 bytes exactos. ... ok
+test_04_original_pcm_flac_y_nativo_aislados (reconstructor.test_reconstructor.TestReconstructorSEM1.test_04_original_pcm_flac_y_nativo_aislados)
+Reconstruye material/audio/original.pcm exactamente con FLAC full, FLAC subset y LPC nativo. ... ok
+test_05_control_incompresible_cae_en_identidad (reconstructor.test_reconstructor.TestReconstructorSEM1.test_05_control_incompresible_cae_en_identidad)
+Una señal de alta entropía sin generador registrado cae al modo identidad (> salida). ... ok
+test_06_original_pcm_rechaza_modo_parametrico (reconstructor.test_reconstructor.TestReconstructorSEM1.test_06_original_pcm_rechaza_modo_parametrico)
+Confirma que original.pcm no coincide con ninguna familia paramétrica registrada. ... ok
+test_07_fallo_cerrado_por_corrupcion_y_sha256 (reconstructor.test_reconstructor.TestReconstructorSEM1.test_07_fallo_cerrado_por_corrupcion_y_sha256)
+Corromper un byte o dar un SHA-256 incorrecto hace fallar la verificación en cerrado. ... ok
+test_08_bloqueo_material_audio_es_real (reconstructor.test_reconstructor.TestReconstructorSEM1.test_08_bloqueo_material_audio_es_real)
+Demuestra en un proceso aparte que el audit hook bloquea abrir material/audio/original.pcm. ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 26.406s
+
+OK
