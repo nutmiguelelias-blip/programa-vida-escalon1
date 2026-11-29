@@ -56,3 +56,16 @@ semilla,S7 la mejora sera un modo semilla que detecte audio regenerable,Claude,s
 4d,Q4 la formula no agrega canales a un estereo,Claude,si,teorema en Lean,cumplida,2 (equipo de la oculta y juez; no vieron esta prediccion),si (auditoria)
 4d,Q5 el volumen entre oidos sigue la trayectoria con correlacion mayor que 0.9,Claude,si,0.94 en prueba propia,cumplida,2 (equipo de la oculta y juez; no vieron esta prediccion),si (auditoria)
 4d,Q6 con trayectorias conocidas la ficha espacial pesa menos del 1 %,Claude,si,con receta 0.37 %; la ficha general pesa 47 % de la pareja,cumplida solo con receta,2 (equipo de la oculta y juez; no vieron esta prediccion),si (auditoria)
+pantalla,P1 ahorro promedio de la pantalla 13 % (entre 7 y 20 %),Claude,si,16.0 % en el modelo con auto-refresco,cumplida (solo modelo),0 (el juez la recalculo viendo la postura),si (juez y auditoria)
+pantalla,P2 ahorro por escenario dentro de cuatro rangos,Claude,si,juego 27.0 % queda fuera; sin auto-refresco tambien texto,cumplida solo con auto-refresco,0 (el juez la recalculo viendo la postura),si (juez y auditoria)
+pantalla,P3 menos de 1.0 W de ahorro en todo escenario,Claude,si,juego 1.11 W,fallida,0 (el juez la recalculo viendo la postura),si (juez y auditoria)
+pantalla,P4 la luz de fondo pesa 60 % o mas,Claude,si,63.8 %,cumplida (sale de las constantes),0 (el juez la recalculo viendo la postura),si (las tres cajas)
+pantalla,P5 video y juego ahorran por la luz; texto y desplazamiento por los Hz,Claude,si,100 % luz en video y juego; 0 % en texto y desplazamiento,cumplida,0 (el juez la recalculo viendo la postura),si (juez)
+pantalla,P6 bajar de 60 a 40 Hz ahorra 6 % o menos,Claude,si,4.8 %,cumplida,1 (la caja sorpresa lo calculo a ciegas),si (las tres cajas)
+pantalla,P7 laptop completa 5 % o menos,Claude,si,4.4 % suponiendo 15 W; el juego solo llega a 7.4 %,cumplida solo en promedio,0 (el juez la recalculo viendo la postura),si (juez)
+pantalla,P8 cuadros distintos por escenario; juego 100 %,Claude,si,juego 590 de 600,fallida,1 (la caja sorpresa lo conto a ciegas),si (las tres cajas y auditoria)
+pantalla,P9 el tramado baja el error a menos de la mitad y cuesta 2 % o menos,Claude,si,el error si baja; el costo no se pudo evaluar,sin probar completa (el juez puso 0),0 (el juez la recalculo viendo la postura),solo el juez
+pantalla,P10 la formula F no le gana al tramado clasico,Claude,si,F gana 0 de 20 comparaciones,cumplida,1 (la caja sorpresa lo midio a ciegas),si (las tres cajas)
+pantalla,P11 histograma completo mas de 0.3 W y muestreado menos de 0.05 W,Claude,si,en el modelo: completo 4.78 W y muestreado 0.21 W (tiempo medido por 10 W supuestos),fallida,0 (el juez la recalculo viendo la postura),solo el juez (tiempos de reloj)
+pantalla,X1 la sorpresa dira que el controlador instalado ya trae parte de esto,Claude,si,lo planteo como suposicion; nadie pudo interpretar los valores del Registro,sin decidir,1 (caja sorpresa a ciegas),na
+pantalla,X2 la sorpresa dira que bajar el brillo a mano gana mas,Claude,si,candidato S3: 1.16 W contra 0.52 W del driver,cumplida,1 (caja sorpresa a ciegas),si (juez)

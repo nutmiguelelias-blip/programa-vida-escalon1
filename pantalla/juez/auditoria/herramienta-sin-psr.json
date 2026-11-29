@@ -1,0 +1,307 @@
+{
+  "escenarios": {
+    "texto": {
+      "normal_J": 41.07,
+      "hipotetico_J": 39.1396,
+      "normal_W": 4.107,
+      "hipotetico_W": 3.91396,
+      "ahorro_W": 0.19304000000000032,
+      "ahorro_pct": 4.700267835402978,
+      "normal_mWh_por_minuto": 68.45,
+      "hipotetico_mWh_por_minuto": 65.23266666666667,
+      "componentes_W": {
+        "normal": {
+          "luz": 2.619,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 2.619,
+          "logica": 0.99396,
+          "enlace": 0.3,
+          "computo": 0.001
+        }
+      },
+      "componentes_J": {
+        "normal": {
+          "luz": 26.19,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 26.19,
+          "logica": 9.939599999999999,
+          "enlace": 3.0,
+          "computo": 0.01
+        }
+      },
+      "hz_medio": 40.4,
+      "cuadros_enviados": 404,
+      "calidad": {
+        "error_L_medio": 5.054336337847728e-05,
+        "error_L_p99": 0.0,
+        "error_L_p99_intervalo": [
+          0.0,
+          0.001
+        ],
+        "error_L_max": 98.1934,
+        "pct_pixeles_error_mayor_2": 5.147327964860908e-05,
+        "peor_instante_pct_mayor_2": 0.0034315519765739386,
+        "referencia": "N y H cuantizados a 6 bits por redondeo; mismo blanco de referencia; comparación temporal cada 1/120 s",
+        "precision_p99_L": 0.001
+      },
+      "rasgos": {
+        "luz_relativa_media": 1.0,
+        "hz_medio": 40.4,
+        "fraccion_reposo": 0.0,
+        "actualizaciones_control": 20,
+        "barridos": 404,
+        "cuadros_enviados": 404,
+        "cuadros_distintos_entrada": 20,
+        "cuadros_distintos_mostrados": 20,
+        "cuadros_perdidos": 0,
+        "retraso_max_ms": 16.666666666666668,
+        "cambios_entre_pares": 19,
+        "pct_pixeles_cambiados": 0.00011075682506471254
+      },
+      "segundos_de_calculo": 17.32722529998864
+    },
+    "desplazamiento": {
+      "normal_J": 41.07,
+      "hipotetico_J": 41.07,
+      "normal_W": 4.107,
+      "hipotetico_W": 4.107,
+      "ahorro_W": 0.0,
+      "ahorro_pct": 0.0,
+      "normal_mWh_por_minuto": 68.45,
+      "hipotetico_mWh_por_minuto": 68.45,
+      "componentes_W": {
+        "normal": {
+          "luz": 2.619,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 2.619,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.0
+        }
+      },
+      "componentes_J": {
+        "normal": {
+          "luz": 26.19,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 26.19,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.0
+        }
+      },
+      "hz_medio": 60.0,
+      "cuadros_enviados": 600,
+      "calidad": {
+        "error_L_medio": 0.0,
+        "error_L_p99": 0.0,
+        "error_L_p99_intervalo": [
+          0.0,
+          0.0
+        ],
+        "error_L_max": 0.0,
+        "pct_pixeles_error_mayor_2": 0.0,
+        "peor_instante_pct_mayor_2": 0.0,
+        "referencia": "N y H cuantizados a 6 bits por redondeo; mismo blanco de referencia; comparación temporal cada 1/120 s",
+        "precision_p99_L": 0.001
+      },
+      "rasgos": {
+        "luz_relativa_media": 1.0,
+        "hz_medio": 60.0,
+        "fraccion_reposo": 0.0,
+        "actualizaciones_control": 0,
+        "barridos": 600,
+        "cuadros_enviados": 600,
+        "cuadros_distintos_entrada": 236,
+        "cuadros_distintos_mostrados": 236,
+        "cuadros_perdidos": 0,
+        "retraso_max_ms": 0.0,
+        "cambios_entre_pares": 235,
+        "pct_pixeles_cambiados": 5.5685434907169995
+      },
+      "segundos_de_calculo": 17.060857899981784
+    },
+    "video": {
+      "normal_J": 41.07,
+      "hipotetico_J": 32.79030703189343,
+      "normal_W": 4.107,
+      "hipotetico_W": 3.2790307031893424,
+      "ahorro_W": 0.8279692968106578,
+      "ahorro_pct": 20.159953659865053,
+      "normal_mWh_por_minuto": 68.45,
+      "hipotetico_mWh_por_minuto": 54.650511719822376,
+      "componentes_W": {
+        "normal": {
+          "luz": 2.619,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 1.7657307031893426,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.025300000000000003
+        }
+      },
+      "componentes_J": {
+        "normal": {
+          "luz": 26.19,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 17.657307031893424,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.253
+        }
+      },
+      "hz_medio": 60.0,
+      "cuadros_enviados": 600,
+      "calidad": {
+        "error_L_medio": 0.24974187331402242,
+        "error_L_p99": 0.781,
+        "error_L_p99_intervalo": [
+          0.781,
+          0.782
+        ],
+        "error_L_max": 38.54635034031041,
+        "pct_pixeles_error_mayor_2": 0.16651335890475027,
+        "peor_instante_pct_mayor_2": 0.7605653672523182,
+        "referencia": "N y H cuantizados a 6 bits por redondeo; mismo blanco de referencia; comparación temporal cada 1/120 s",
+        "precision_p99_L": 0.001
+      },
+      "rasgos": {
+        "luz_relativa_media": 0.6742003448603827,
+        "hz_medio": 60.0,
+        "fraccion_reposo": 0.0,
+        "actualizaciones_control": 506,
+        "barridos": 600,
+        "cuadros_enviados": 600,
+        "cuadros_distintos_entrada": 240,
+        "cuadros_distintos_mostrados": 240,
+        "cuadros_perdidos": 0,
+        "retraso_max_ms": 0.0,
+        "cambios_entre_pares": 239,
+        "pct_pixeles_cambiados": 28.109215561094587
+      },
+      "segundos_de_calculo": 69.11662380001508
+    },
+    "juego": {
+      "normal_J": 41.07,
+      "hipotetico_J": 30.365823291174262,
+      "normal_W": 4.107,
+      "hipotetico_W": 3.0365823291174263,
+      "ahorro_W": 1.070417670882574,
+      "ahorro_pct": 26.063249838874455,
+      "normal_mWh_por_minuto": 68.45,
+      "hipotetico_mWh_por_minuto": 50.60970548529044,
+      "componentes_W": {
+        "normal": {
+          "luz": 2.619,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 1.5185823291174267,
+          "logica": 1.188,
+          "enlace": 0.3,
+          "computo": 0.03
+        }
+      },
+      "componentes_J": {
+        "normal": {
+          "luz": 26.19,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.0
+        },
+        "hipotetico": {
+          "luz": 15.185823291174268,
+          "logica": 11.879999999999999,
+          "enlace": 3.0,
+          "computo": 0.3
+        }
+      },
+      "hz_medio": 60.0,
+      "cuadros_enviados": 600,
+      "calidad": {
+        "error_L_medio": 0.3314808271059256,
+        "error_L_p99": 0.614,
+        "error_L_p99_intervalo": [
+          0.614,
+          0.615
+        ],
+        "error_L_max": 42.92457910609737,
+        "pct_pixeles_error_mayor_2": 0.40623713168008785,
+        "peor_instante_pct_mayor_2": 0.6871682833089312,
+        "referencia": "N y H cuantizados a 6 bits por redondeo; mismo blanco de referencia; comparación temporal cada 1/120 s",
+        "precision_p99_L": 0.001
+      },
+      "rasgos": {
+        "luz_relativa_media": 0.5798328862609494,
+        "hz_medio": 60.0,
+        "fraccion_reposo": 0.0,
+        "actualizaciones_control": 600,
+        "barridos": 600,
+        "cuadros_enviados": 600,
+        "cuadros_distintos_entrada": 590,
+        "cuadros_distintos_mostrados": 590,
+        "cuadros_perdidos": 0,
+        "retraso_max_ms": 0.0,
+        "cambios_entre_pares": 589,
+        "pct_pixeles_cambiados": 80.36394460381545
+      },
+      "segundos_de_calculo": 137.4464711000037
+    }
+  },
+  "psr": false,
+  "constantes": {
+    "ancho_px": 1366,
+    "alto_px": 768,
+    "hz_normal": 60,
+    "hz_bajo": 40,
+    "bits_por_color_panel": 6,
+    "gamma": 2.2,
+    "brillo_actual": 0.9,
+    "P_luz_max": 2.91,
+    "P_logica_max": 1.188,
+    "V_logica": 3.3,
+    "fraccion_dinamica_logica": 0.5,
+    "P_enlace_activo": 0.3,
+    "P_enlace_reposo": 0.03,
+    "panel_admite_PSR": null,
+    "contraste": 500,
+    "luminancia_blanco_max": 220,
+    "luz_lineal_con_potencia": true,
+    "P_laptop_uso_ligero": 15.0,
+    "bateria_carga_completa": 25.076,
+    "P_nucleo_ocupado": 10.0,
+    "control_ms_por_cuadro": 0.05
+  },
+  "promedio_ahorro_pct": 12.730867833535623,
+  "procedencia": {
+    "medido": "Grabación sintética: cambios de píxeles y errores calculados sobre todas las imágenes.",
+    "modelo": "J, W, mWh/min, actividad del enlace, Hz y presentación simulada. No son medidas eléctricas.",
+    "suposicion": "PSR si se activa; histograma completo y LUT en hardware con costo incremental incluido en lógica; control CPU 0,05 ms por actualización por defecto; sin costo ni parpadeo por cambio de modo; cuantización 6-bit por redondeo, sin FRC; brillo lineal. Potencias de familia."
+  },
+  "segundos_de_calculo": 240.95623380001052
+}

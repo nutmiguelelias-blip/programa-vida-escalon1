@@ -1,0 +1,10 @@
+SOLO LECTURA. Ctrl+C detiene. No se cambia brillo, frecuencia ni configuración.
+MODELO: W de pantalla, no W de batería. SUPOSICIÓN: brillo lineal y potencias de familia.
+Sin --mirar-pantalla NO hay captura. Sin contenido se muestra un intervalo condicionado.
+SIMULADO: segundos virtuales sin espera; brillo/Hz de la ficha-modelo y grabación sintética; batería sin dato.
+  1 s | DATOS SINTÉTICOS: brillo=0.9 Hz=60.0 | descarga batería: no disponible (no equivale a 0 W)
+  MODELO N a Hz leídos=4.107000 W; H=2.286340..2.286340 W. SUPOSICIÓN puntual según imagen actual; sin suavizado y con reposo solo inferido entre muestras
+  2 s | DATOS SINTÉTICOS: brillo=0.9 Hz=60.0 | descarga batería: no disponible (no equivale a 0 W)
+  MODELO N a Hz leídos=4.107000 W; H=2.240481..2.240481 W. SUPOSICIÓN puntual según imagen actual; sin suavizado y con reposo solo inferido entre muestras
+  3 s | DATOS SINTÉTICOS: brillo=0.9 Hz=60.0 | descarga batería: no disponible (no equivale a 0 W)
+  MODELO N a Hz leídos=4.107000 W; H=2.286340..2.286340 W. SUPOSICIÓN puntual según imagen actual; sin suavizado y con reposo solo inferido entre muestras

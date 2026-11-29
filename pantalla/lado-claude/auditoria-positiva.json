@@ -1,0 +1,94 @@
+{
+  "texto": {
+    "normal_J": 41.07,
+    "hipotetico_J": 37.326,
+    "ahorro_pct": 9.116,
+    "declarado_hipotetico_J": 37.326,
+    "diferencia_J": 0.0,
+    "calidad_todos_los_pixeles": {
+      "error_L_medio": 0.0,
+      "error_L_p99": 0.0,
+      "error_L_max": 0.0,
+      "pct_pixeles_error_mayor_2": 0.0,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.0,
+      "muestra": "todos los pixeles, 1 de cada 5 cuadros (120 cuadros)"
+    },
+    "calidad_declarada_muestra": {
+      "error_L_medio": 0.0,
+      "error_L_p99": 0.0,
+      "error_L_p99_peor_cuadro": 0.0,
+      "error_L_max": 0.0,
+      "pct_pixeles_error_mayor_2": 0.0,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.0
+    }
+  },
+  "desplazamiento": {
+    "normal_J": 41.07,
+    "hipotetico_J": 38.3868,
+    "ahorro_pct": 6.533,
+    "declarado_hipotetico_J": 38.3868,
+    "diferencia_J": 0.0,
+    "calidad_todos_los_pixeles": {
+      "error_L_medio": 0.0,
+      "error_L_p99": 0.0,
+      "error_L_max": 0.0,
+      "pct_pixeles_error_mayor_2": 0.0,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.0,
+      "muestra": "todos los pixeles, 1 de cada 5 cuadros (120 cuadros)"
+    },
+    "calidad_declarada_muestra": {
+      "error_L_medio": 0.0,
+      "error_L_p99": 0.0,
+      "error_L_p99_peor_cuadro": 0.0,
+      "error_L_max": 0.0,
+      "pct_pixeles_error_mayor_2": 0.0,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.0
+    }
+  },
+  "video": {
+    "normal_J": 41.07,
+    "hipotetico_J": 32.3867,
+    "ahorro_pct": 21.143,
+    "declarado_hipotetico_J": 32.3867,
+    "diferencia_J": 2e-05,
+    "calidad_todos_los_pixeles": {
+      "error_L_medio": 0.3895,
+      "error_L_p99": 0.7195,
+      "error_L_max": 38.1628,
+      "pct_pixeles_error_mayor_2": 0.1623,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.7583,
+      "muestra": "todos los pixeles, 1 de cada 5 cuadros (120 cuadros)"
+    },
+    "calidad_declarada_muestra": {
+      "error_L_medio": 0.3916,
+      "error_L_p99": 0.7239,
+      "error_L_p99_peor_cuadro": 1.3753,
+      "error_L_max": 38.3831,
+      "pct_pixeles_error_mayor_2": 0.162,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.766
+    }
+  },
+  "juego": {
+    "normal_J": 41.07,
+    "hipotetico_J": 29.9654,
+    "ahorro_pct": 27.038,
+    "declarado_hipotetico_J": 29.9654,
+    "diferencia_J": 0.0,
+    "calidad_todos_los_pixeles": {
+      "error_L_medio": 0.278,
+      "error_L_p99": 0.706,
+      "error_L_max": 42.9246,
+      "pct_pixeles_error_mayor_2": 0.4055,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.6871,
+      "muestra": "todos los pixeles, 1 de cada 5 cuadros (120 cuadros)"
+    },
+    "calidad_declarada_muestra": {
+      "error_L_medio": 0.2738,
+      "error_L_p99": 0.705,
+      "error_L_p99_peor_cuadro": 1.4229,
+      "error_L_max": 42.9246,
+      "pct_pixeles_error_mayor_2": 0.3863,
+      "pct_pixeles_error_mayor_2_peor_cuadro": 0.6488
+    }
+  }
+}

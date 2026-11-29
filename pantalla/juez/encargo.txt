@@ -1,0 +1,61 @@
+# Encargo — Juez y constructor: decidir con números y armar la herramienta
+
+Lee y cumple estrictamente PACTO.md.
+
+## Reglas de esta caja
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas ningún archivo de fuera de ella.
+R2. No uses internet ni ningún servicio externo.
+R3. No modifiques nada dentro de material/. Si necesitas ejecutar algo de material/, cópialo antes a una carpeta tuya.
+R4. Solo puedes ejecutar python (biblioteca estándar, numpy y Pillow, ya instalados). No instales nada.
+R5. PROHIBIDO tocar el equipo: no cambies brillo, resolución, frecuencia, planes de energía, Registro ni controladores; no captures la pantalla; no abras ventanas ni muestres imágenes en pantalla; no ejecutes ningún modo que lea sensores o mire la pantalla real (ver «Modo en vivo»). Todo es un simulador en espacio de usuario que lee la grabación sintética y escribe archivos. No se instala, firma ni carga ningún controlador.
+R6. Carga ligera: un solo proceso de python a la vez, menos de 1,5 GB de memoria, sin procesos en paralelo. Cada corrida completa debe tardar menos de 10 minutos.
+R7. Antes de auditar o calcular cualquier cosa escribe HIPOTESIS-SELLADAS.md y su huella HIPOTESIS-SELLADAS.md.sha256 (tu fallo esperado), y no los cambies después.
+R8. No inventes resultados. Lo que no logres, dilo tal cual. Separa siempre lo MEDIDO en la grabación, lo que es del MODELO y lo que es SUPOSICIÓN.
+R9. Al terminar deben existir RESULTADO.md y resultado.json en esta carpeta. Crea RESULTADO.md desde el principio como borrador.
+
+## Qué hay en material/
+- ficha-panel.json, constantes.json, modelo-base.md — la ficha del panel leída en solo lectura, las constantes con su fuente y el modelo común.
+- grabacion/ — la grabación sintética (grabacion.py, recursos.npz, manifiesto.json). `python grabacion.py --verificar`.
+- herramientas/formula.py — opcional: la fórmula reversible F y el Toroide C-4.
+- positiva/ — la caja de la HIPÓTESIS POSITIVA: su postura sellada antes de medir (HIPOTESIS-SELLADAS.md, con afirmaciones P1 a P11 y el valor que refuta cada una), su simulador y sus resultados.
+- sorpresa/ — la caja de LA SORPRESA: trabajó a ciegas (sin ver la postura positiva) buscando la variable escondida o el supuesto falso; trae sus candidatos, su sorpresa principal, su simulador y sus resultados.
+- entorno.txt — versiones instaladas.
+
+## Tarea
+1. Audita las dos cajas. Vuelve a ejecutar el simulador de cada una (copiándolo a una carpeta tuya) y di, número por número, si reproduce lo declarado en su resultado.json. Revisa su código: di si alguna cifra depende de un error de programa o de un supuesto no declarado.
+2. Decide con números.
+   a) Para cada afirmación P1 a P11 de la postura positiva: valor 1 (se sostiene) o 0 (refutada), con TU propio cálculo, no con el de ella.
+   b) Para cada candidato de la sorpresa: confirmado (1) o no (0), con su efecto en watts recalculado por ti.
+   c) Veredicto: ¿se puede mejorar la pantalla con un driver mejor? Responde «sí», «no» o «depende», di de qué depende y quién tuvo razón en qué (positiva, sorpresa, las dos en parte o ninguna).
+   d) Di con claridad si la fórmula F aporta algo aquí o no, con el número que lo muestra.
+3. Construye la herramienta final en herramienta/ (a partir del fallo, no antes):
+   - `python herramienta/simular.py` debe correr con ese solo comando y, para cada escenario, imprimir una tabla en español sencillo: energía del driver normal contra el driver hipotético (joules en 10 s, watts medios, mWh por minuto), reparto por componente (luz, lógica, enlace, cómputo), Hz medios, cuadros enviados y calidad de imagen medida (error de L* medio, percentil 99, máximo y porcentaje de pixeles con error mayor que 2).
+   - Opciones: `--escenario`, `--brillo` (nivel de 0 a 1 SOLO dentro del modelo), `--constantes archivo.json` (para cambiar una constante y ver cuánto mueve el resultado), `--sin-psr` / `--con-psr` (porque no se sabe si el panel admite auto-refresco) y `--json salida.json`.
+   - Debe decir en su salida, sin que nadie lo pregunte, qué número es MEDIDO en la grabación, cuál es del MODELO y cuál depende de una SUPOSICIÓN.
+   - El driver hipotético debe ser el mejor que se justifique con tu fallo (puede tomar piezas de las dos cajas). Código simple y legible, con comentarios en español en las partes clave: lo leerá un principiante.
+   - Modo en vivo: escribe además `herramienta/en_vivo.py`, que el dueño del equipo arrancará A MANO (tú NO lo ejecutes contra el equipo real). Debe ser de solo lectura: cada segundo lee el nivel de brillo, los Hz actuales y la tasa de descarga de la batería (consultas WMI/CIM por PowerShell, sin cambiar nada) y muestra en la terminal la potencia que estima el modelo para el driver normal y para el hipotético. No debe capturar la pantalla salvo que se le pase la opción explícita `--mirar-pantalla`; no abre ventanas, no pasa a pantalla completa y se detiene con Ctrl+C o tras `--segundos N` (por defecto 30). Pruébalo únicamente con `--simulado`, que alimenta la grabación sintética en lugar de sensores. Deja en `herramienta/LEEME.md` el comando exacto para arrancarlo y qué significa cada número.
+4. Sensibilidad. Con tu herramienta, mueve cada constante marcada «suposición» o «familia» a la mitad y al doble, y di cuáles cambian el veredicto.
+5. Qué haría falta para probarlo en el panel real: lista corta de mediciones, con instrumento y riesgo de cada una. No ejecutes ninguna.
+
+## Entregables
+- HIPOTESIS-SELLADAS.md (+ .sha256).
+- auditoria/ — tus copias y programas de la auditoría, con su salida.
+- DICTAMEN.md — tabla P1 a P11 (valor predicho, valor tuyo, 1 o 0), tabla de candidatos de la sorpresa (efecto declarado, efecto tuyo, 1 o 0), veredicto y sensibilidad.
+- herramienta/ — simular.py, en_vivo.py, LEEME.md y lo que necesiten (deben funcionar copiando la carpeta herramienta/ junto con material/grabacion, material/constantes.json y material/ficha-panel.json; di en LEEME.md la estructura exacta).
+- resultado.json, con este esquema exacto:
+  {"caja":"JUEZ","modelo_que_juzga":"...",
+   "auditoria":{"positiva":{"reproduce":true,"diferencias":"..."},"sorpresa":{"reproduce":true,"diferencias":"..."}},
+   "positiva":[{"id":"P1","predicho":"...","medido_por_juez":"...","valor":1,"nota":"..."}],
+   "sorpresa":[{"id":"S1","enunciado":"...","efecto_declarado_W":0,"efecto_juez_W":0,"valor":1,"nota":"..."}],
+   "veredicto":{"respuesta":"si|no|depende","de_que_depende":"...","quien_tuvo_razon":"positiva|sorpresa|ambas|ninguna","resumen":"..."},
+   "formula_F":{"aporta":"si|no|depende","numero":"..."},
+   "herramienta":{"comando":"python herramienta/simular.py",
+     "escenarios":{"texto":{"normal_J":0,"hipotetico_J":0,"ahorro_pct":0,"ahorro_W":0,"hz_medio":0,"cuadros_enviados":0,
+        "calidad":{"error_L_medio":0,"error_L_p99":0,"error_L_max":0,"pct_pixeles_error_mayor_2":0}},"desplazamiento":{},"video":{},"juego":{}},
+     "promedio_ahorro_pct":0},
+   "sensibilidad":[{"constante":"...","mitad":"...","doble":"...","cambia_veredicto":false}],
+   "prueba_en_panel_real":[{"medicion":"...","instrumento":"...","riesgo":"..."}]}
+- RESULTADO.md, marcando cada afirmación como MEDIDO, MODELO o SUPOSICIÓN.
+
+## Criterio de aceptación
+Un tercero copiará tu herramienta y volverá a correr `python herramienta/simular.py` y tu auditoría; además recalculará tus números con un programa independiente. El fallo vale solo en lo que se reproduzca.

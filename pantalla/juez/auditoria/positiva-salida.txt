@@ -1,0 +1,22 @@
+texto           normal 41.07 J | cuadros distintos 3.172 % | quieto 80.0 % | Hz medio 44.0
+desplazamiento  normal 41.07 J | cuadros distintos 39.232 % | quieto 57.333 % | Hz medio 48.533
+video           normal 41.07 J | cuadros distintos 39.9 % | quieto 0.0 % | Hz medio 60.0
+juego           normal 41.07 J | cuadros distintos 98.331 % | quieto 0.0 % | Hz medio 60.0
+escrito simulador/medidas.json en 191.3 s
+recorte estricto p = 0.01 | laxo p = 0.02
+estricto_con_PSR             {'texto': 9.116, 'desplazamiento': 6.533, 'video': 21.143, 'juego': 27.038} promedio 15.957 % / 0.6554 W
+estricto_sin_PSR             {'texto': 3.857, 'desplazamiento': 2.764, 'video': 21.143, 'juego': 27.038} promedio 13.701 % / 0.5627 W
+laxo_con_PSR                 {'texto': 9.116, 'desplazamiento': 6.533, 'video': 24.221, 'juego': 29.937} promedio 17.452 % / 0.7167 W
+sin_tocar_pixeles_con_PSR    {'texto': 9.116, 'desplazamiento': 6.533, 'video': 6.647, 'juego': 0.0} promedio 5.574 % / 0.2289 W
+estricto_con_PSR2_parcial    {'texto': 10.415, 'desplazamiento': 7.509, 'video': 25.742, 'juego': 27.148} promedio 17.703 % / 0.7271 W
+P1 = 1 | "15.957 % con PSR; 13.701 % sin PSR"
+P2 = 0 | {"texto": [9.116, 3.857], "desplazamiento": [6.533, 2.764], "video": [21.143, 21.143], "juego": [27.038, 27.038]}
+P3 = 0 | {"texto": 0.3744, "desplazamiento": 0.2683, "video": 0.8683, "juego": 1.1105, "promedio": 0.6554}
+P4 = 1 | 63.77
+P5 = 1 | {"texto": "0.0 % por la luz", "desplazamiento": "0.0 % por la luz", "video": "100.0 % por la luz", "juego": "100.0 % por la luz"}
+P6 = 1 | "3.857 % en texto (quieto 80 % del tiempo); tope teorico 4.821 % si estuviera quieto siempre"
+P7 = 1 | "4.37 % de 15.0 W; de 100.3 a 104.9 minutos (+4.6)"
+P8 = 0 | {"texto": [3.172, 0.00011], "desplazamiento": [39.232, 5.56854], "video": [39.9, 28.10922], "juego": [98.331, 80.36394]}
+P9 = 1 | {"error_bayer_entre_error_cortar": [0.088, 0.285, 0.429, 0.241, 0.133], "actividad_de_lineas_bayer_vs_cortar": [1.026, 1.074, 1.067, 1.819, 2.857]}
+P10 = 1 | {"veces_que_F_gana_a_Bayer": 0, "comparaciones": 20}
+P11 = 0 | {"en_C": {"completo": {"ms_por_cuadro_C": 1.86594, "watts_a_60_por_segundo": 1.1196}, "uno_de_cada_16": {"ms_por_cuadro_C": 0.12094, "watts_a_60_por_segundo": 0.0726}}, "en_numpy": {"completo": {"ms_por_cuadro_numpy": 7.9196, "wat

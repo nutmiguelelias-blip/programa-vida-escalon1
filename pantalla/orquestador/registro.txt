@@ -1,0 +1,9 @@
+19:05:50 INICIO caja=G-SORPRESA modelo=gemini-4-neon-xhigh memoria_libre=4662MB
+19:56:11 FIN caja=G-SORPRESA codigo=1 resultado=si json=si
+19:56:29 JUEZ recibe: positiva=11 archivos, sorpresa=15 archivos
+19:56:30 INICIO caja=JUEZ modelo=gpt-6.2-astra razonamiento=ultra memoria_libre=4393MB
+19:56:45 FIN caja=JUEZ modelo=gpt-6.2-astra codigo=1 resultado=no json=no
+19:57:04 RELANZO caja=JUEZ: el intento 1 no trabajo; la cuenta rechazo gpt-6.2-astra (model_not_in_accessible_catalog). Su salida queda en salida-agente-JUEZ-intento1.txt. Se usa gpt-6-astra, el mas cercano que responde.
+19:57:07 JUEZ recibe: positiva=11 archivos, sorpresa=15 archivos
+19:57:08 INICIO caja=JUEZ modelo=gpt-6-astra razonamiento=ultra memoria_libre=4353MB
+20:30:43 FIN caja=JUEZ modelo=gpt-6-astra codigo=0 resultado=si json=si

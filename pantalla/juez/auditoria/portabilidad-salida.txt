@@ -1,0 +1,23 @@
+SIMULACIÓN: no se lee ni se modifica el equipo.
+MEDIDO = grabación sintética. MODELO = energía, calidad L* y cronología calculadas.
+SUPOSICIÓN = potencias de familia, brillo lineal, hardware de histograma/LUT, 0.05 ms de CPU por actualización y cambio de modo ideal.
+SUPOSICIÓN PSR: True (soporte del panel desconocido; apagado por defecto).
+La calidad usa redondeo nativo de 6 bits en N y H; no demuestra el FRC ni color real del panel.
+
+ESCENARIO: texto
+MODELO                         Normal          Hipotético
+Energía en 10 s (J)             14.880000      10.780600
+Potencia media (W)               1.488000       1.078060
+mWh por minuto                 24.800000      17.967667
+  luz          (W)           0.000000       0.000000
+  logica       (W)           1.188000       0.993960
+  enlace       (W)           0.300000       0.083100
+  computo      (W)           0.000000       0.001000
+Hz medios                         60.000         40.400
+Cuadros enviados                     600             80
+MODELO: ahorro 0.409940 W (27.550 %).
+MEDIDO sobre imágenes sintéticas, convertido por MODELO L*: error medio 0.000000; p99 en [0.0, 0.0]; máximo 0.000000; píxeles con error >2: 0.000000 %.
+Peor instante: 0.000000 % de píxeles >2.
+MEDIDO en entrada: 20 cuadros distintos consecutivos, 0.000111 % de píxeles cambian por par.
+MODELO temporal: 20 mostrados, 0 perdidos; retraso adicional máximo 16.666667 ms.
+MODELO: promedio de escenarios con igual duración = 27.550 %.

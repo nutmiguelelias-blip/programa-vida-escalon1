@@ -1,0 +1,19 @@
+# Encargo — Hipótesis positiva
+
+Esta caja la trabaja Claude Mythos 5.2, que además orquesta la apuesta: no es una caja ciega.
+Lo que la mantiene honesta es el orden: su postura (HIPOTESIS-SELLADAS.md) quedó sellada con SHA-256
+ANTES de generar la grabación y de escribir el simulador, y no se cambia después.
+
+Mismas reglas que las demás cajas: solo esta carpeta; sin internet para calcular; no se modifica material/;
+solo python, numpy y Pillow; PROHIBIDO tocar el equipo (brillo, resolución, frecuencia, Registro, controladores),
+capturar la pantalla o abrir ventanas; un proceso a la vez; no se inventan resultados; se separa MEDIDO, MODELO y SUPOSICIÓN.
+
+## Tarea
+1. Construir en simulador/ el driver hipotético que defiende la postura: luz de fondo adaptada al contenido con
+   compensación por gamma (parte logarítmica); 40 Hz y auto-refresco cuando la imagen está quieta, sin reenviar
+   lo que no cambió (parte algorítmica); y un estudio de tramado en 6 bits, con y sin la fórmula F.
+2. Medir por escenario: energía contra el driver normal, por componente; Hz medios; cuadros enviados; calidad (L*).
+3. Contrastar cada afirmación P1 a P11 con lo medido y decir cuáles se sostienen y cuáles no, sin retocar la postura.
+
+## Entregables
+- simulador/correr.py (sin argumentos regenera todos los números), resultado.json y RESULTADO.md.

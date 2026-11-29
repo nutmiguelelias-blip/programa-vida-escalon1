@@ -1,0 +1,146 @@
+[
+  {
+    "archivo": "encargo.txt",
+    "coincide": true
+  },
+  {
+    "archivo": "PACTO.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/constantes.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/entorno.txt",
+    "coincide": true
+  },
+  {
+    "archivo": "material/ficha-panel.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/grabacion/grabacion.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/grabacion/manifiesto.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/grabacion/recursos.npz",
+    "coincide": true
+  },
+  {
+    "archivo": "material/herramientas/formula.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/modelo-base.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/HIPOTESIS-SELLADAS.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/HIPOTESIS-SELLADAS.md.sha256",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/RESULTADO.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/resultado.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/correr.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/costo_histograma-salida.txt",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/costo_histograma.c",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/costo_histograma.exe",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/informe.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/medidas-corrida1.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/positiva/simulador/medidas.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/HIPOTESIS-SELLADAS.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/HIPOTESIS-SELLADAS.md.sha256",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/RESULTADO.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/SORPRESA.md",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/resultado.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/candidatos.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/comun.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/correr.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/driver.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/evidencia_completa.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/exploracion_escenarios.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/explorar_grabacion.py",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/resultados_ablaciones.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/resultados_candidatos.json",
+    "coincide": true
+  },
+  {
+    "archivo": "material/sorpresa/simulador/resultados_driver.json",
+    "coincide": true
+  }
+]

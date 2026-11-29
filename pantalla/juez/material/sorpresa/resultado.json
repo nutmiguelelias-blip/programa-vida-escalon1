@@ -1,0 +1,191 @@
+{
+  "caja": "SORPRESA",
+  "linea_base": {
+    "texto": {
+      "energia_J": 41.07,
+      "P_luz_W": 2.619,
+      "P_logica_W": 1.188,
+      "P_enlace_W": 0.3
+    },
+    "desplazamiento": {
+      "energia_J": 41.07,
+      "P_luz_W": 2.619,
+      "P_logica_W": 1.188,
+      "P_enlace_W": 0.3
+    },
+    "video": {
+      "energia_J": 41.07,
+      "P_luz_W": 2.619,
+      "P_logica_W": 1.188,
+      "P_enlace_W": 0.3
+    },
+    "juego": {
+      "energia_J": 41.07,
+      "P_luz_W": 2.619,
+      "P_logica_W": 1.188,
+      "P_enlace_W": 0.3
+    }
+  },
+  "candidatos": [
+    {
+      "id": "S1",
+      "enunciado": "El impuesto de computo (P_computo con P_nucleo_ocupado = 10 W) anula e invierte el ahorro del driver si el procesamiento por pixel corre en CPU en lugar de hardware de pantalla.",
+      "efecto": "Un remapeo LUT por pixel en nucleo C (lut[c]) consume 7.938 W (13.23 ms/cuadro); el pipeline completo en software satura 1 nucleo (10.0 W, +143% sobre el panel); incluso un memcpy C puro cuesta 0.618 W (1.03 ms), superando el techo DRRS+PSR (0.468 W, umbral 0.78 ms/cuadro). Con control submuestreado 16x16 + LUT en hardware baja a 0.0412 W.",
+      "efecto_W": 7.938,
+      "tipo": "MODELO",
+      "comprobacion_real": "Medir potencia del paquete CPU (Intel RAPL / HWiNFO) y consumo total de bateria o enchufe (vatimetro DC/AC) comparando un filtro por pixel en CPU frente a la LUT de hardware / DPST de Intel UHD 630.",
+      "comando": "python simulador/candidatos.py --solo S1"
+    },
+    {
+      "id": "S2",
+      "enunciado": "La trampa del pixel pico: un 0.65% de pixeles brillantes del HUD en juego (y el destello en video) paraliza la atenuacion de luz de fondo si se exige cero recorte (p100), mientras el 84-89% blanco la bloquea en texto/desplazamiento.",
+      "efecto": "En juego pasar de p100 (0.000 W ahorrados) a p99 desbloquea 1.2923 W (49.3% de la luz de fondo) con solo 0.41% de pixeles > 2 L*; en video p100->p99 salta de 0.3181 W a 0.9769 W (+0.6588 W); en texto y desplazamiento el ahorro CABL es 0.000 W incluso en p98.",
+      "efecto_W": 1.2923,
+      "tipo": "MEDIDO",
+      "comprobacion_real": "Reproducir escenas oscuras con y sin HUD brillante mientras se mide el ciclo PWM del LED de fondo con osciloscopio/derivacion INA219 y la luminancia real con fotometro/colorimetro (p. ej. CS-200 o i1Display Pro).",
+      "comando": "python simulador/candidatos.py --solo S2"
+    },
+    {
+      "id": "S3",
+      "enunciado": "Bajar el brillo global de Windows (hoy al 90%, ~198 cd/m2) aprovechando la adaptacion perceptual y la posible no linealidad brillo-potencia pesa mas que todas las mejoras algoritmicas juntas en una laptop de 15 W con bateria de 25.08 Wh.",
+      "efecto": "Bajar brillo 90%->50% ahorra 1.164 W en los 4 escenarios (+8.44 min de bateria) frente a +1.34 min de DRRS o +3.23 min de DRRS+PSR ideal; si 90% en Windows sigue curva gamma 2.2 en vez de lineal, P_luz base cambia en 0.311 W.",
+      "efecto_W": 1.164,
+      "tipo": "SUPOSICION",
+      "comprobacion_real": "Barrer el control de brillo de Windows (0% a 100% en pasos de 10%) midiendo simultaneamente luminancia (colorimetro) y potencia real del carril de retroiluminacion + descarga de bateria en DC (vatimetro o pinza amperimetrica DC).",
+      "comando": "python simulador/candidatos.py --solo S3"
+    },
+    {
+      "id": "S4",
+      "enunciado": "Las primarias reales del EDID del CMN1541 (66.6% sRGB, azul 2.41x mas pesado en Y) desvian L* > 2 en 47.0% de juego, y los valores maximos de hoja de familia (tablero 1x1) sobrestiman la actividad vertical real (0.1%-1.3%).",
+      "efecto": "Error colorimetrico propio del modelo base frente al EDID real: 47.04% de pixeles > 2 L* en juego (media 1.96 L*) y 14.85 L* max en desplazamiento; usar valores maximos de hoja de familia en vez de tipicos desplaza la linea base ~0.630 W.",
+      "efecto_W": 0.6305,
+      "tipo": "MEDIDO",
+      "comprobacion_real": "Medir espectro y coordenadas xy de R, G, B y blanco con espectrofotometro (i1Pro/CS-2000) y medir corriente del carril 3.3 V de logica con derivacion/osciloscopio mostrando blanco uniforme frente a tablero de ajedrez 1x1.",
+      "comando": "python simulador/candidatos.py --solo S4"
+    },
+    {
+      "id": "S5",
+      "enunciado": "En el panel real CMN1541 (EDID con solo 60 y 40 Hz fijos, sin VRR y PSR desconocido), la ley P = C*V^2*f mueve como maximo 0.198 W (4.8% del panel, 1.3% de la laptop, 0 W en juego) frente a 2.619 W (63.8%) de la luz de fondo.",
+      "efecto": "Techo algoritmico total <= 0.468 W (0.198 W de DRRS 60->40 Hz + 0.270 W de PSR si existiera; 0.198 W sin PSR), mientras forzar 40 Hz en juego perderia ~190 cuadros distintos. El Registro Intel ya muestra PowerDpstAggressivenessLevel=0 y Psr2DrrsEnable=1.",
+      "efecto_W": 0.468,
+      "tipo": "MODELO",
+      "comprobacion_real": "Leer los registros DPCD del enlace eDP (0x00070-0x00074 para PSR/PSR2 y rango de refresco) mediante herramienta de diagnostico Intel/Linux o analizador de canal AUX eDP, y medir potencia del carril 3.3 V al conmutar 60 Hz <-> 40 Hz.",
+      "comando": "python simulador/candidatos.py --solo S5"
+    },
+    {
+      "id": "S6",
+      "enunciado": "La histeresis real de PSR (k=4) anula el ahorro de enlace en video (0.000 W pese a 60% de cuadros repetidos), el cursor de 36 pixeles despierta texto 19 veces, el grano impide actualizaciones parciales y 40 Hz empeora 41.4% el judder de 24 fps.",
+      "efecto": "En video el ahorro PSR cae de 0.162 W (ingenuo) a 0.000 W (-100%, racha quieta maxima de 2 cuadros); en texto cae de 0.261 W a 0.234 W (19 despertares por 36 px); bajar video 24 fps a 40 Hz eleva la desviacion de duracion de cuadro en +41.4%.",
+      "efecto_W": 0.162,
+      "tipo": "MEDIDO",
+      "comprobacion_real": "Capturar trafico del carril eDP / contadores de residencia PSR del controlador Intel en texto con cursor y video 24 fps, y medir tiempos reales de cuadro con fotodiodo + osciloscopio o camara de alta velocidad (>= 240 fps).",
+      "comando": "python simulador/candidatos.py --solo S6"
+    },
+    {
+      "id": "S7",
+      "enunciado": "El modelo base omite que CMN1541 es 6 bits nativo (64 niveles): bajar a 40 Hz reduce el FRC de 4 cuadros a 10 Hz (parpadeo visible), mientras que atenuar la luz de fondo en escenas oscuras reduce hasta 61.2% el error de cuantizacion de 6 bits.",
+      "efecto": "0.0 W directos; en panel fisico de 6 bits sin tramado, el driver normal ya tiene hasta 0.88 L* de error; al atenuar luz de fondo y estirar pixeles en la cueva de juego (de 20 a 63 niveles nativos), el error 6-bit baja un 61.2% (37.4% en video oscuro), pero bajar a 40 Hz desplaza FRC-4 de 15 Hz a 10 Hz.",
+      "efecto_W": 0.0,
+      "tipo": "MODELO",
+      "comprobacion_real": "Mostrar rampas de gris de 8 bits a 60 Hz y 40 Hz observando bandas y modulacion temporal con fotodiodo rapido + osciloscopio (espectro FFT a 10 Hz y 15 Hz) o camara macro de alta velocidad.",
+      "comando": "python simulador/candidatos.py --solo S7"
+    },
+    {
+      "id": "S8",
+      "enunciado": "Con contraste 500:1, atenuar la luz de fondo reduce el sangrado de negro y multiplica el contraste real (1724:1-4167:1), pero la metrica de modelo-base.md penaliza ese negro mas profundo como error de L*.",
+      "efecto": "0.0 W directos; en video oscuro (25.5% de franjas negras), el negro pasa de L*=1.81 a L*=0.52 (contraste efectivo 1724:1), pero la metrica lo castiga con 1.28 L*, elevando error_L_medio 10x (0.076 -> 0.769) salvo que se levante artificialmente v=0 a v'=23.",
+      "efecto_W": 0.0,
+      "tipo": "MODELO",
+      "comprobacion_real": "Medir luminancia de negro (v=0) y blanco (v=255) con fotometro de baja luminancia (capaz de <0.05 cd/m2) a brillo normal y atenuado en cuarto oscuro para obtener el contraste estatico y dinamico real.",
+      "comando": "python simulador/candidatos.py --solo S8"
+    }
+  ],
+  "sorpresa_principal": {
+    "id": "S1",
+    "enunciado": "La variable oculta que invierte la respuesta es el costo de computo del propio driver (P_computo con P_nucleo_ocupado = 10 W): procesar pixeles por software en CPU quema 7.94-10.0 W (e incluso un memcpy C puro cuesta 0.62 W), superando todo el ahorro algoritmico (<=0.468 W) y convirtiendo el ahorro en sobrecosto (+55% a +160% en video/juego). Un driver solo ahorra energia neta si corre el analisis submuestreado (<0.1 ms) y delega LUT, luz de fondo, DRRS y PSR al hardware fijo del controlador grafico.",
+    "numero": "P_computo por pixel = 7.94-10.0 W (memcpy C solo = 0.62 W) vs techo DRRS+PSR = 0.468 W (equilibrio: 0.78 ms/cuadro); en juego el mismo driver pasa de +29.3% (LUT HW) a -159.9% (LUT CPU)"
+  },
+  "driver": {
+    "descripcion": "Driver asistido por hardware (Intel Display Engine LUT + PWM) disenado contra S1 y S2: (1) control CABL submuestreado 16x16 (1/256 pixeles) cada 2 cuadros distintos usando percentil p99 (evita la trampa del HUD/destello) con suavizado temporal asimetrico y preservacion de negro puro; (2) DRRS selectivo 60<->40 Hz con cola VSync (0 cuadros perdidos) solo en contenido quieto/lento (texto y pausas de desplazamiento, manteniendo 60 Hz en video para evitar +41.4% judder y 10 Hz FRC); (3) PSR1 condicional con histeresis realista k=4 vblanks (reportado aparte el caso sin PSR dado que panel_admite_PSR=null).",
+    "escenarios": {
+      "texto": {
+        "normal_J": 41.07,
+        "hipotetico_J": 36.9853,
+        "ahorro_pct": 9.95,
+        "luz_J": 26.19,
+        "logica_J": 9.9429,
+        "enlace_J": 0.831,
+        "computo_J": 0.0214,
+        "hz_medio": 40.5,
+        "cuadros_enviados": 80,
+        "calidad": {
+          "error_L_medio": 0.0,
+          "error_L_p99": 0.0,
+          "error_L_max": 0.0,
+          "pct_pixeles_error_mayor_2": 0.0,
+          "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+        }
+      },
+      "desplazamiento": {
+        "normal_J": 41.07,
+        "hipotetico_J": 38.704,
+        "ahorro_pct": 5.76,
+        "luz_J": 26.19,
+        "logica_J": 10.8141,
+        "enlace_J": 1.4227,
+        "computo_J": 0.2772,
+        "hz_medio": 49.3,
+        "cuadros_enviados": 248,
+        "calidad": {
+          "error_L_medio": 0.0,
+          "error_L_p99": 0.0,
+          "error_L_max": 0.0,
+          "pct_pixeles_error_mayor_2": 0.0,
+          "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+        }
+      },
+      "video": {
+        "normal_J": 41.07,
+        "hipotetico_J": 32.1501,
+        "ahorro_pct": 21.72,
+        "luz_J": 16.8293,
+        "logica_J": 11.88,
+        "enlace_J": 3.0,
+        "computo_J": 0.4409,
+        "hz_medio": 60.0,
+        "cuadros_enviados": 600,
+        "calidad": {
+          "error_L_medio": 0.4196,
+          "error_L_p99": 1.315,
+          "error_L_max": 38.277,
+          "pct_pixeles_error_mayor_2": 0.1696,
+          "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+        }
+      },
+      "juego": {
+        "normal_J": 41.07,
+        "hipotetico_J": 29.0541,
+        "ahorro_pct": 29.26,
+        "luz_J": 12.9893,
+        "logica_J": 11.88,
+        "enlace_J": 3.0,
+        "computo_J": 1.1849,
+        "hz_medio": 60.0,
+        "cuadros_enviados": 600,
+        "calidad": {
+          "error_L_medio": 0.3653,
+          "error_L_p99": 1.675,
+          "error_L_max": 65.2683,
+          "pct_pixeles_error_mayor_2": 0.6343,
+          "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+        }
+      }
+    }
+  },
+  "formula_F": {
+    "usada": false,
+    "aporta": "no",
+    "numero": "Reversibilidad exacta verificada (0 errores en 65536 palabras de 16 bits), pero en tramado 6-bit Toroide C-4 es 4.13x mas lento que Bayer 4x4 (167.0 vs 40.4 ms/cuadro) con 1.41x peor error L* 2x2 (0.2326 vs 0.1655), y en deteccion de cambios (submuestra 1/64) es 125x mas lento que array_equal (0.7860 vs 0.0063 ms)."
+  },
+  "limites": "1) Si panel_admite_PSR es falso (desconocido en CMN1541), el ahorro cae de 9.95% a 4.66% en texto y de 5.76% a 1.94% en desplazamiento (video y juego no cambian). 2) Si P_luz_max o P_logica_max (hoja de familia N156BGE-L41) o fraccion_dinamica_logica (suposicion) variaran x0.5-x2.0, los watts absolutos escalan pero la luz de fondo sigue dominando el ahorro en video/juego (0.65-2.58 W vs 0.10-0.40 W de DRRS). 3) Si P_nucleo_ocupado (suposicion 10 W) fuera la mitad (5 W), el procesamiento por pixel en CPU seguiria costando ~4.0-5.0 W y arruinando el ahorro (umbral DRRS+PSR sube de 4.68% a 9.36% de 1 nucleo), por lo que S1 se sostiene. 4) Si contraste (suposicion 500:1) fuera la mitad (250:1), el negro normal tendria L*=3.61 y al atenuar luz de fondo las franjas negras de video (25.5%) cruzarian |Delta L*|>2 por mejorar el negro, rompiendo la metrica de calidad si no se corrige el modelo."
+}

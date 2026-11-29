@@ -1,0 +1,336 @@
+{
+  "P_luz_max": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19303999999999988,
+        "desplazamiento": 0.0,
+        "video": 0.40133464840532884,
+        "juego": 0.520208835441287
+      },
+      "promedio_W": 0.27864587096165394,
+      "promedio_pct": 9.960531580398712,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 1.8576391397443597,
+      "minutos_bateria_extra": 1.898554657129455,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.193039999999999,
+        "desplazamiento": 0.0,
+        "video": 1.6812385936213152,
+        "juego": 2.1708353417651463
+      },
+      "promedio_W": 1.0112784838466151,
+      "promedio_pct": 15.035362531171799,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 6.741856558977434,
+      "minutos_bateria_extra": 7.251218556793719,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "P_logica_max": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.09601999999999977,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106573,
+        "juego": 1.0704176708825734
+      },
+      "promedio_W": 0.49860174192330764,
+      "promedio_pct": 14.193047023151372,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.324011612822051,
+      "minutos_bateria_extra": 3.4487535775400686,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.3870799999999992,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106582,
+        "juego": 1.0704176708825734
+      },
+      "promedio_W": 0.5713667419233077,
+      "promedio_pct": 10.790684455586547,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.8091116128220515,
+      "minutos_bateria_extra": 3.971988798716944,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "V_logica": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "fraccion_dinamica_logica": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.09601999999999933,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.49860174192330775,
+      "promedio_pct": 12.14029076998558,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.324011612822052,
+      "minutos_bateria_extra": 3.4487535775400686,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.38708000000000053,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.571366741923308,
+      "promedio_pct": 13.912021960635697,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.8091116128220537,
+      "minutos_bateria_extra": 3.971988798716944,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "P_enlace_activo": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 13.213463278324689,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19303999999999988,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106573,
+        "juego": 1.0704176708825734
+      },
+      "promedio_W": 0.5228567419233077,
+      "promedio_pct": 11.864232855078459,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.485711612822051,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "P_enlace_reposo": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "contraste": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8264894848931874,
+        "juego": 1.0691935440872227
+      },
+      "promedio_W": 0.5221807572451026,
+      "promedio_pct": 12.714408503654798,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.481205048300684,
+      "minutos_bateria_extra": 3.6177284573381945,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8287092027693892,
+        "juego": 1.0710297342802555
+      },
+      "promedio_W": 0.5231947342624113,
+      "promedio_pct": 12.739097498476045,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4879648950827415,
+      "minutos_bateria_extra": 3.62500729008618,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "luminancia_blanco_max": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.4857116128220533,
+      "minutos_bateria_extra": 3.622580899212757,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "luz_lineal_con_potencia": {
+    "aplicable": false,
+    "motivo": "Booleana; no se inventa una dependencia no lineal."
+  },
+  "P_laptop_uso_ligero": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 6.971423225644107,
+      "minutos_bateria_extra": 15.033265249689661,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19304000000000032,
+        "desplazamiento": 0.0,
+        "video": 0.8279692968106578,
+        "juego": 1.070417670882574
+      },
+      "promedio_W": 0.522856741923308,
+      "promedio_pct": 12.730867833535623,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 1.7428558064110267,
+      "minutos_bateria_extra": 0.8895811609475728,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "P_nucleo_ocupado": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19354000000000005,
+        "desplazamiento": 0.0,
+        "video": 0.8406192968106581,
+        "juego": 1.0854176708825736
+      },
+      "promedio_W": 0.5298942419233079,
+      "promedio_pct": 12.902221619754272,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.5326282794887196,
+      "minutos_bateria_extra": 3.6731253337390983,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19204000000000043,
+        "desplazamiento": 0.0,
+        "video": 0.8026692968106577,
+        "juego": 1.0404176708825736
+      },
+      "promedio_W": 0.5087817419233079,
+      "promedio_pct": 12.388160261098317,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.39187827948872,
+      "minutos_bateria_extra": 3.521639308236362,
+      "sostiene_mejora_modelada": true
+    }
+  },
+  "control_ms_por_cuadro": {
+    "mitad": {
+      "ahorro_W": {
+        "texto": 0.19354000000000005,
+        "desplazamiento": 0.0,
+        "video": 0.8406192968106581,
+        "juego": 1.0854176708825736
+      },
+      "promedio_W": 0.5298942419233079,
+      "promedio_pct": 12.902221619754272,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.5326282794887196,
+      "minutos_bateria_extra": 3.6731253337390983,
+      "sostiene_mejora_modelada": true
+    },
+    "doble": {
+      "ahorro_W": {
+        "texto": 0.19204000000000043,
+        "desplazamiento": 0.0,
+        "video": 0.8026692968106577,
+        "juego": 1.0404176708825736
+      },
+      "promedio_W": 0.5087817419233079,
+      "promedio_pct": 12.388160261098317,
+      "peor_calidad_pct": 0.7605653672523182,
+      "laptop_pct": 3.39187827948872,
+      "minutos_bateria_extra": 3.521639308236362,
+      "sostiene_mejora_modelada": true
+    }
+  }
+}

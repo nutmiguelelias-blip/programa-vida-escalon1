@@ -25,3 +25,6 @@ semilla C-NEGATIVA,GPT-6 Astra Max (Codex),alegato negativo: una semilla no reco
 semilla G-JUEZ,Gemini Neon modo orquestador,juez y armador: dictamen y reconstructor desde semilla,entregada,f9557d99
 4d G-OCULTA,Gemini 4 Neon XHigh,hipotesis oculta y prototipo de sonido espacial,entregada,29e19930
 4d JUEZ,GPT-6 Astra Ultra (Codex),dictamen en unos y ceros y mejora estereo mas ficha,entregada en el segundo lanzamiento,028aa0f2
+pantalla M-POSITIVA,Claude Mythos 5.2,hipotesis positiva sellada y simulador de un driver hipotetico de pantalla,entregada (caja propia; no ciega),7c29839a
+pantalla G-SORPRESA,Gemini 4 Neon XHigh,la sorpresa: la variable escondida o el supuesto falso (a ciegas),entregada (uso casi todo su limite de tiempo),4f8f6e89
+pantalla JUEZ,GPT-6 Astra Ultra (Codex),dictamen con numeros y herramienta (simulador y observador de solo lectura),entregada en el segundo lanzamiento (la cuenta rechazo gpt-6.2-astra),f450fcdc

@@ -1,0 +1,122 @@
+﻿{
+  "texto": {
+    "normal_J": 41.07,
+    "hipotetico_J": 36.9902,
+    "ahorro_pct": 9.93,
+    "luz_J": 26.19,
+    "logica_J": 9.9429,
+    "enlace_J": 0.831,
+    "computo_J": 0.0263,
+    "hz_medio": 40.5,
+    "cuadros_enviados": 80,
+    "calidad": {
+      "error_L_medio": 0.0,
+      "error_L_p99": 0.0,
+      "error_L_max": 0.0,
+      "pct_pixeles_error_mayor_2": 0.0,
+      "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+    },
+    "diagnostico": {
+      "cuadros_distintos_entrada": 20,
+      "cuadros_distintos_mostrados": 20,
+      "cuadros_perdidos": 0,
+      "retraso_max_ms": 16.67,
+      "vblanks_totales": 405,
+      "vblanks_40hz": 392,
+      "vblanks_en_psr": 325,
+      "tiempo_cpu_control_ms_en_10s": 2.63,
+      "mWh_por_min_normal": 68.45,
+      "mWh_por_min_hipotetico": 61.65
+    }
+  },
+  "desplazamiento": {
+    "normal_J": 41.07,
+    "hipotetico_J": 38.7284,
+    "ahorro_pct": 5.7,
+    "luz_J": 26.19,
+    "logica_J": 10.8141,
+    "enlace_J": 1.4227,
+    "computo_J": 0.3016,
+    "hz_medio": 49.3,
+    "cuadros_enviados": 248,
+    "calidad": {
+      "error_L_medio": 0.0,
+      "error_L_p99": 0.0,
+      "error_L_max": 0.0,
+      "pct_pixeles_error_mayor_2": 0.0,
+      "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+    },
+    "diagnostico": {
+      "cuadros_distintos_entrada": 236,
+      "cuadros_distintos_mostrados": 236,
+      "cuadros_perdidos": 0,
+      "retraso_max_ms": 16.67,
+      "vblanks_totales": 493,
+      "vblanks_40hz": 216,
+      "vblanks_en_psr": 245,
+      "tiempo_cpu_control_ms_en_10s": 30.16,
+      "mWh_por_min_normal": 68.45,
+      "mWh_por_min_hipotetico": 64.547
+    }
+  },
+  "video": {
+    "normal_J": 41.07,
+    "hipotetico_J": 32.1374,
+    "ahorro_pct": 21.75,
+    "luz_J": 16.8293,
+    "logica_J": 11.88,
+    "enlace_J": 3.0,
+    "computo_J": 0.4281,
+    "hz_medio": 60.0,
+    "cuadros_enviados": 600,
+    "calidad": {
+      "error_L_medio": 0.4196,
+      "error_L_p99": 1.315,
+      "error_L_max": 38.277,
+      "pct_pixeles_error_mayor_2": 0.1696,
+      "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+    },
+    "diagnostico": {
+      "cuadros_distintos_entrada": 240,
+      "cuadros_distintos_mostrados": 240,
+      "cuadros_perdidos": 0,
+      "retraso_max_ms": 0.0,
+      "vblanks_totales": 600,
+      "vblanks_40hz": 0,
+      "vblanks_en_psr": 0,
+      "tiempo_cpu_control_ms_en_10s": 42.81,
+      "mWh_por_min_normal": 68.45,
+      "mWh_por_min_hipotetico": 53.562
+    }
+  },
+  "juego": {
+    "normal_J": 41.07,
+    "hipotetico_J": 29.0647,
+    "ahorro_pct": 29.23,
+    "luz_J": 12.9893,
+    "logica_J": 11.88,
+    "enlace_J": 3.0,
+    "computo_J": 1.1955,
+    "hz_medio": 60.0,
+    "cuadros_enviados": 600,
+    "calidad": {
+      "error_L_medio": 0.3653,
+      "error_L_p99": 1.675,
+      "error_L_max": 65.2683,
+      "pct_pixeles_error_mayor_2": 0.6343,
+      "muestra": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)"
+    },
+    "diagnostico": {
+      "cuadros_distintos_entrada": 590,
+      "cuadros_distintos_mostrados": 590,
+      "cuadros_perdidos": 0,
+      "retraso_max_ms": 0.0,
+      "vblanks_totales": 600,
+      "vblanks_40hz": 0,
+      "vblanks_en_psr": 0,
+      "tiempo_cpu_control_ms_en_10s": 119.55,
+      "mWh_por_min_normal": 68.45,
+      "mWh_por_min_hipotetico": 48.441
+    }
+  }
+}

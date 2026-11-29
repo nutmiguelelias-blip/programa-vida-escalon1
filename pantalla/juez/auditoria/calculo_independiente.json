@@ -1,0 +1,370 @@
+{
+  "escenarios": {
+    "texto": {
+      "variantes": {
+        "con_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 37.326,
+          "ahorro_W": 0.37440000000000007,
+          "ahorro_pct": 9.116143170197224,
+          "luz_W": 2.619,
+          "logica_W": 1.0296,
+          "enlace_W": 0.084
+        },
+        "sin_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 39.486,
+          "ahorro_W": 0.15840000000000032,
+          "ahorro_pct": 3.8568298027757564,
+          "luz_W": 2.619,
+          "logica_W": 1.0296,
+          "enlace_W": 0.3
+        }
+      },
+      "calidad_completa": {
+        "error_L_medio": 0.0,
+        "error_L_p99": 0.0,
+        "p99_intervalo": [
+          0.0,
+          0.001
+        ],
+        "error_L_max": 0.0,
+        "pct_pixeles_error_mayor_2": 0.0,
+        "peor_cuadro_pct_mayor_2": 0.0,
+        "n_pixeles": 629452800
+      },
+      "cambios": 19,
+      "cuadros_incluido_primero": 20,
+      "pct_cambios_599": 3.1719532554257093,
+      "pct_cambios_600": 3.3333333333333335,
+      "pct_pixeles_cambiados": 0.00011075682506471255,
+      "pct_filas_cambiadas": 0.07260364496382861,
+      "hz_medio": 44.0,
+      "quietos": 480,
+      "envios_psr": 120,
+      "ahorro_p100_W": 0.0,
+      "ahorro_p99_W": 0.0,
+      "psr4_ticks": 520,
+      "duplicados": 580,
+      "color_edid": {
+        "error_L_medio": 0.014700994751175197,
+        "error_L_p99": 0.0,
+        "p99_intervalo": [
+          0.0,
+          0.001
+        ],
+        "error_L_max": 6.766133376362312,
+        "pct_pixeles_error_mayor_2": 0.36708074060517326,
+        "peor_cuadro_pct_mayor_2": 0.36708074060517326,
+        "n_pixeles": 31472640
+      },
+      "pesos_edid": [
+        0.23683708331548495,
+        0.588971987229283,
+        0.17419092945523204
+      ]
+    },
+    "desplazamiento": {
+      "variantes": {
+        "con_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 38.3868,
+          "ahorro_W": 0.2683200000000001,
+          "ahorro_pct": 6.533235938641346,
+          "luz_W": 2.619,
+          "logica_W": 1.0744799999999999,
+          "enlace_W": 0.1452
+        },
+        "sin_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 39.934799999999996,
+          "ahorro_W": 0.11352000000000029,
+          "ahorro_pct": 2.76406135865596,
+          "luz_W": 2.619,
+          "logica_W": 1.0744799999999999,
+          "enlace_W": 0.3
+        }
+      },
+      "calidad_completa": {
+        "error_L_medio": 0.0,
+        "error_L_p99": 0.0,
+        "p99_intervalo": [
+          0.0,
+          0.001
+        ],
+        "error_L_max": 0.0,
+        "pct_pixeles_error_mayor_2": 0.0,
+        "peor_cuadro_pct_mayor_2": 0.0,
+        "n_pixeles": 629452800
+      },
+      "cambios": 235,
+      "cuadros_incluido_primero": 236,
+      "pct_cambios_599": 39.23205342237062,
+      "pct_cambios_600": 39.33333333333333,
+      "pct_pixeles_cambiados": 5.5685434907169995,
+      "pct_filas_cambiadas": 27.707420353366725,
+      "hz_medio": 48.53333333333333,
+      "quietos": 344,
+      "envios_psr": 256,
+      "ahorro_p100_W": 0.0,
+      "ahorro_p99_W": 0.0,
+      "psr4_ticks": 352,
+      "duplicados": 364,
+      "color_edid": {
+        "error_L_medio": 0.26400164746785487,
+        "error_L_p99": 7.081,
+        "p99_intervalo": [
+          7.081,
+          7.082
+        ],
+        "error_L_max": 14.853238858710313,
+        "pct_pixeles_error_mayor_2": 4.706653143809989,
+        "peor_cuadro_pct_mayor_2": 13.785020894338702,
+        "n_pixeles": 31472640
+      },
+      "pesos_edid": [
+        0.23683708331548495,
+        0.588971987229283,
+        0.17419092945523204
+      ]
+    },
+    "video": {
+      "variantes": {
+        "con_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 32.3867188600475,
+          "ahorro_W": 0.8683281139952501,
+          "ahorro_pct": 21.142637302051376,
+          "luz_W": 1.7506718860047503,
+          "logica_W": 1.188,
+          "enlace_W": 0.29999999999999993
+        },
+        "sin_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 32.3867188600475,
+          "ahorro_W": 0.8683281139952501,
+          "ahorro_pct": 21.142637302051376,
+          "luz_W": 1.7506718860047503,
+          "logica_W": 1.188,
+          "enlace_W": 0.3
+        }
+      },
+      "calidad_completa": {
+        "error_L_medio": 0.39168326743427206,
+        "error_L_p99": 1.322,
+        "p99_intervalo": [
+          1.322,
+          1.323
+        ],
+        "error_L_max": 38.50097594872709,
+        "pct_pixeles_error_mayor_2": 0.16158050293842524,
+        "peor_cuadro_pct_mayor_2": 0.7582776659346022,
+        "n_pixeles": 629452800
+      },
+      "cambios": 239,
+      "cuadros_incluido_primero": 240,
+      "pct_cambios_599": 39.89983305509182,
+      "pct_cambios_600": 40.0,
+      "pct_pixeles_cambiados": 28.109215561094587,
+      "pct_filas_cambiadas": 29.92487479131886,
+      "hz_medio": 60.0,
+      "quietos": 0,
+      "envios_psr": 600,
+      "ahorro_p100_W": 0.3180885873594469,
+      "ahorro_p99_W": 0.9768652814690929,
+      "psr4_ticks": 0,
+      "duplicados": 360,
+      "color_edid": {
+        "error_L_medio": 0.13406963480478998,
+        "error_L_p99": 0.503,
+        "p99_intervalo": [
+          0.503,
+          0.504
+        ],
+        "error_L_max": 0.6245106527269542,
+        "pct_pixeles_error_mayor_2": 0.0,
+        "peor_cuadro_pct_mayor_2": 0.0,
+        "n_pixeles": 31472640
+      },
+      "pesos_edid": [
+        0.23683708331548495,
+        0.588971987229283,
+        0.17419092945523204
+      ]
+    },
+    "juego": {
+      "variantes": {
+        "con_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 29.965402451344126,
+          "ahorro_W": 1.1104597548655875,
+          "ahorro_pct": 27.038221447908143,
+          "luz_W": 1.5085402451344132,
+          "logica_W": 1.188,
+          "enlace_W": 0.29999999999999993
+        },
+        "sin_psr": {
+          "normal_J": 41.07,
+          "hipotetico_J": 29.965402451344126,
+          "ahorro_W": 1.1104597548655875,
+          "ahorro_pct": 27.038221447908143,
+          "luz_W": 1.5085402451344132,
+          "logica_W": 1.188,
+          "enlace_W": 0.3
+        }
+      },
+      "calidad_completa": {
+        "error_L_medio": 0.2782522846067631,
+        "error_L_p99": 1.393,
+        "p99_intervalo": [
+          1.393,
+          1.394
+        ],
+        "error_L_max": 42.92457910609737,
+        "pct_pixeles_error_mayor_2": 0.4068177947576053,
+        "peor_cuadro_pct_mayor_2": 0.687072962420693,
+        "n_pixeles": 629452800
+      },
+      "cambios": 589,
+      "cuadros_incluido_primero": 590,
+      "pct_cambios_599": 98.33055091819699,
+      "pct_cambios_600": 98.33333333333333,
+      "pct_pixeles_cambiados": 80.36394460381545,
+      "pct_filas_cambiadas": 98.330550918197,
+      "hz_medio": 60.0,
+      "quietos": 0,
+      "envios_psr": 600,
+      "ahorro_p100_W": 0.0,
+      "ahorro_p99_W": 1.2923122930908597,
+      "psr4_ticks": 0,
+      "duplicados": 10,
+      "color_edid": {
+        "error_L_medio": 1.9615327251243015,
+        "error_L_p99": 4.046,
+        "p99_intervalo": [
+          4.046,
+          4.047
+        ],
+        "error_L_max": 4.57354336721346,
+        "pct_pixeles_error_mayor_2": 47.039657302342604,
+        "peor_cuadro_pct_mayor_2": 76.38529846876526,
+        "n_pixeles": 31472640
+      },
+      "pesos_edid": [
+        0.23683708331548495,
+        0.588971987229283,
+        0.17419092945523204
+      ]
+    }
+  },
+  "tramado": {
+    "casos": [
+      {
+        "escenario": "texto",
+        "cuadro": 0,
+        "errores_RMS": {
+          "cortar": 0.30661631880960244,
+          "bayer_fijo": 0.026962474312090236,
+          "bayer_temporal": 0.013969628455615352,
+          "F_fijo": 0.17798226803034206,
+          "F_temporal": 0.08287521468173324,
+          "C4_fijo": 0.07955015670965057,
+          "C4_temporal": 0.03988163843301167
+        }
+      },
+      {
+        "escenario": "video",
+        "cuadro": 60,
+        "errores_RMS": {
+          "cortar": 0.3235361810868805,
+          "bayer_fijo": 0.0922699645044119,
+          "bayer_temporal": 0.04033409408021957,
+          "F_fijo": 0.4364757728595502,
+          "F_temporal": 0.20386511445798416,
+          "C4_fijo": 0.19013443766261148,
+          "C4_temporal": 0.09338624323072099
+        }
+      },
+      {
+        "escenario": "video",
+        "cuadro": 400,
+        "errores_RMS": {
+          "cortar": 0.20359782545816635,
+          "bayer_fijo": 0.08744133635265151,
+          "bayer_temporal": 0.03996101969833148,
+          "F_fijo": 0.37373300012279054,
+          "F_temporal": 0.17633337274357702,
+          "C4_fijo": 0.1655023434343842,
+          "C4_temporal": 0.0810447829381187
+        }
+      },
+      {
+        "escenario": "juego",
+        "cuadro": 100,
+        "errores_RMS": {
+          "cortar": 0.28903700799053744,
+          "bayer_fijo": 0.0695753412063006,
+          "bayer_temporal": 0.04634788658224901,
+          "F_fijo": 0.4629928700691029,
+          "F_temporal": 0.21535401536553736,
+          "C4_fijo": 0.19421805033388115,
+          "C4_temporal": 0.09578240247405462
+        }
+      },
+      {
+        "escenario": "juego",
+        "cuadro": 300,
+        "errores_RMS": {
+          "cortar": 0.5097424246681963,
+          "bayer_fijo": 0.06779523279974685,
+          "bayer_temporal": 0.05052023850687119,
+          "F_fijo": 0.588457525516004,
+          "F_temporal": 0.2729360761923691,
+          "C4_fijo": 0.24073420188924152,
+          "C4_temporal": 0.11943274489063284
+        }
+      }
+    ],
+    "salidas_distintas_F": 65536,
+    "salidas_distintas_C4": 65536
+  },
+  "costos": {
+    "histograma_completo": {
+      "ms": 7.96875,
+      "W_a_60": 4.78125,
+      "repeticiones": 500
+    },
+    "histograma_1_de_16": {
+      "ms": 0.35625,
+      "W_a_60": 0.21375000000000002,
+      "repeticiones": 25000
+    },
+    "LUT_numpy": {
+      "ms": 12.96875,
+      "W_a_60": 7.78125,
+      "repeticiones": 500
+    },
+    "copia_numpy": {
+      "ms": 0.890625,
+      "W_a_60": 0.534375,
+      "repeticiones": 5000
+    },
+    "control_histograma_ya_disponible_ms": 0.03125
+  },
+  "oscuros": {
+    "video": {
+      "error_normal": 0.3285366615269291,
+      "error_hip": 0.20583174768211016,
+      "reduccion_pct": 37.348925771184064,
+      "pct_excluido": 26.91261362249878
+    },
+    "juego": {
+      "error_normal": 0.38059609312613946,
+      "error_hip": 0.14777159600398085,
+      "reduccion_pct": 61.17364348377441,
+      "pct_excluido": 1.317620638116157
+    }
+  },
+  "segundos": 364.84548819999327,
+  "correccion_costos": "Tandas largas: el reloj CPU de Windows cuantizó a cero el histograma submuestreado en la primera corrida. Se preserva corrida1."
+}

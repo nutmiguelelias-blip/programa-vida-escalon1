@@ -1,0 +1,29 @@
+{
+  "ancho": 1366,
+  "alto": 768,
+  "hz": 60,
+  "segundos": 10,
+  "formato": "sRGB, 8 bits por canal, filas de arriba abajo",
+  "escenarios": {
+    "texto": {
+      "cuadros": 600,
+      "sha256_todo": "9a50318a4ed1a612553c6ff206818ff1fb8b297beffb09aa910c84701c7c9bf6",
+      "sha256_cuadro_0": "6e280d2893fcb9b2da86f615ee650b759bdc4fe72c5d35227b545dff980fd01a"
+    },
+    "desplazamiento": {
+      "cuadros": 600,
+      "sha256_todo": "96c7cd634eaab5b13c1bd97de6ad4fd9d241bb88e48c6cd978a38d2afb8788bd",
+      "sha256_cuadro_0": "d6b4d1afeab3ebe01dbe0de5543f4ba0db38d7705e5bcec61724c882e40ed8cb"
+    },
+    "video": {
+      "cuadros": 600,
+      "sha256_todo": "7e2d8b6a06f6b43e1522dfa882c184971800df773433583ec051cfee576934ad",
+      "sha256_cuadro_0": "948fefc0f25688051fbae63d404d6eca39a077e3d33fd8d39636017c87f67ff7"
+    },
+    "juego": {
+      "cuadros": 600,
+      "sha256_todo": "fd9d659fbb0321a0a8d4a9a390d4872ce08ed082597e7c7bf775cc413e730b33",
+      "sha256_cuadro_0": "a5cb138408b592178083989223bc5c95bf3969b03a18030faa002d1a46f9922f"
+    }
+  }
+}

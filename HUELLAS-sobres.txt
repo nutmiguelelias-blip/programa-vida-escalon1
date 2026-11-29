@@ -89,3 +89,15 @@ f9557d99d7f9d7b7e8b2d10ea624b9bf5840d01c07227e2910e1adc0b317a760  sobre-semilla-
 # Fecha: 2026-11-28T12:59:25 | Origen: D:\antigravity-trabajo\apuesta-4d\JUEZ | Archivos: 241
 # Causa de apertura: ninguna (sellado sin abrir)
 # APERTURA: [2026-11-28T12:59:25] CAUSA (c) Auditoría formal o cierre de turno sin entregar RESULTADO.md | Caja: 4d-JUEZ | Motivo: Auditoría formal con auditar_4d.py: recompilación de Dictamen.lean, las siete pruebas del juez repetidas y la mejora abierta con un decodificador propio. Es el segundo lanzamiento del juez; el primero no trabajó (se quedó esperando la entrada estándar hasta el límite de tiempo)
+7c29839a1683fa7ec9fb7f1879a4e41a94ef6d7cd93de291ad7476c414a4789b  sobre-M-POSITIVA-20261128-1956.zip
+# Apuesta: pantalla | Fecha: 2026-11-28T19:56:49 | Origen: D:\antigravity-trabajo\apuesta-pantalla\M-POSITIVA | Archivos: 22
+# Causa de apertura: ninguna (sellado sin abrir)
+# LEÍDO ANTES DE SELLAR: caja propia de Claude (no ciega)
+4f8f6e897f2d01afb89690e097862410aae8a20bbc31b9dc4ddcfca42e0d6a2b  sobre-G-SORPRESA-20261128-1956.zip
+# Apuesta: pantalla | Fecha: 2026-11-28T19:56:52 | Origen: D:\antigravity-trabajo\apuesta-pantalla\G-SORPRESA | Archivos: 27
+# Causa de apertura: ninguna (sellado sin abrir)
+# LEÍDO ANTES DE SELLAR: RESULTADO.md, HIPOTESIS-SELLADAS.md y su huella, SORPRESA.md y resultado.json (los entregables); no se abrio simulador/ ni salida-agente.txt
+f450fcdc319afd4714ce96b5a428fa79827e213af661fb1af01ad005c0205103  sobre-JUEZ-20261128-2040.zip
+# Apuesta: pantalla | Fecha: 2026-11-28T20:40:40 | Origen: D:\antigravity-trabajo\apuesta-pantalla\JUEZ | Archivos: 138
+# Causa de apertura: ninguna (sellado sin abrir)
+# LEÍDO ANTES DE SELLAR: DICTAMEN.md, HIPOTESIS-SELLADAS.md y su huella, resultado.json, herramienta/ (LEEME, simular.py, en_vivo.py) y auditoria/REVISION.md; se copio herramienta/ para volver a correrla
