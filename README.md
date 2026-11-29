@@ -68,6 +68,7 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 | [`VEREDICTO-RECONSTRUCCION.md`](VEREDICTO-RECONSTRUCCION.md) | Sealed double-blind verdict (2026-11-28): can a worse codec rebuild the original? Derived case exact, token case exact, lossy-only case impossible (twins + 5 Lean theorems) |
 | [`reconstruccion/`](reconstruccion/LEEME.md) | Evidence for that verdict: sealed prediction, blind briefs, each box's deliverables & sealed hypotheses, audit script and results, judge question & ruling |
 | [`flor-que-regresa/`](flor-que-regresa/LEEME.md) | *The Returning Flower*: a 1,152-bit flower that the formula scrambles and that comes back by itself after 200,067,062 turns (interactive page, scripts, cycle structure) |
+| [`universo-formula/`](universo-formula/LEEME.md) | *The Formula's Universe*: an interactive 3D page (one HTML file, plain WebGL) to see the shape of the formula on all 65,536 16-bit words — the box, the 10 wheels, the 3- and 4-bit cubes and the bit-dependence bars; it checks itself against reference numbers |
 | [`VEREDICTO-VOLUMEN.md`](VEREDICTO-VOLUMEN.md) | Sealed verdict (2026-11-28): can FLOW raise the volume cleanly? *It depends* — not as it was; yes once extended, three clean ways (14 Lean theorems, 24-byte recipe) |
 | [`volumen/`](volumen/LEEME.md) | Evidence for that verdict: sealed position, the judge's ruling and theorems, the audit, and the extended codec (`FLOWVOL1`) |
 | [`VEREDICTO-SEMILLA.md`](VEREDICTO-SEMILLA.md) | Sealed verdict (2026-11-28): can a seed rebuild everything? *It depends* — 14 definitions, each with a Lean theorem or exact computation; 18 bytes rebuild 2,880,000 |
@@ -152,6 +153,12 @@ flowchart LR
 .......................##########...............
 .......................##.######................
 ```
+
+**The Formula's Universe** ([`universo-formula/`](universo-formula/LEEME.md)). An interactive 3D page — one HTML file, plain WebGL, nothing to install — to *see* the shape of $F_{2c+1,c}$ and Toroide `C-4` at the level of bits. Everything that moves is computed in the browser from the formula itself, and on load the page checks itself against reference numbers produced separately by the original Python code (7 of 7). Four views: **the box** (all 65,536 16-bit words as points in a 64×32×32 lattice; applying the formula sends every point to another slot with 0 collisions, and undoing it brings each one back), **the wheels** (the 10 closed cycles as rings; three words never move: 41,184, 43,547 and 45,861), **the cube** (the same rule on 3-bit and 4-bit words, as arrows between the corners of a cube and of a hypercube) and **the bits** (flip one input bit and count how often each output bit flips). Two things it makes visible: a row of 64 neighbouring words lands on only 3 rows after the formula alone, and on 63 different rows after the full Toroide; and the input-to-output dependence goes from a staircase after one round (106 of 256 cells never change) to an average of 49.8% after four — not perfectly even, cells range from 24.1% to 60.4%.
+
+![Six moments of the page: the box scrambled by Toroide C-4, the arrows of a row of 64 neighbours (formula alone, then full Toroide), the 10 wheels, the 3-bit cube and the one-round staircase](universo-formula/capturas/mosaico.jpg)
+
+*Limits.* A finite toy universe of 16-bit words: it models nothing physical and is not a proof of security or of perfect randomness (the largest wheel has 61,711 words, not 65,536). Tested in one browser engine (Chromium) at desktop and phone sizes; for each animation the start, the middle and the end were checked, not the full motion. Built and checked by an AI system; human review is pending.
 
 **Listening tools** ([`escucha/`](escucha/LEEME.md)). A blind ABX page with sealed envelopes (16 trials, pass at 12, no feedback until the end, one envelope is a bit-exact control) and a labelled listening room with the same excerpt in FLOW, MP3, Opus, AAC and Vorbis, time-aligned and loudness-matched within 0.05 LU.
 
