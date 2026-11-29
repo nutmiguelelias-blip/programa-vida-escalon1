@@ -208,7 +208,7 @@ La postura decía que perdía si se demostraba que subir sin saturar junta muest
 - **Un solo tramo de 15 segundos** de una sola pieza. El margen de +0,74 dB es de este tramo; otra música tendrá otro.
 - **El juez y el constructor son el mismo sistema de IA**, y la auditoría la hizo otro sistema de IA. Falta revisión humana.
 - Las filas marcadas `DEL JUEZ` no se repitieron en la auditoría.
-- La extensión de volumen vive en una copia aparte del códec. **No está unida todavía** con la extensión de la semilla ([`VEREDICTO-SEMILLA.md`](VEREDICTO-SEMILLA.md)) ni con el códec publicado en `musica-flow/`.
+- La extensión de volumen de esta apuesta vive en su propia copia, que se conserva como evidencia. Después se unió con las otras dos mejoras en [`flow-unido/`](flow-unido/LEEME.md). El códec publicado en `musica-flow/` sigue siendo el original.
 - Guardar la ganancia como dato aparte no es una idea nueva: es lo que hacen ReplayGain y las etiquetas de sonoridad R128. Lo propio de este trabajo es demostrarlo en Lean, medir lo que cuesta cada alternativa y hacer que el códec se niegue a lo que no puede deshacer.
 
 ### Tres defectos del códec nuevo
@@ -221,7 +221,7 @@ Al abrir la solicitud de cambios en GitHub, la revisión automática de Codex se
 | Una receta que baja el volumen no se puede aplicar | Se guarda y se deshace bien, pero al aplicarla el códec se niega, y su propio mensaje recomienda usar una receta | Es un error de programa: la receta conserva el original, así que no había razón para negarse |
 | Las ganancias por debajo de −80 dB se convierten en −80 dB | Pedir −120 dB da −80 dB, sin aviso | Caso extremo: afecta a quien quiera dejar el audio casi en silencio |
 
-El códec se publica tal como lo entregó el juez, sin corregir, porque es la evidencia de la apuesta. Ninguno de los tres defectos cambia lo medido en este veredicto. Corregirlos queda para cuando se unan las extensiones.
+El códec se publica tal como lo entregó el juez, sin corregir, porque es la evidencia de la apuesta. Ninguno de los tres defectos cambia lo medido en este veredicto. Los tres están corregidos en el códec unido, [`flow-unido/`](flow-unido/LEEME.md), que explica cómo y qué límite queda.
 
 ---
 

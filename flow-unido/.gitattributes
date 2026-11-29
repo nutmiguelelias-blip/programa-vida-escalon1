@@ -1,0 +1,3 @@
+# Git no debe convertir finales de linea en esta carpeta:
+# varios archivos se comparan byte a byte con las copias de cada apuesta.
+* -text

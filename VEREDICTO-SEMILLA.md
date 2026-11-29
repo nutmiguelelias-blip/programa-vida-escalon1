@@ -215,7 +215,7 @@ La postura decía que perdía si aparecía un método que reconstruyera cualquie
 - **D12 queda abierta.** No se demostró que no exista un programa diminuto para este tramo de música; solo que nadie lo encontró y que no puede haber un método que sirva para todos.
 - **La mejora para música real viene de exprimir FLAC**, no de la fórmula.
 - **El juez y el armador son el mismo sistema de IA**, la negativa es otro y la auditoría otro más. Falta revisión humana.
-- El modo semilla vive en una copia aparte del códec. **No está unido todavía** con la extensión de volumen ([`VEREDICTO-VOLUMEN.md`](VEREDICTO-VOLUMEN.md)) ni con el códec publicado en `musica-flow/`.
+- El modo semilla de esta apuesta vive en su propia copia, que se conserva como evidencia. Después se unió con las otras dos mejoras en [`flow-unido/`](flow-unido/LEEME.md). El códec publicado en `musica-flow/` sigue siendo el original.
 
 ---
 
