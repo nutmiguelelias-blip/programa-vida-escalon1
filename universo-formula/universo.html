@@ -1,0 +1,721 @@
+<title>Universo de la fórmula</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Una sola columna. El lienzo 3D es el protagonista; debajo van los mandos, las cifras y la explicación de cada vista.
+   La página tiene un solo aspecto, de noche, a propósito: es un cielo con 65 536 puntos. */
+:root {
+  color-scheme: dark;
+  background: #0c1030;
+  --cielo: #0c1030;      /* fondo */
+  --cielo-2: #151b4a;    /* superficies */
+  --borde: #2f3878;
+  --tinta: #edecf8;      /* texto */
+  --tenue: #aeb2d6;      /* texto secundario */
+  --oro: #f2c867;        /* acento */
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--cielo); color: var(--tinta);
+  font: 1rem/1.6 var(--texto);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 1.5rem 3rem;
+}
+.pagina { max-width: 62rem; margin: 0 auto; display: grid; gap: 1.25rem; }
+.pagina > * { min-width: 0; }
+h1 { font: 700 clamp(1.9rem, 5vw, 3rem)/1.05 var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font: 700 1.35rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.entrada { color: var(--tenue); font-size: 1.08rem; margin-top: .6rem; }
+
+/* Las cuatro vistas: una fila de palabras; la elegida va subrayada. */
+.vistas { display: flex; flex-wrap: wrap; gap: 0 1.6rem; border-bottom: 1px solid var(--borde); }
+.vistas button {
+  font: 700 1.05rem/1 var(--display); color: var(--tenue); background: none; cursor: pointer;
+  border: 0; border-bottom: 3px solid transparent; padding: .85rem 0; margin-bottom: -1px;
+}
+.vistas button[aria-pressed="true"] { color: var(--oro); border-bottom-color: var(--oro); }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+.lienzo { position: relative; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; background: var(--cielo); aspect-ratio: 16 / 10; max-height: 34rem; width: 100%; }
+@media (max-width: 40rem) { .lienzo { aspect-ratio: 1 / 1; } }
+.lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.lienzo canvas:active { cursor: grabbing; }
+#rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#rotulos span { position: absolute; left: 0; top: 0; font: 600 .78rem/1 var(--mono); color: var(--tinta); white-space: nowrap; text-shadow: 0 0 6px var(--cielo), 0 0 2px var(--cielo); will-change: transform; }
+#rotulos span.suave { color: var(--tenue); font-weight: 400; }
+.pista { position: absolute; left: .8rem; bottom: .6rem; font-size: .8rem; color: var(--tenue); pointer-events: none; }
+.lupa { position: absolute; top: .6rem; right: .6rem; display: grid; gap: .35rem; }
+.lupa button { width: 2.5rem; height: 2.5rem; font: 700 1.25rem/1 var(--texto); color: var(--tinta); background: rgba(21, 27, 74, .88); border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; }
+#sin-gl { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; color: var(--tenue); max-width: none; }
+
+.mandos { display: flex; flex-wrap: wrap; gap: .5rem .6rem; align-items: center; }
+.mandos .grupo { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.mandos .separa { flex-basis: 100%; height: 0; }
+.mandos button {
+  font: 700 .95rem/1.1 var(--texto); color: var(--tinta); background: var(--cielo-2); cursor: pointer;
+  border: 1px solid var(--borde); border-radius: 8px; padding: .7rem .95rem;
+}
+.mandos button.principal { background: var(--tinta); border-color: var(--tinta); color: var(--cielo); }
+.mandos button[aria-pressed="true"] { background: var(--oro); border-color: var(--oro); color: var(--cielo); }
+.mandos label, .mandos output { color: var(--tenue); font-size: .92rem; }
+.mandos output { font-family: var(--mono); min-width: 9.5rem; }
+.mandos input[type="range"] { accent-color: var(--oro); width: min(13rem, 55vw); }
+
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem 1.5rem; margin: 0; padding: 1rem 0; border-block: 1px solid var(--borde); }
+.cifras div { min-width: 0; }
+.cifras dt { color: var(--tenue); font-size: .85rem; }
+.cifras dd { margin: 0; font: 700 1.3rem/1.3 var(--display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.explica { display: grid; gap: .7rem; }
+.explica ul, .pruebas { margin: 0; padding-left: 1.2rem; max-width: 65ch; display: grid; gap: .3rem; }
+.mapa { font: 400 .9rem/1.7 var(--mono); color: var(--tenue); overflow-wrap: anywhere; }
+
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+th, td { text-align: left; padding: .55rem .8rem .55rem 0; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { color: var(--tenue); font-weight: 400; font-size: .88rem; }
+.notas { display: grid; gap: 1rem; margin-top: 1rem; }
+.notas > * { min-width: 0; }
+.revision { font-size: .92rem; color: var(--tenue); display: grid; gap: .4rem; }
+.revision b { color: var(--tinta); }
+code { font-family: var(--mono); font-size: .92em; }
+</style>
+
+<main class="pagina">
+  <header>
+    <h1>El universo de la fórmula</h1>
+    <p class="entrada">Aquí todo lo que existe son las 65 536 palabras de 16 bits. La fórmula las cambia de lugar sin perder ninguna. Arrastra la figura para girarla.</p>
+  </header>
+
+  <nav class="vistas" aria-label="Vistas">
+    <button type="button" data-vista="universo" aria-pressed="true">El universo</button>
+    <button type="button" data-vista="ruedas" aria-pressed="false">Las ruedas</button>
+    <button type="button" data-vista="cubo" aria-pressed="false">El cubo</button>
+    <button type="button" data-vista="bits" aria-pressed="false">Los bits</button>
+  </nav>
+
+  <div class="lienzo" id="lienzo">
+    <canvas id="gl" role="img" aria-label="Figura en tres dimensiones de la vista elegida. La explicación está debajo."></canvas>
+    <div id="rotulos" aria-hidden="true"></div>
+    <span class="pista">arrastra para girar</span>
+    <div class="lupa">
+      <button type="button" id="z-mas" aria-label="Acercar">+</button>
+      <button type="button" id="z-menos" aria-label="Alejar">−</button>
+    </div>
+    <p id="sin-gl" hidden>Este navegador no pudo abrir la vista en 3D. Las cifras y las explicaciones de abajo siguen siendo correctas.</p>
+  </div>
+
+  <!-- Mandos de cada vista -->
+  <div class="mandos" id="mandos-universo">
+    <button type="button" class="principal" id="u-aplicar">Aplicar la fórmula</button>
+    <button type="button" id="u-deshacer">Deshacer</button>
+    <button type="button" id="u-inicio">Volver al inicio</button>
+    <button type="button" id="u-sola" aria-pressed="false">Seguir sola</button>
+    <button type="button" id="u-flechas" aria-pressed="false">Ver flechas</button>
+    <span class="separa"></span>
+    <span class="grupo" role="group" aria-label="Qué regla se aplica">
+      <button type="button" id="u-toroide" aria-pressed="true">Toroide C-4 completo</button>
+      <button type="button" id="u-paso" aria-pressed="false">Solo la fórmula, una vez</button>
+    </span>
+  </div>
+  <div class="mandos" id="mandos-ruedas" hidden>
+    <button type="button" class="principal" id="r-correr" aria-pressed="false">Echar a andar</button>
+    <button type="button" id="r-paso">Un paso</button>
+    <button type="button" id="r-inicio">Volver al inicio</button>
+    <button type="button" id="r-flor" aria-pressed="false">Resaltar las ruedas de la flor</button>
+    <span class="separa"></span>
+    <label for="r-ritmo">Ritmo</label>
+    <input type="range" id="r-ritmo" min="0" max="100" value="17">
+    <output id="r-ritmo-v" for="r-ritmo"></output>
+  </div>
+  <div class="mandos" id="mandos-cubo" hidden>
+    <span class="grupo" role="group" aria-label="Cuántos bits">
+      <button type="button" id="c-3" aria-pressed="true">3 bits (un cubo)</button>
+      <button type="button" id="c-4" aria-pressed="false">4 bits (un hipercubo)</button>
+    </span>
+    <label for="c-c">Constante c</label>
+    <input type="range" id="c-c" min="0" max="3" value="1">
+    <output id="c-c-v" for="c-c"></output>
+  </div>
+  <div class="mandos" id="mandos-bits" hidden>
+    <span class="grupo" role="group" aria-label="Cuántas rondas">
+      <button type="button" data-ronda="1" aria-pressed="false">1 ronda</button>
+      <button type="button" data-ronda="2" aria-pressed="false">2 rondas</button>
+      <button type="button" data-ronda="3" aria-pressed="false">3 rondas</button>
+      <button type="button" data-ronda="4" aria-pressed="true">4 rondas</button>
+    </span>
+  </div>
+
+  <dl class="cifras" id="cifras"></dl>
+
+  <!-- Explicación de cada vista -->
+  <section class="explica" id="explica-universo">
+    <h2>Una caja con todas las palabras</h2>
+    <p>Cada punto es una palabra de 16 bits, y la caja tiene un cajón para cada una. Los bits 0 a 5 dicen la columna, los bits 6 a 10 el piso y los bits 11 a 15 qué tan al fondo queda. El color dice dónde empezó cada punto.</p>
+    <ul>
+      <li><b>Aplicar la fórmula</b> manda cada punto al cajón que le toca. Llegan todos a la vez y ninguno choca: la caja vuelve a quedar llena.</li>
+      <li><b>Deshacer</b> regresa cada punto al cajón de donde venía. Nada se perdió, así que siempre hay camino de vuelta.</li>
+      <li><b>Ver flechas</b> sigue a una fila de 64 vecinos: de qué cajón sale cada uno (en dorado) y a cuál llega (en blanco). Esas flechas son los vectores de la regla.</li>
+      <li>Con <b>solo la fórmula, una vez</b>, los vecinos casi no se separan: la fila de 64 cae en 3 filas. Con el <b>Toroide C-4 completo</b> esa misma fila se riega por 63 filas distintas.</li>
+    </ul>
+  </section>
+  <section class="explica" id="explica-ruedas" hidden>
+    <h2>Diez ruedas cerradas</h2>
+    <p>Son los mismos 65 536 puntos, ahora acomodados según a dónde los lleva el Toroide C-4. Si sigues a un punto, siempre termina regresando a donde empezó: por eso cada grupo forma un anillo.</p>
+    <ul>
+      <li>El número junto a cada anillo es cuántos pasos tarda en dar la vuelta. Tres puntos no se mueven nunca: están en el centro.</li>
+      <li>La luz que recorre cada anillo es un viajero. Todos avanzan un lugar por paso, pero cada rueda tiene su tamaño, así que casi nunca coinciden.</li>
+      <li>El ancho de cada anillo no es adorno: cada punto está más afuera cuantos más unos tiene su palabra.</li>
+      <li id="r-nota-flor">La flor del dibujo vive en las dos ruedas más grandes. Por eso regresa sola en el paso 200 067 062, que es 61 711 × 3 242.</li>
+    </ul>
+  </section>
+  <section class="explica" id="explica-cubo" hidden>
+    <h2>La fórmula, con las esquinas a la vista</h2>
+    <p>Con 16 bits el universo tiene 65 536 esquinas y no se puede dibujar entero. Con 3 bits tiene 8, que son las esquinas de un cubo. Cada bit es una dirección: derecha, arriba y fondo. Es la misma regla, solo que con palabras cortas.</p>
+    <ul>
+      <li>Cada hilo de color sale de una esquina y llega a la que dice la fórmula. Va de apagado a brillante, y la chispa corre en ese sentido.</li>
+      <li>A cada esquina llega exactamente un hilo y de cada una sale uno. Por eso no hay choques y por eso se forman ruedas. Cada rueda tiene su color.</li>
+      <li>Con 4 bits hay 16 esquinas: un cubo dentro de otro. Es un hipercubo, la misma idea con una dirección más.</li>
+    </ul>
+    <p class="mapa" id="c-mapa"></p>
+  </section>
+  <section class="explica" id="explica-bits" hidden>
+    <h2>Qué bit mueve a qué bit</h2>
+    <p>Se voltea un solo bit de la entrada y se mira qué bits de la salida cambian. Cada barra dice en cuántas de las 65 536 palabras pasó eso. La rejilla marca la mitad.</p>
+    <ul>
+      <li>Con <b>1 ronda</b> la figura es una escalera: cada bit solo alcanza a unos cuantos, y hay muchas casillas vacías.</li>
+      <li>Con <b>4 rondas</b>, que es el Toroide completo, casi todas las barras llegan cerca de la mitad: voltear un bit cambia, en promedio, la mitad de la salida.</li>
+      <li>No queda parejo del todo. Hay barras que se quedan en la cuarta parte; la figura las enseña tal como son.</li>
+    </ul>
+  </section>
+
+  <section class="notas">
+    <h2>Qué es cada cosa</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>En matemáticas</th><th>En la figura</th><th>En la vida diaria</th></tr></thead>
+        <tbody>
+          <tr><td>Las palabras de 16 bits</td><td>65 536 puntos</td><td>Un estacionamiento con 65 536 cajones numerados</td></tr>
+          <tr><td>Una regla que no repite salidas</td><td>Todos cambian de cajón y la caja queda llena</td><td>Todos los coches se mueven a la vez y a ninguno le falta lugar</td></tr>
+          <tr><td>Los ciclos de la regla</td><td>Anillos cerrados</td><td>Rutas de camión que siempre vuelven a la terminal</td></tr>
+          <tr><td>Un vector</td><td>Un hilo que va de un cajón a otro</td><td>La flecha de «usted está aquí» a «vaya allá»</td></tr>
+          <tr><td>De qué bits depende cada bit</td><td>La ciudad de barras</td><td>Un tablero de interruptores y los focos que enciende cada uno</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La regla es <code>F(h) = ((2c + 1) · h + c) mod 2^k</code>, y después un <code>XOR</code> con <code>h</code> corrida un lugar a la derecha. El Toroide C-4 la aplica cuatro veces, con c = 1, 36, 221 y 250, y voltea el orden de los bits después de cada una.</p>
+    <p>Esto no es el universo físico. Es un universo de juguete, finito y exacto, que sirve para ver la forma de la fórmula. Nada de lo que se mueve está dibujado a mano: la página calcula la regla en tu navegador.</p>
+    <div class="revision" id="revision"><p>Revisando la fórmula…</p></div>
+  </section>
+</main>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const nf = n => Number(n).toLocaleString("es-MX").replace(/,/g, " ");   // 65 536, con espacio que no se parte
+const QUIETO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ===================================================================== la fórmula
+   Igual que formula.py: F(h) = (((2c+1)·h + c) mod 2^k) XOR (h >> 1).                          */
+const CONSTANTES = [1, 36, 221, 250];
+const N = 65536;
+function F(h, c, k) { return ((((2 * c + 1) * h + c) & ((1 << k) - 1)) ^ (h >> 1)) >>> 0; }
+const VOLTEA = new Uint16Array(N);                       // voltear el orden de los 16 bits
+for (let h = 0; h < N; h++) { let r = 0, x = h; for (let i = 0; i < 16; i++) { r = (r << 1) | (x & 1); x >>= 1; } VOLTEA[h] = r; }
+const RONDAS = [];                                       // RONDAS[r-1][h] = la palabra después de r rondas
+{ let antes = null;
+  for (let r = 0; r < 4; r++) {
+    const t = new Uint16Array(N);
+    for (let h = 0; h < N; h++) t[h] = VOLTEA[F(antes ? antes[h] : h, CONSTANTES[r], 16)];
+    RONDAS.push(t); antes = t;
+  } }
+const TOROIDE = RONDAS[3];
+const UN_PASO = new Uint16Array(N);                      // solo la fórmula, una vez, con c = 1
+for (let h = 0; h < N; h++) UN_PASO[h] = F(h, 1, 16);
+function inversa(tabla) { const inv = new Uint16Array(tabla.length); for (let h = 0; h < tabla.length; h++) inv[tabla[h]] = h; return inv; }
+function ruedas(tabla) {                                 // los ciclos, del más largo al más corto
+  const visto = new Uint8Array(tabla.length), lista = [];
+  for (let s = 0; s < tabla.length; s++) {
+    if (visto[s]) continue;
+    const ciclo = []; let h = s;
+    while (!visto[h]) { visto[h] = 1; ciclo.push(h); h = tabla[h]; }
+    lista.push(ciclo);
+  }
+  return lista.sort((a, b) => b.length - a.length);
+}
+const unos = h => { let n = 0; while (h) { n += h & 1; h >>>= 1; } return n; };
+const RUEDAS = ruedas(TOROIDE);
+const FIJOS = RUEDAS.filter(r => r.length === 1).map(r => r[0]);   // las palabras que el Toroide deja en su lugar
+
+/* ===================================================================== colores */
+const FONDO = [0.047, 0.063, 0.188];
+const AGUA = [0.27, 0.83, 0.77], ORO = [0.95, 0.78, 0.40], ROSA = [0.94, 0.50, 0.66], TINTA = [0.93, 0.92, 0.97], BORDE = [0.30, 0.34, 0.62];
+const mezcla = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const tres = t => t < 0.5 ? mezcla(AGUA, ORO, t * 2) : mezcla(ORO, ROSA, t * 2 - 1);   // agua, oro, rosa
+const PALETA = [ORO, AGUA, ROSA, [0.66, 0.60, 0.98], [0.56, 0.86, 0.46], [0.98, 0.62, 0.36], TINTA];
+const colorDe = h => { const c = tres(h / (N - 1)), b = 0.82 + 0.18 * ((h & 63) / 63); return [c[0] * b, c[1] * b, c[2] * b]; };
+
+/* ===================================================================== WebGL mínimo */
+const lienzo = $("gl"), caja = $("lienzo"), rotulos = $("rotulos");
+let gl = lienzo.getContext("webgl", { antialias: true, alpha: false }) || lienzo.getContext("experimental-webgl");
+const loc = {};
+if (gl) {
+  const sombreador = (tipo, fuente) => { const s = gl.createShader(tipo); gl.shaderSource(s, fuente); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sombreador(gl.VERTEX_SHADER, `
+    attribute vec3 aDe; attribute vec3 aA; attribute vec3 aColor; attribute float aTam;
+    uniform mat4 uCamara; uniform float uT; uniform float uPx; uniform float uCrece;
+    varying vec3 vColor;
+    void main() {
+      gl_Position = uCamara * vec4(mix(aDe, aA, uT), 1.0);
+      gl_PointSize = max(1.0, aTam * uCrece * uPx / gl_Position.w);
+      vColor = aColor;
+    }`));
+  gl.attachShader(prog, sombreador(gl.FRAGMENT_SHADER, `
+    precision mediump float; varying vec3 vColor; uniform float uRedondo; uniform float uAlfa;
+    void main() {
+      if (uRedondo > 0.5) { vec2 d = gl_PointCoord - 0.5; if (dot(d, d) > 0.25) discard; }
+      gl_FragColor = vec4(vColor, uAlfa);
+    }`));
+  gl.bindAttribLocation(prog, 0, "aDe");
+  gl.linkProgram(prog);
+  if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.useProgram(prog);
+    for (const n of ["aDe", "aA", "aColor", "aTam"]) loc[n] = gl.getAttribLocation(prog, n);
+    for (const n of ["uCamara", "uT", "uPx", "uCrece", "uRedondo", "uAlfa"]) loc[n] = gl.getUniformLocation(prog, n);
+    gl.enable(gl.DEPTH_TEST); gl.clearColor(FONDO[0], FONDO[1], FONDO[2], 1);
+  } else { gl = null; }
+}
+if (!gl) $("sin-gl").hidden = false;
+
+/* Una malla es un grupo de puntos, líneas o triángulos con posición de salida, de llegada y color.
+   `t` va de 0 (salida) a 1 (llegada): con eso vuelan los puntos y crecen las barras. */
+function malla(modo) {
+  const m = { modo, n: 0, tam: 0.02, t: 1, reloj: 1, alfa: 1, encima: false };
+  if (gl) { m.de = gl.createBuffer(); m.a = gl.createBuffer(); m.color = gl.createBuffer(); }
+  return m;
+}
+function subir(buf, datos) { if (!gl) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, datos, gl.DYNAMIC_DRAW); }
+function pintar(m, crece) {
+  if (!gl || !m.n) return;
+  const liga = (l, b) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); };
+  liga(loc.aDe, m.de); liga(loc.aA, m.a); liga(loc.aColor, m.color);
+  gl.vertexAttrib1f(loc.aTam, m.tam);
+  gl.uniform1f(loc.uT, m.t); gl.uniform1f(loc.uCrece, crece == null ? 1 : crece);
+  gl.uniform1f(loc.uRedondo, m.modo === gl.POINTS ? 1 : 0); gl.uniform1f(loc.uAlfa, m.alfa);
+  const mezclar = m.alfa < 1;
+  if (mezclar) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+  if (m.encima) gl.disable(gl.DEPTH_TEST);
+  gl.drawArrays(m.modo, 0, m.n);
+  if (m.encima) gl.enable(gl.DEPTH_TEST);
+  if (mezclar) { gl.disable(gl.BLEND); gl.depthMask(true); }
+}
+const PUNTOS = gl ? gl.POINTS : 0, LINEAS = gl ? gl.LINES : 1, TRIANGULOS = gl ? gl.TRIANGLES : 4;
+const nube = malla(PUNTOS);        // los 65 536 puntos
+const luces = malla(PUNTOS);       // viajeros, esquinas y puntas de flecha
+const chispas = malla(PUNTOS);     // las chispas que corren por los hilos del cubo
+const trazos = malla(PUNTOS);      // hilos gruesos del cubo, hechos de puntos pegados
+const hilos = malla(LINEAS);       // aristas, flechas finas y rejillas
+const barras = malla(TRIANGULOS);  // la ciudad de barras
+function ponPuntos(m, puntos, colores, tam, encima) {     // puntos: [[x,y,z], ...]
+  const p = new Float32Array(puntos.length * 3), c = new Float32Array(puntos.length * 3);
+  puntos.forEach((q, i) => { p.set(q, i * 3); c.set(colores[i] || TINTA, i * 3); });
+  subir(m.de, p); subir(m.a, p); subir(m.color, c); m.n = puntos.length; m.tam = tam; m.t = 1; m.encima = !!encima;
+}
+function ponHilos(tramos, alfa, encima) {                 // tramos: [[p, q, colorP, colorQ], ...]
+  const p = new Float32Array(tramos.length * 6), c = new Float32Array(tramos.length * 6);
+  tramos.forEach((s, i) => { p.set(s[0], i * 6); p.set(s[1], i * 6 + 3); c.set(s[2], i * 6); c.set(s[3] || s[2], i * 6 + 3); });
+  subir(hilos.de, p); subir(hilos.a, p); subir(hilos.color, c); hilos.n = tramos.length * 2; hilos.alfa = alfa; hilos.t = 1; hilos.encima = !!encima;
+}
+
+/* Matrices de 4 x 4, por columnas. */
+function por(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
+function perspectiva(fov, aspecto, cerca, lejos) { const f = 1 / Math.tan(fov / 2), o = new Float32Array(16); o[0] = f / aspecto; o[5] = f; o[10] = (lejos + cerca) / (cerca - lejos); o[11] = -1; o[14] = 2 * lejos * cerca / (cerca - lejos); return o; }
+function giroX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
+function giroY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); }
+function lejosZ(d) { const o = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); o[14] = -d; return o; }
+
+const FOV = 0.62;
+const camara = { giro: 0.6, alza: 0.42, lejos: 3.5, lejosMeta: 3.5, zoom: 1, zoomVisto: 1, m: new Float32Array(16), ancho: 1, alto: 1 };
+function medir() {
+  const r = caja.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  camara.ancho = Math.max(1, r.width); camara.alto = Math.max(1, r.height);
+  lienzo.width = Math.round(camara.ancho * dpr); lienzo.height = Math.round(camara.alto * dpr);
+  if (gl) gl.viewport(0, 0, lienzo.width, lienzo.height);
+}
+function proyecta(p) {                                    // de un punto 3D a pixeles de la página
+  const m = camara.m, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+  if (w <= 0.01) return null;
+  const x = (m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, y = (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w;
+  return [(x * 0.5 + 0.5) * camara.ancho, (1 - (y * 0.5 + 0.5)) * camara.alto];
+}
+/* Rótulos: texto de la página colocado encima de un punto 3D. */
+let letreros = [];
+function ponRotulos(lista) {
+  rotulos.textContent = "";
+  letreros = lista.map(l => { const s = document.createElement("span"); s.textContent = l.texto; if (l.suave) s.className = "suave"; s.style.opacity = 0; rotulos.appendChild(s); return { el: s, p: l.p, dx: l.dx == null ? 8 : l.dx, dy: l.dy == null ? -6 : l.dy }; });
+  for (const l of letreros) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }          // su tamaño, para no dejarlos salir del lienzo
+}
+/* De varios lugares posibles para un rótulo, el que mejor se ve en este instante (por ejemplo, la arista de más abajo). */
+function borde(candidatos, elegir) {
+  return () => { let mejor = candidatos[0], valor = -Infinity; for (const c of candidatos) { const q = proyecta(c); if (q && elegir(q) > valor) { valor = elegir(q); mejor = c; } } return mejor; };
+}
+function mueveRotulos() {
+  for (const l of letreros) {
+    const q = proyecta(typeof l.p === "function" ? l.p() : l.p);
+    if (!q) { l.el.style.opacity = 0; continue; }
+    const x = Math.max(4, Math.min(camara.ancho - l.w - 4, q[0] + l.dx)), y = Math.max(4, Math.min(camara.alto - l.h - 4, q[1] + l.dy));
+    l.el.style.opacity = 1; l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  }
+}
+
+/* ===================================================================== dónde va cada punto */
+let nubeCrece = 1, nubeCreceMeta = 1;
+const posDe = new Float32Array(N * 3), posA = new Float32Array(N * 3);
+function enCaja(h, o, i) {                                // el cajón de la palabra h: 64 de ancho, 32 de alto, 32 de fondo
+  o[i] = ((h & 63) - 31.5) / 32; o[i + 1] = (((h >> 6) & 31) - 15.5) / 32; o[i + 2] = -(((h >> 11) & 31) - 15.5) / 32;
+}
+/* Los anillos: cada rueda en su propio plano, con radio según su largo. */
+const INCLINA = [[0, 0], [1.08, 0.35], [-0.84, 1.3], [1.4, 2.27], [0.61, 3.5], [-1.22, 4.54], [0.26, 5.24]];
+const RADIO = RUEDAS.map(r => r.length > 1 ? 0.2 + 0.088 * Math.log(r.length) : 0);
+const ruedaDe = new Uint8Array(N), lugarDe = new Uint32Array(N);
+RUEDAS.forEach((r, k) => r.forEach((h, n) => { ruedaDe[h] = k; lugarDe[h] = n; }));
+let quietos = 0;
+const FIJO = RUEDAS.map(r => r.length === 1 ? [0, (quietos++ - 1) * 0.11, 0] : null);   // los que no se mueven van al centro
+function enAnillo(k, vuelta, radio, o, i) {
+  const [ix, iy] = INCLINA[k] || [0, 0], a = vuelta * 2 * Math.PI;
+  const x = radio * Math.cos(a), z = radio * Math.sin(a);
+  const y1 = -z * Math.sin(ix), z1 = z * Math.cos(ix);
+  o[i] = x * Math.cos(iy) + z1 * Math.sin(iy); o[i + 1] = y1; o[i + 2] = -x * Math.sin(iy) + z1 * Math.cos(iy);
+}
+function enRueda(h, o, i) {
+  const k = ruedaDe[h];
+  if (FIJO[k]) { o[i] = FIJO[k][0]; o[i + 1] = FIJO[k][1]; o[i + 2] = FIJO[k][2]; return; }
+  enAnillo(k, lugarDe[h] / RUEDAS[k].length, RADIO[k] + 0.006 * (unos(h) - 8), o, i);
+}
+/* Mueve la nube: sale de donde esté en este instante y llega a donde diga `destino(i, salida, indice)`. */
+function llevaNube(destino, ya) {
+  const t = nube.t;
+  if (t < 1) { for (let i = 0; i < N * 3; i++) posDe[i] += (posA[i] - posDe[i]) * t; } else posDe.set(posA);
+  for (let i = 0; i < N; i++) destino(i, posA, i * 3);
+  const directo = ya || QUIETO;
+  if (directo) posDe.set(posA);
+  subir(nube.de, posDe); subir(nube.a, posA); nube.t = directo ? 1 : 0; nube.reloj = directo ? 1 : 0;
+}
+function pintaNube(apagar) {                              // el color de cada punto; `apagar(h)` dice cuáles se atenúan
+  const color = new Float32Array(N * 3);
+  for (let h = 0; h < N; h++) { let c = colorDe(h); if (apagar && apagar(h)) c = mezcla(c, FONDO, 0.82); color.set(c, h * 3); }
+  subir(nube.color, color);
+}
+nube.n = N; nube.tam = 0.021; pintaNube();
+subir(nube.de, posDe); subir(nube.a, posA);
+
+/* ===================================================================== cifras */
+function ponCifras(pares) {
+  const dl = $("cifras");
+  if (dl.children.length !== pares.length) dl.innerHTML = pares.map(() => "<div><dt></dt><dd></dd></div>").join("");
+  pares.forEach(([k, v], i) => { const d = dl.children[i]; if (d.firstChild.textContent !== k) d.firstChild.textContent = k; if (d.lastChild.textContent !== v) d.lastChild.textContent = v; });
+}
+
+/* ===================================================================== vista 1: el universo */
+const U = { tabla: TOROIDE, inv: inversa(TOROIDE), donde: new Uint16Array(N), vueltas: 0, sola: false, espera: 0, flechas: false };
+const FILA = Array.from({ length: 64 }, (_, x) => x + (16 << 6) + (16 << 11));         // una fila de 64 vecinos, a media caja
+const filasDe = tabla => new Set(FILA.map(s => tabla[s] >> 6)).size;                   // en cuántas filas distintas caen sus 64 palabras
+function uLleva(ya) { llevaNube((i, o, j) => enCaja(U.donde[i], o, j), ya); uCifras(); }
+function uReinicia(ya) { for (let i = 0; i < N; i++) U.donde[i] = i; U.vueltas = 0; uLleva(ya); }
+function uAplica(tabla, signo) { for (let i = 0; i < N; i++) U.donde[i] = tabla[U.donde[i]]; U.vueltas += signo; uLleva(); }
+function uCifras() {
+  const ocupado = new Uint8Array(N); let llenos = 0, enCasa = 0;
+  for (let i = 0; i < N; i++) { if (!ocupado[U.donde[i]]) { ocupado[U.donde[i]] = 1; llenos++; } if (U.donde[i] === i) enCasa++; }
+  const pares = [["Veces aplicada", nf(U.vueltas)], ["Cajones ocupados", `${nf(llenos)} de ${nf(N)}`], ["Choques", nf(N - llenos)], ["Puntos en su lugar de inicio", nf(enCasa)]];
+  if (U.flechas) pares.push(["Filas a las que llega la fila de 64 vecinos", `${filasDe(U.tabla)} de las 1 024 que hay`]);
+  ponCifras(pares);
+}
+function uFlechas() {                                     // los vectores de la regla: de cada cajón de la fila al cajón al que lo manda
+  nubeCreceMeta = U.flechas ? 0.3 : 1;
+  if (!U.flechas) { ponHilos([], 1); ponPuntos(luces, [], [], 0.02); ponPuntos(chispas, [], [], 0.02); uCifras(); return; }
+  const tramos = [], salidas = [], llegadas = [];
+  for (const s of FILA) {
+    const p = [0, 0, 0], q = [0, 0, 0]; enCaja(s, p, 0); enCaja(U.tabla[s], q, 0);
+    tramos.push([p, q, mezcla(FONDO, ORO, 0.55), TINTA]); salidas.push(p); llegadas.push(q);
+  }
+  ponHilos(tramos, 0.9, true); ponPuntos(chispas, salidas, salidas.map(() => ORO), 0.03, true); ponPuntos(luces, llegadas, [], 0.034, true);
+  uCifras();
+}
+function uEntra(ya) {
+  /* Cada eje lleva su rótulo en la arista que queda por fuera de la figura, para que siempre se pueda leer. */
+  const s = [-1, 1], ancho = [], alto = [], fondo = [];
+  for (const a of s) for (const b of s) { ancho.push([0, a * 0.56, b * 0.56]); alto.push([a * 1.07, 0, b * 0.56]); fondo.push([a * 1.07, b * 0.56, 0]); }
+  ponRotulos([{ texto: "bits 0 a 5", p: borde(ancho, q => q[1]), suave: true, dx: -36, dy: 10 }, { texto: "bits 6 a 10", p: borde(alto, q => -q[0]), suave: true, dx: -90, dy: -4 }, { texto: "bits 11 a 15", p: borde(fondo, q => -q[1]), suave: true, dx: -44, dy: -18 }]);
+  uReinicia(ya); uFlechas();
+}
+$("u-aplicar").onclick = () => uAplica(U.tabla, 1);
+$("u-deshacer").onclick = () => uAplica(U.inv, -1);
+$("u-inicio").onclick = () => uReinicia();
+$("u-sola").onclick = e => { U.sola = !U.sola; U.espera = 0; e.currentTarget.setAttribute("aria-pressed", U.sola); };
+$("u-flechas").onclick = e => { U.flechas = !U.flechas; e.currentTarget.setAttribute("aria-pressed", U.flechas); uFlechas(); };
+function uRegla(tabla, id) {
+  U.tabla = tabla; U.inv = inversa(tabla);
+  $("u-toroide").setAttribute("aria-pressed", id === "u-toroide"); $("u-paso").setAttribute("aria-pressed", id === "u-paso");
+  uReinicia(); uFlechas();
+}
+$("u-toroide").onclick = () => uRegla(TOROIDE, "u-toroide");
+$("u-paso").onclick = () => uRegla(UN_PASO, "u-paso");
+
+/* ===================================================================== vista 2: las ruedas */
+const R = { paso: 0, corre: false, resto: 0, flor: false };
+const mcd = (a, b) => { while (b) { [a, b] = [b, a % b]; } return a; };
+const TODAS = RUEDAS.reduce((m, r) => m / mcd(m, BigInt(r.length)) * BigInt(r.length), 1n);   // el primer paso en que todo coincide
+const ritmo = () => Math.round(Math.pow(10, +$("r-ritmo").value / 100 * 3.5));                 // de 1 a 3 162 pasos por segundo
+function rViajeros() {
+  const p = [], c = [];
+  RUEDAS.forEach((r, k) => {
+    if (FIJO[k]) return;                                  // los que no se mueven no necesitan viajero
+    const o = [0, 0, 0]; enAnillo(k, (R.paso % r.length) / r.length, RADIO[k], o, 0);
+    p.push(o); c.push(R.flor && k > 1 ? BORDE : TINTA);
+  });
+  ponPuntos(luces, p, c, 0.075);
+}
+function rCifras() {
+  ponCifras([["Pasos dados", nf(R.paso)], ["Largo de las 10 ruedas", RUEDAS.map(r => nf(r.length)).join(", ")], ["Palabras que nunca se mueven", FIJOS.map(nf).join(", ")],
+    ["La flor regresa en el paso", nf(RUEDAS[0].length * RUEDAS[1].length)], ["Todo regresa, a más tardar, en el paso", nf(TODAS.toString()).replace(/ /g, " ")]]);   // este es tan largo que se le deja partirse entre grupos
+}
+function rEntra(ya) {
+  nubeCreceMeta = 1;
+  llevaNube((h, o, j) => enRueda(h, o, j), ya);
+  const tramos = [], letras = [], tenue = mezcla(BORDE, FONDO, 0.15);
+  RUEDAS.forEach((r, k) => {
+    if (FIJO[k]) return;
+    for (let s = 0; s < 96; s++) { const p = [0, 0, 0], q = [0, 0, 0]; enAnillo(k, s / 96, RADIO[k], p, 0); enAnillo(k, (s + 1) / 96, RADIO[k], q, 0); tramos.push([p, q, tenue]); }
+    const o = [0, 0, 0]; enAnillo(k, 0.13 + 0.06 * k, RADIO[k] + 0.07, o, 0); letras.push({ texto: nf(r.length), p: o });
+  });
+  letras.push({ texto: "3 que no se mueven", p: [0, 0.16, 0], suave: true, dx: 10, dy: -8 });
+  ponHilos(tramos, 0.8); ponRotulos(letras);
+  ponPuntos(chispas, FIJO.filter(Boolean), [], 0.035);
+  rViajeros(); rCifras(); rRitmo();
+}
+function rRitmo() { const n = ritmo(); $("r-ritmo-v").textContent = `${nf(n)} ${n === 1 ? "paso" : "pasos"} por segundo`; }
+$("r-ritmo").oninput = rRitmo;
+$("r-correr").onclick = e => { R.corre = !R.corre; e.currentTarget.setAttribute("aria-pressed", R.corre); e.currentTarget.textContent = R.corre ? "Detener" : "Echar a andar"; };
+$("r-paso").onclick = () => { R.paso++; rViajeros(); rCifras(); };
+$("r-inicio").onclick = () => { R.paso = 0; rViajeros(); rCifras(); };
+$("r-flor").onclick = e => {
+  R.flor = !R.flor; e.currentTarget.setAttribute("aria-pressed", R.flor);
+  pintaNube(R.flor ? h => ruedaDe[h] > 1 : null); rViajeros();
+};
+
+/* ===================================================================== vista 3: el cubo */
+const C = { k: 3, c: 1, fase: 0, flechas: [] };
+function esquina(h, k) {                                  // cada bit es una dirección; el cuarto bit elige el cubo de afuera o el de adentro
+  const lado = k === 4 ? ((h >> 3) & 1 ? 0.72 : 0.33) : 0.6;
+  return [((h & 1) * 2 - 1) * lado, (((h >> 1) & 1) * 2 - 1) * lado, -(((h >> 2) & 1) * 2 - 1) * lado];
+}
+const curvaDe = (a, b, c) => t => { const u = 1 - t; return [u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], u * u * a[1] + 2 * u * t * b[1] + t * t * c[1], u * u * a[2] + 2 * u * t * b[2] + t * t * c[2]]; };
+function tablaCorta(k, c) { const t = []; for (let h = 0; h < (1 << k); h++) t.push(F(h, c, k)); return t; }
+function cArma() {
+  const k = C.k, total = 1 << k, tabla = tablaCorta(k, C.c);
+  const ciclos = ruedas(tabla), deCiclo = new Array(total);
+  ciclos.forEach((r, i) => r.forEach(h => { deCiclo[h] = i; }));
+  /* Las aristas del cubo: unen esquinas que difieren en un solo bit. */
+  const aristas = [], gris = mezcla(BORDE, FONDO, 0.35);
+  for (let a = 0; a < total; a++) for (let b = 0; b < k; b++) if (!((a >> b) & 1)) aristas.push([esquina(a, k), esquina(a | (1 << b), k), gris]);
+  ponHilos(aristas, 0.9);
+  /* Los hilos: de cada esquina h a la esquina F(h). */
+  C.flechas = [];
+  const puntos = [], tonos = [];
+  for (let h = 0; h < total; h++) {
+    const de = esquina(h, k), a = esquina(tabla[h], k), color = PALETA[deCiclo[h] % PALETA.length];
+    let curva;
+    if (tabla[h] === h) {                                 // una esquina que no se mueve: un lazo pequeño hacia afuera
+      const n = Math.hypot(de[0], de[1], de[2]), f = [de[0] / n, de[1] / n, de[2] / n], lado = [f[1], -f[0], 0.3], r = 0.1;
+      curva = t => { const g = t * 2 * Math.PI, u = r * (1 - Math.cos(g)), w = r * Math.sin(g); return [de[0] + f[0] * u + lado[0] * w, de[1] + f[1] * u + lado[1] * w, de[2] + f[2] * u + lado[2] * w]; };
+    } else {                                              // un hilo curvo, para que ida y vuelta no se tapen
+      const medio = [(de[0] + a[0]) / 2, (de[1] + a[1]) / 2, (de[2] + a[2]) / 2], d = [a[0] - de[0], a[1] - de[1], a[2] - de[2]];
+      const lado = [d[1] * medio[2] - d[2] * medio[1] + 0.07, d[2] * medio[0] - d[0] * medio[2] + 0.05, d[0] * medio[1] - d[1] * medio[0] + 0.03], n = Math.hypot(lado[0], lado[1], lado[2]) || 1;
+      curva = curvaDe(de, [medio[0] * 1.3 + lado[0] / n * 0.16, medio[1] * 1.3 + lado[1] / n * 0.16, medio[2] * 1.3 + lado[2] / n * 0.16], a);
+    }
+    C.flechas.push({ curva, color });
+    for (let s = 0; s <= 150; s++) { const t = s / 150; puntos.push(curva(t)); tonos.push(mezcla(FONDO, color, 0.3 + 0.7 * t)); }
+  }
+  ponPuntos(trazos, puntos, tonos, 0.02);
+  const esquinas = []; for (let h = 0; h < total; h++) esquinas.push(esquina(h, k));
+  ponPuntos(luces, esquinas, [], k === 4 ? 0.055 : 0.07);
+  const bits = h => h.toString(2).padStart(k, "0");
+  ponRotulos(esquinas.map((p, h) => ({ texto: bits(h), p, dx: 9, dy: -9 })));
+  ponCifras([["Esquinas", nf(total)], ["La regla aquí", `(${2 * C.c + 1} · h + ${C.c}) mod ${total}, y el XOR`], ["Choques", nf(total - new Set(tabla).size)], ["Ruedas", ciclos.map(r => r.length).join(", ")]]);
+  $("c-mapa").textContent = tabla.map((y, h) => `${bits(h)} → ${bits(y)}`).join("   ");
+  $("c-c-v").textContent = `c = ${C.c}`;
+  cChispas();
+}
+function cChispas() {                                     // todas las esquinas dan su paso a la vez, como al aplicar la fórmula
+  const t = QUIETO ? 0.72 : Math.min(1, C.fase);
+  ponPuntos(chispas, C.flechas.map(f => f.curva(t)), C.flechas.map(f => mezcla(f.color, TINTA, 0.65)), 0.042);
+}
+function cBits(k) {
+  C.k = k; $("c-3").setAttribute("aria-pressed", k === 3); $("c-4").setAttribute("aria-pressed", k === 4);
+  const tope = (1 << (k - 1)) - 1; $("c-c").max = tope; C.c = Math.min(C.c, tope); $("c-c").value = C.c;
+  camara.lejosMeta = k === 4 ? 4.3 : 3.7; cArma();
+}
+$("c-3").onclick = () => cBits(3); $("c-4").onclick = () => cBits(4);
+$("c-c").oninput = e => { C.c = +e.target.value; cArma(); };
+
+/* ===================================================================== vista 4: los bits */
+const B = { ronda: 4, cuentas: {}, de: new Float32Array(256), a: new Float32Array(256) };
+function bCuenta(r) {                                     // cuenta[j*16+i]: al voltear el bit j de entrada, cuántas veces cambia el bit i de salida
+  if (B.cuentas[r]) return B.cuentas[r];
+  const t = RONDAS[r - 1], cuenta = new Uint32Array(256);
+  for (let j = 0; j < 16; j++) for (let h = 0; h < N; h++) { let d = t[h] ^ t[h ^ (1 << j)], i = 0; while (d) { if (d & 1) cuenta[j * 16 + i]++; d >>= 1; i++; } }
+  return (B.cuentas[r] = cuenta);
+}
+/* Cada barra es una caja de 8 esquinas (0 a 3 arriba, 4 a 7 abajo) y 6 caras; el último número es qué tan iluminada va la cara. */
+const CARAS = [[0, 1, 2, 0, 2, 3, 1], [4, 6, 5, 4, 7, 6, 0.4], [0, 4, 5, 0, 5, 1, 0.62], [3, 2, 6, 3, 6, 7, 0.62], [1, 5, 6, 1, 6, 2, 0.8], [0, 3, 7, 0, 7, 4, 0.8]];
+const PASO = 0.118, ALTO = 0.9, PISO = -0.45;             // separación entre barras, altura de «siempre» y nivel del suelo
+function bArma(desdeCero, ya) {
+  const cuenta = bCuenta(B.ronda), t = barras.t, directo = ya || QUIETO;
+  const de = new Float32Array(256 * 108), a = new Float32Array(256 * 108), color = new Float32Array(256 * 108);
+  let v = 0;
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+    const n = j * 16 + i, f = cuenta[n] / N;
+    const ahora = desdeCero ? 0 : B.de[n] + (B.a[n] - B.de[n]) * t;   // la altura que se ve en este instante
+    B.de[n] = ahora; B.a[n] = f;
+    const x = (j - 7.5) * PASO, z = (i - 7.5) * PASO, m = PASO * 0.36;
+    const tono = f === 0 ? [0.16, 0.19, 0.42] : tres(f);
+    const ocho = h => { const y = PISO + Math.max(0.004, h * ALTO); return [[x - m, y, z - m], [x + m, y, z - m], [x + m, y, z + m], [x - m, y, z + m], [x - m, PISO, z - m], [x + m, PISO, z - m], [x + m, PISO, z + m], [x - m, PISO, z + m]]; };
+    const pd = ocho(ahora), pa = ocho(f);
+    for (const cara of CARAS) for (let s = 0; s < 6; s++) {
+      const q = cara[s]; de.set(pd[q], v); a.set(pa[q], v);
+      color[v] = tono[0] * cara[6]; color[v + 1] = tono[1] * cara[6]; color[v + 2] = tono[2] * cara[6]; v += 3;
+    }
+  }
+  subir(barras.de, de); subir(barras.a, a); subir(barras.color, color); barras.n = 256 * 36;
+  barras.t = directo ? 1 : 0; barras.reloj = directo ? 1 : 0;
+  let suma = 0, ceros = 0, siempre = 0, min = N, max = 0;
+  for (const c of cuenta) { suma += c; if (c === 0) ceros++; if (c === N) siempre++; if (c < min) min = c; if (c > max) max = c; }
+  const pc = x => (100 * x).toFixed(1).replace(".", ",") + " %";
+  ponCifras([["Promedio de las 256 casillas", pc(suma / (256 * N))], ["Casillas que nunca cambian", nf(ceros)], ["Casillas que cambian siempre", nf(siempre)], ["La más baja y la más alta", `${pc(min / N)} y ${pc(max / N)}`]]);
+  document.querySelectorAll("#mandos-bits [data-ronda]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.ronda === B.ronda));
+}
+function bEntra(ya) {
+  const lado = 8 * PASO, y = PISO + 0.5 * ALTO, tramos = [], gris = mezcla(BORDE, TINTA, 0.25);
+  for (let n = 0; n <= 16; n += 4) { const p = (n - 8) * PASO; tramos.push([[p, y, -lado], [p, y, lado], gris], [[-lado, y, p], [lado, y, p], gris]); }
+  /* Un asta marca la esquina donde están el bit 0 de entrada y el bit 0 de salida; los nombres de los ejes van en la orilla de enfrente. */
+  const asta = [-lado - 0.05, PISO + ALTO + 0.1, -lado - 0.05], esquinas = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) esquinas.push([a * lado, y, b * lado]);
+  tramos.push([[asta[0], PISO, asta[2]], asta, TINTA]);
+  ponHilos(tramos, 0.5);
+  ponRotulos([{ texto: "bit 0 de entrada y de salida", p: asta, dx: 6, dy: -14 },
+    { texto: "bits de entrada", p: borde([[0, PISO, lado + 0.14], [0, PISO, -lado - 0.14]], q => q[1]), suave: true, dx: -52, dy: 8 },
+    { texto: "bits de salida", p: borde([[lado + 0.14, PISO, 0], [-lado - 0.14, PISO, 0]], q => q[1]), suave: true, dx: -48, dy: 8 },
+    { texto: "la mitad", p: borde(esquinas, q => q[0]), dx: 8, dy: -4 }]);
+  bArma(true, ya);
+}
+document.querySelectorAll("#mandos-bits [data-ronda]").forEach(b => { b.onclick = () => { B.ronda = +b.dataset.ronda; bArma(false); }; });
+
+/* ===================================================================== cambiar de vista */
+const VISTAS = ["universo", "ruedas", "cubo", "bits"];
+const LEJOS = { universo: 3.5, ruedas: 4.1, cubo: 3.7, bits: 4.4 };
+let vista = "";
+function muestra(v, ya) {                                 // `ya`: sin animación (así la página abre completa desde el primer instante)
+  if (!VISTAS.includes(v) || v === vista) return;
+  vista = v;
+  for (const n of VISTAS) { $("mandos-" + n).hidden = n !== v; $("explica-" + n).hidden = n !== v; }
+  document.querySelectorAll(".vistas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.vista === v));
+  camara.lejosMeta = LEJOS[v]; camara.zoom = 1; nubeCreceMeta = 0; barras.n = 0;
+  ponRotulos([]); ponHilos([], 1); for (const m of [luces, chispas, trazos]) ponPuntos(m, [], [], 0.02);
+  if (v === "universo") uEntra(ya); else if (v === "ruedas") rEntra(ya); else if (v === "cubo") cBits(C.k); else bEntra(ya);
+  if (ya) { camara.lejos = camara.lejosMeta; nubeCrece = nubeCreceMeta; }
+  try { if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v); } catch (e) { /* sin historial no pasa nada */ }
+}
+document.querySelectorAll(".vistas button").forEach(b => { b.onclick = () => muestra(b.dataset.vista); });
+window.addEventListener("hashchange", () => muestra(location.hash.slice(1)));
+
+/* ===================================================================== girar y acercar */
+let agarre = null, tocado = 0;
+lienzo.addEventListener("pointerdown", e => { agarre = { x: e.clientX, y: e.clientY, tipo: e.pointerType }; try { lienzo.setPointerCapture(e.pointerId); } catch (x) { /* no pasa nada */ } tocado = performance.now(); });
+lienzo.addEventListener("pointermove", e => {
+  if (!agarre) return;
+  camara.giro += (e.clientX - agarre.x) * 0.008;
+  if (agarre.tipo === "mouse") camara.alza = Math.max(-1.3, Math.min(1.3, camara.alza + (e.clientY - agarre.y) * 0.008));   // con el dedo, arriba y abajo mueven la página
+  agarre.x = e.clientX; agarre.y = e.clientY; tocado = performance.now();
+});
+const suelta = () => { agarre = null; };
+lienzo.addEventListener("pointerup", suelta); lienzo.addEventListener("pointercancel", suelta);
+function acerca(f) { camara.zoom = Math.max(0.4, Math.min(1.8, camara.zoom * f)); tocado = performance.now(); }
+$("z-mas").onclick = () => acerca(0.82); $("z-menos").onclick = () => acerca(1.22);
+lienzo.tabIndex = 0;
+lienzo.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") camara.giro -= 0.12; else if (e.key === "ArrowRight") camara.giro += 0.12;
+  else if (e.key === "ArrowUp") camara.alza = Math.min(1.3, camara.alza + 0.1); else if (e.key === "ArrowDown") camara.alza = Math.max(-1.3, camara.alza - 0.1);
+  else if (e.key === "+") acerca(0.82); else if (e.key === "-") acerca(1.22); else return;
+  e.preventDefault(); tocado = performance.now();
+});
+
+/* ===================================================================== el cuadro de cada instante */
+let antes = performance.now(), cuadros = 0;
+const suave = t => t * t * (3 - 2 * t);
+function cuadro(ahora) {
+  const dt = Math.min(0.05, Math.max(0, (ahora - antes) / 1000)); antes = ahora; cuadros++;
+  if (!document.hidden) {
+    if (!QUIETO && !agarre && ahora - tocado > 2500) camara.giro += dt * 0.11;
+    camara.lejos += (camara.lejosMeta - camara.lejos) * Math.min(1, dt * 4);
+    camara.zoomVisto += (camara.zoom - camara.zoomVisto) * Math.min(1, dt * 8);
+    nubeCrece += (nubeCreceMeta - nubeCrece) * Math.min(1, dt * 5);
+    for (const m of [nube, barras]) if (m.reloj < 1) { m.reloj = Math.min(1, m.reloj + dt / 1.6); m.t = suave(m.reloj); }
+    if (vista === "universo" && U.sola && nube.reloj >= 1) { U.espera += dt; if (U.espera > (QUIETO ? 2 : 0.8)) { U.espera = 0; uAplica(U.tabla, 1); } }
+    if (vista === "ruedas" && R.corre) { R.resto += dt * ritmo(); const n = Math.floor(R.resto); if (n) { R.resto -= n; R.paso += n; rViajeros(); rCifras(); } }
+    if (vista === "cubo" && !QUIETO) { C.fase = (C.fase + dt * 0.5) % 1.35; cChispas(); }
+    if (gl) {
+      const aspecto = camara.ancho / camara.alto, angosto = aspecto < 1.15 ? 1.25 : 1;
+      camara.m = por(por(perspectiva(FOV, aspecto, 0.1, 40), lejosZ(camara.lejos * angosto * camara.zoomVisto)), por(giroX(camara.alza), giroY(camara.giro)));
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(loc.uCamara, false, camara.m); gl.uniform1f(loc.uPx, lienzo.height / (2 * Math.tan(FOV / 2)));
+      pintar(barras); if (nubeCrece > 0.02) pintar(nube, nubeCrece); pintar(hilos); pintar(trazos); pintar(luces); pintar(chispas);
+      mueveRotulos();
+    }
+  }
+  requestAnimationFrame(cuadro);
+}
+
+/* ===================================================================== la página se revisa sola
+   Los valores esperados salen de formula.py (el programa original), calculados aparte con referencia.py. */
+(function revisa() {
+  const huellaDe = t => { let s = 0; for (let h = 0; h < N; h++) s = (s + (h + 1) * t[h]) % 4294967296; return s; };
+  const sumaDe = r => { let s = 0; for (const c of bCuenta(r)) s += c; return s; };
+  const largosDe = t => ruedas(t).map(r => r.length).join(",");
+  const pruebas = [
+    ["El Toroide manda la palabra 4242 a la 38260", TOROIDE[4242] === 38260 && TOROIDE[0] === 42803],
+    ["Las 10 ruedas miden lo esperado", RUEDAS.map(r => r.length).join(",") === "61711,3242,272,261,22,22,3,1,1,1"],
+    ["Ninguna salida se repite", new Set(TOROIDE).size === N && new Set(UN_PASO).size === N],
+    ["La tabla completa del Toroide coincide", huellaDe(TOROIDE) === 1110219183],
+    ["La tabla de la fórmula sola coincide", huellaDe(UN_PASO) === 2147467264 && UN_PASO[4242] === 14846],
+    ["La ciudad de barras coincide en sus 4 rondas", sumaDe(1) === 3822936 && sumaDe(2) === 5267832 && sumaDe(3) === 7723044 && sumaDe(4) === 8354376],
+    ["El cubo y el hipercubo dan las ruedas esperadas", largosDe(tablaCorta(3, 1)) === "7,1" && largosDe(tablaCorta(3, 0)) === "4,2,1,1" && largosDe(tablaCorta(4, 3)) === "6,6,3,1" && largosDe(tablaCorta(4, 5)) === "15,1"],
+  ];
+  const bien = pruebas.filter(p => p[1]).length, todo = bien === pruebas.length;
+  const cajaRev = $("revision"); cajaRev.textContent = "";
+  const titulo = document.createElement("p"), b = document.createElement("b");
+  b.textContent = todo ? `La página se revisó sola y todo coincide: ${bien} de ${pruebas.length} comprobaciones.` : `Algo no coincide: ${bien} de ${pruebas.length} comprobaciones. No confíes en la figura.`;
+  titulo.appendChild(b); titulo.append(" Los valores esperados salen de la fórmula original, calculados aparte.");
+  const lista = document.createElement("ul"); lista.className = "pruebas";
+  for (const [texto, ok] of pruebas) { const li = document.createElement("li"); li.textContent = `${texto}: ${ok ? "sí" : "NO"}`; lista.appendChild(li); }
+  cajaRev.append(titulo, lista);
+  /* Para quien quiera revisar la página desde la consola del navegador. */
+  window.__universo = { pruebas, bien, fijos: FIJOS, todas: TODAS.toString(), vista: () => vista, gl: !!gl,
+    estado: () => ({ cuadros, vuelo: nube.t, barras: barras.t, oculta: document.hidden, giro: camara.giro }),
+    mira: (giro, alza) => { camara.giro = giro; camara.alza = alza; tocado = performance.now() + 6e5; },                 // fija el ángulo de la cámara
+    salta: t => { const f = t == null ? 1 : t; nube.reloj = 2; nube.t = f; barras.reloj = 2; barras.t = f; nubeCrece = nubeCreceMeta; camara.lejos = camara.lejosMeta; camara.zoomVisto = camara.zoom; } };   // lleva las animaciones a un instante
+})();
+
+medir();
+if (window.ResizeObserver) new ResizeObserver(medir).observe(caja); else window.addEventListener("resize", medir);
+muestra(VISTAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "universo", true);
+cuadro(performance.now());                                // el primer cuadro se dibuja de inmediato; los demás se piden solos
+})();
+</script>

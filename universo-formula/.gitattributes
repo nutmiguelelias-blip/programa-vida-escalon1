@@ -1,0 +1,3 @@
+# Git no debe convertir finales de linea en esta carpeta:
+# la pagina y sus numeros de referencia deben quedar byte a byte.
+* -text
