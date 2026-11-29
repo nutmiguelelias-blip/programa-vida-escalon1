@@ -1,6 +1,7 @@
 # Veredicto — ¿Se puede mejorar una pantalla con un «driver» mejor?
 
 **Fecha de cierre:** 2026-11-28
+**Actualización del 2026-11-29:** la ficha del panel, que primero se publicó como extracto, ahora va completa (sección 3). Ningún resultado cambió.
 **Orquestador y auditor:** Claude (Anthropic, sesiones de Claude Code) · **Solicitante:** Miguel Elías Flores (Instituto ODM)
 **Hipótesis positiva:** Claude Mythos 5.2 · **Sorpresa, a ciegas:** Gemini 4 Neon XHigh (Antigravity) · **Juez y constructor:** GPT-6 Astra en modo ultra (Codex)
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (postura sellada con SHA-256 antes de medir, una caja que trabaja a ciegas, un juez que recalcula y una auditoría que vuelve a calcular).
@@ -84,13 +85,13 @@ Límites que se fijaron antes de empezar: todo corre como un programa normal, si
 - **Lo que recibió cada caja no cambió.** Al terminar, los archivos de entrada conservaban su huella: 10 de 10 en la positiva, 10 de 10 en la sorpresa y 36 de 36 en el juez. Las tres recibieron el mismo material.
 - **La postura que juzgó el juez es la sellada.** El archivo que recibió es idéntico, byte por byte, al que se selló.
 - **Los sobres no están en el repo** (pesan 21,7 MB entre los tres). Sus huellas están en [`HUELLAS-sobres.txt`](HUELLAS-sobres.txt), con lo que el orquestador leyó de cada caja antes de sellarla.
-- **Una diferencia hecha a propósito.** La ficha del panel se publica como **extracto**: la ficha completa describe la laptop personal del autor con más detalle del que usa el modelo (modelo exacto, versiones de los controladores de video, una clave del Registro y el estado de la batería en ese instante). Se conserva todo lo que describe al panel y todo lo que leen los programas. Por eso, en esta copia, 34 de los 36 archivos que recibió el juez tienen la huella de su sello: falta un `.exe` que no se publica y la ficha es distinta. La huella de la ficha completa, `64a96462141054786efb47f06ad44bbfd16ae67e7f376a94f99d13ac3ea77e54`, sigue en los sellos.
+- **La ficha del panel va completa desde el 29/11/2026.** En la primera publicación (28/11/2026) fue un extracto: se le habían quitado el modelo exacto de la laptop, las versiones de los controladores de video, una clave del Registro con dos valores y el estado de la batería en ese instante, porque describen el equipo personal del autor. Después el autor decidió publicarla entera. Ahora [`ficha-panel.json`](pantalla/juez/material/ficha-panel.json) es el mismo archivo que recibieron las tres cajas, y su huella, `64a96462141054786efb47f06ad44bbfd16ae67e7f376a94f99d13ac3ea77e54`, es la de los sellos. Con eso, en esta copia 35 de los 36 archivos que recibió el juez tienen la huella de su sello; el único que falta es un `.exe` que no se publica. Ningún resultado de la apuesta cambió.
 
 ---
 
 ## 4. La entrada común: de dónde sale cada número
 
-**El panel.** `LEÍDO` Lo que reporta la laptop, leído sin cambiar nada: un panel `CMN1541` (Chi Mei Innolux) fabricado en 2021, de 1366×768, con 60 Hz y un segundo modo de 40 Hz, y **6 bits por color** (64 tonos por canal; los demás se fingen con tramado). El brillo de Windows estaba al 90 % y la batería llena daba 25,1 Wh. La laptop estaba enchufada, así que **no hay ninguna medida de su consumo real**. La «credencial» que el panel le entrega a la computadora (el EDID) no dice si admite auto-refresco.
+**El panel.** `LEÍDO` Lo que reporta la laptop, leído sin cambiar nada: un panel `CMN1541` (Chi Mei Innolux) fabricado en 2021, de 1366×768, con 60 Hz y un segundo modo de 40 Hz, y **6 bits por color** (64 tonos por canal; los demás se fingen con tramado). El brillo de Windows estaba al 90 % y la batería llena daba 25,1 Wh. La laptop estaba enchufada, así que **no hay ninguna medida de su consumo real**. La «credencial» que el panel le entrega a la computadora (el EDID) no dice si admite auto-refresco. La ficha trae además un aviso del orquestador: el modelo de laptop que declaró el autor se vendía con paneles de 1920×1080, y el panel leído es de 1366×768 y de 2021, así que la pantalla pudo haber sido reemplazada. Es una interpretación, no un dato leído. El modelo de energía usa el panel que reportó la laptop al leerla.
 
 **Las constantes.** Cada una dice de dónde sale ([`constantes.json`](pantalla/juez/material/constantes.json)):
 
