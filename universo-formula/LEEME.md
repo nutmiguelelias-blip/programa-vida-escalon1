@@ -62,6 +62,6 @@ Para revisarla desde la consola del navegador: `__universo.pruebas` (las comprob
 
 ## Créditos
 
-Fórmula F₂c₊₁,c y Toroide C-4: Programa V.I.D.A.
-Idea de verla en 3D, con vectores y geometría: Miguel Elías Flores.
-Página, programas y cuentas: Claude, 28 de noviembre de 2026.
+- Fórmula F₂c₊₁,c y Toroide C-4: Programa V.I.D.A.
+- Idea de verla en 3D, con vectores y geometría: Miguel Elías Flores.
+- Página, programas y cuentas: Claude, 28 de noviembre de 2026.

@@ -506,9 +506,10 @@ $("r-ritmo").oninput = rRitmo;
 $("r-correr").onclick = e => { R.corre = !R.corre; e.currentTarget.setAttribute("aria-pressed", R.corre); e.currentTarget.textContent = R.corre ? "Detener" : "Echar a andar"; };
 $("r-paso").onclick = () => { R.paso++; rViajeros(); rCifras(); };
 $("r-inicio").onclick = () => { R.paso = 0; rViajeros(); rCifras(); };
+const apagaFlor = h => ruedaDe[h] > 1;                   // las palabras que no están en las dos ruedas de la flor
 $("r-flor").onclick = e => {
   R.flor = !R.flor; e.currentTarget.setAttribute("aria-pressed", R.flor);
-  pintaNube(R.flor ? h => ruedaDe[h] > 1 : null); rViajeros();
+  pintaNube(R.flor ? apagaFlor : null); rViajeros();
 };
 
 /* ===================================================================== vista 3: el cubo */
@@ -628,6 +629,7 @@ function muestra(v, ya) {                                 // `ya`: sin animació
   for (const n of VISTAS) { $("mandos-" + n).hidden = n !== v; $("explica-" + n).hidden = n !== v; }
   document.querySelectorAll(".vistas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.vista === v));
   camara.lejosMeta = LEJOS[v]; camara.zoom = 1; nubeCreceMeta = 0; barras.n = 0;
+  pintaNube(v === "ruedas" && R.flor ? apagaFlor : null);   // el resaltado de la flor solo vale en la vista de las ruedas
   ponRotulos([]); ponHilos([], 1); for (const m of [luces, chispas, trazos]) ponPuntos(m, [], [], 0.02);
   if (v === "universo") uEntra(ya); else if (v === "ruedas") rEntra(ya); else if (v === "cubo") cBits(C.k); else bEntra(ya);
   if (ya) { camara.lejos = camara.lejosMeta; nubeCrece = nubeCreceMeta; }
