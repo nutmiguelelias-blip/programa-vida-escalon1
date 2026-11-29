@@ -1,0 +1,30 @@
+{
+  "que_es": "Punto de partida comun. Cada constante dice de donde sale. Se pueden cuestionar: si cambias una, di cual, por que y cuanto mueve el resultado.",
+  "fuentes_posibles": {
+    "leido": "leido del equipo en solo lectura (ficha-panel.json)",
+    "familia": "hoja de datos de un panel hermano (Innolux N156BGE-L41, 15.6 pulgadas, 1366x768), tomada de un resumen de busqueda; NO es la pieza exacta (CMN1541), cuya hoja no se encontro",
+    "suposicion": "valor tipico de bibliografia general, sin medir y sin hoja de datos de esta pieza"
+  },
+  "constantes": [
+    {"nombre": "ancho_px", "valor": 1366, "unidad": "pixeles", "fuente": "leido"},
+    {"nombre": "alto_px", "valor": 768, "unidad": "pixeles", "fuente": "leido"},
+    {"nombre": "hz_normal", "valor": 60, "unidad": "Hz", "fuente": "leido"},
+    {"nombre": "hz_bajo", "valor": 40, "unidad": "Hz", "fuente": "leido", "nota": "unico otro modo que declara el EDID; no hay rango continuo declarado"},
+    {"nombre": "bits_por_color_panel", "valor": 6, "unidad": "bits", "fuente": "leido"},
+    {"nombre": "gamma", "valor": 2.2, "unidad": "", "fuente": "leido"},
+    {"nombre": "brillo_actual", "valor": 0.90, "unidad": "fraccion", "fuente": "leido", "nota": "Windows marca 90 de 100; que 90 % en Windows sea 90 % de luz es suposicion"},
+    {"nombre": "P_luz_max", "valor": 2.91, "unidad": "W", "fuente": "familia", "nota": "luz de fondo al 100 %, valor maximo de la hoja"},
+    {"nombre": "P_logica_max", "valor": 1.188, "unidad": "W", "fuente": "familia", "nota": "logica del panel (controlador de tiempos y excitadores) a 60 Hz, valor maximo de la hoja"},
+    {"nombre": "V_logica", "valor": 3.3, "unidad": "V", "fuente": "suposicion", "nota": "alimentacion tipica de la logica en paneles eDP de laptop"},
+    {"nombre": "fraccion_dinamica_logica", "valor": 0.5, "unidad": "fraccion", "fuente": "suposicion", "nota": "parte de la logica que escala con la frecuencia segun P = C*V^2*f; el resto es fija"},
+    {"nombre": "P_enlace_activo", "valor": 0.30, "unidad": "W", "fuente": "suposicion", "nota": "emisor eDP de la grafica + receptor en el panel mientras se envian cuadros"},
+    {"nombre": "P_enlace_reposo", "valor": 0.03, "unidad": "W", "fuente": "suposicion", "nota": "enlace dormido si el panel se auto-refresca (PSR)"},
+    {"nombre": "panel_admite_PSR", "valor": null, "unidad": "", "fuente": "desconocido", "nota": "el EDID no lo dice; haria falta leer el DPCD del panel o su hoja de datos"},
+    {"nombre": "contraste", "valor": 500, "unidad": "a 1", "fuente": "suposicion", "nota": "tipico de paneles TN de esta familia; fija cuanta luz se cuela en negro"},
+    {"nombre": "luminancia_blanco_max", "valor": 220, "unidad": "cd/m2", "fuente": "suposicion"},
+    {"nombre": "luz_lineal_con_potencia", "valor": true, "unidad": "", "fuente": "suposicion", "nota": "se supone que la luz emitida es proporcional a la potencia de la luz de fondo"},
+    {"nombre": "P_laptop_uso_ligero", "valor": 15.0, "unidad": "W", "fuente": "suposicion", "nota": "consumo de toda la laptop en uso ligero; no se midio (estaba enchufada)"},
+    {"nombre": "bateria_carga_completa", "valor": 25.076, "unidad": "Wh", "fuente": "leido"},
+    {"nombre": "P_nucleo_ocupado", "valor": 10.0, "unidad": "W", "fuente": "suposicion", "nota": "costo de tener un nucleo del procesador ocupado al 100 %; sirve para estimar el costo de calcular el algoritmo por software"}
+  ]
+}

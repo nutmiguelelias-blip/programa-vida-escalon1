@@ -1,0 +1,16 @@
+{
+  "esquema_exacto": true,
+  "informes_energia_calidad_verificados": [
+    "herramienta-sin-psr.json",
+    "herramienta-con-psr.json",
+    "herramienta-contraste-0.5.json",
+    "herramienta-contraste-2.json"
+  ],
+  "ningun_cuadro_perdido": true,
+  "calidad_limite_cumplido": true,
+  "modo_simulado_sin_sensores": true,
+  "portabilidad_y_opciones": true,
+  "archivos_protegidos_intactos": 36,
+  "tres_sellos_intactos": true,
+  "segundos": 15.724084500019671
+}

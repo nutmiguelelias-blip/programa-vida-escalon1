@@ -1,0 +1,74 @@
+SIMULACIÓN: no se lee ni se modifica el equipo.
+MEDIDO = grabación sintética. MODELO = energía, calidad L* y cronología calculadas.
+SUPOSICIÓN = potencias de familia, brillo lineal, hardware de histograma/LUT, 0.05 ms de CPU por actualización y cambio de modo ideal.
+SUPOSICIÓN PSR: False (soporte del panel desconocido; apagado por defecto).
+La calidad usa redondeo nativo de 6 bits en N y H; no demuestra el FRC ni color real del panel.
+
+ESCENARIO: texto
+MODELO                         Normal          Hipotético
+Energía en 10 s (J)             41.070000      39.139600
+Potencia media (W)               4.107000       3.913960
+mWh por minuto                 68.450000      65.232667
+  luz          (W)           2.619000       2.619000
+  logica       (W)           1.188000       0.993960
+  enlace       (W)           0.300000       0.300000
+  computo      (W)           0.000000       0.001000
+Hz medios                         60.000         40.400
+Cuadros enviados                     600            404
+MODELO: ahorro 0.193040 W (4.700 %).
+MEDIDO sobre imágenes sintéticas, convertido por MODELO L*: error medio 0.000051; p99 en [0.0, 0.001]; máximo 98.193400; píxeles con error >2: 0.000051 %.
+Peor instante: 0.003432 % de píxeles >2.
+MEDIDO en entrada: 20 cuadros distintos consecutivos, 0.000111 % de píxeles cambian por par.
+MODELO temporal: 20 mostrados, 0 perdidos; retraso adicional máximo 16.666667 ms.
+
+ESCENARIO: desplazamiento
+MODELO                         Normal          Hipotético
+Energía en 10 s (J)             41.070000      41.070000
+Potencia media (W)               4.107000       4.107000
+mWh por minuto                 68.450000      68.450000
+  luz          (W)           2.619000       2.619000
+  logica       (W)           1.188000       1.188000
+  enlace       (W)           0.300000       0.300000
+  computo      (W)           0.000000       0.000000
+Hz medios                         60.000         60.000
+Cuadros enviados                     600            600
+MODELO: ahorro 0.000000 W (0.000 %).
+MEDIDO sobre imágenes sintéticas, convertido por MODELO L*: error medio 0.000000; p99 en [0.0, 0.0]; máximo 0.000000; píxeles con error >2: 0.000000 %.
+Peor instante: 0.000000 % de píxeles >2.
+MEDIDO en entrada: 236 cuadros distintos consecutivos, 5.568543 % de píxeles cambian por par.
+MODELO temporal: 236 mostrados, 0 perdidos; retraso adicional máximo 0.000000 ms.
+
+ESCENARIO: video
+MODELO                         Normal          Hipotético
+Energía en 10 s (J)             41.070000      32.790307
+Potencia media (W)               4.107000       3.279031
+mWh por minuto                 68.450000      54.650512
+  luz          (W)           2.619000       1.765731
+  logica       (W)           1.188000       1.188000
+  enlace       (W)           0.300000       0.300000
+  computo      (W)           0.000000       0.025300
+Hz medios                         60.000         60.000
+Cuadros enviados                     600            600
+MODELO: ahorro 0.827969 W (20.160 %).
+MEDIDO sobre imágenes sintéticas, convertido por MODELO L*: error medio 0.249742; p99 en [0.781, 0.782]; máximo 38.546350; píxeles con error >2: 0.166513 %.
+Peor instante: 0.760565 % de píxeles >2.
+MEDIDO en entrada: 240 cuadros distintos consecutivos, 28.109216 % de píxeles cambian por par.
+MODELO temporal: 240 mostrados, 0 perdidos; retraso adicional máximo 0.000000 ms.
+
+ESCENARIO: juego
+MODELO                         Normal          Hipotético
+Energía en 10 s (J)             41.070000      30.365823
+Potencia media (W)               4.107000       3.036582
+mWh por minuto                 68.450000      50.609705
+  luz          (W)           2.619000       1.518582
+  logica       (W)           1.188000       1.188000
+  enlace       (W)           0.300000       0.300000
+  computo      (W)           0.000000       0.030000
+Hz medios                         60.000         60.000
+Cuadros enviados                     600            600
+MODELO: ahorro 1.070418 W (26.063 %).
+MEDIDO sobre imágenes sintéticas, convertido por MODELO L*: error medio 0.331481; p99 en [0.614, 0.615]; máximo 42.924579; píxeles con error >2: 0.406237 %.
+Peor instante: 0.687168 % de píxeles >2.
+MEDIDO en entrada: 590 cuadros distintos consecutivos, 80.363945 % de píxeles cambian por par.
+MODELO temporal: 590 mostrados, 0 perdidos; retraso adicional máximo 0.000000 ms.
+MODELO: promedio de escenarios con igual duración = 12.731 %.

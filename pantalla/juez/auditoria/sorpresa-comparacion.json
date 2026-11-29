@@ -1,0 +1,1235 @@
+[
+  {
+    "ruta": "/caja",
+    "declarado": "SORPRESA",
+    "recalculado": "SORPRESA",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/comando",
+    "declarado": "python simulador/candidatos.py --solo S1",
+    "recalculado": "python simulador/candidatos.py --solo S1",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/comprobacion_real",
+    "declarado": "Medir potencia del paquete CPU (Intel RAPL / HWiNFO) y consumo total de bateria o enchufe (vatimetro DC/AC) comparando un filtro por pixel en CPU frente a la LUT de hardware / DPST de Intel UHD 630.",
+    "recalculado": "Medir potencia del paquete CPU (Intel RAPL / HWiNFO) y consumo total de bateria o enchufe (vatimetro DC/AC) comparando un filtro por pixel en CPU frente a la LUT de hardware / DPST de Intel UHD 630.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/efecto",
+    "declarado": "Un remapeo LUT por pixel en nucleo C (lut[c]) consume 7.938 W (13.23 ms/cuadro); el pipeline completo en software satura 1 nucleo (10.0 W, +143% sobre el panel); incluso un memcpy C puro cuesta 0.618 W (1.03 ms), superando el techo DRRS+PSR (0.468 W, umbral 0.78 ms/cuadro). Con control submuestreado 16x16 + LUT en hardware baja a 0.0412 W.",
+    "recalculado": "Un remapeo LUT por pixel en nucleo C (lut[c]) consume 8.363 W (13.94 ms/cuadro); el pipeline completo en software satura 1 nucleo (10.0 W, +143% sobre el panel); incluso un memcpy C puro cuesta 0.654 W (1.09 ms), superando el techo DRRS+PSR (0.468 W, umbral 0.78 ms/cuadro). Con control submuestreado 16x16 + LUT en hardware baja a 0.0501 W.",
+    "diferencia": "",
+    "coincide": false,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/efecto_W",
+    "declarado": 7.938,
+    "recalculado": 8.363,
+    "diferencia": 0.4249999999999998,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/enunciado",
+    "declarado": "El impuesto de computo (P_computo con P_nucleo_ocupado = 10 W) anula e invierte el ahorro del driver si el procesamiento por pixel corre en CPU en lugar de hardware de pantalla.",
+    "recalculado": "El impuesto de computo (P_computo con P_nucleo_ocupado = 10 W) anula e invierte el ahorro del driver si el procesamiento por pixel corre en CPU en lugar de hardware de pantalla.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/id",
+    "declarado": "S1",
+    "recalculado": "S1",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/0/tipo",
+    "declarado": "MODELO",
+    "recalculado": "MODELO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/comando",
+    "declarado": "python simulador/candidatos.py --solo S2",
+    "recalculado": "python simulador/candidatos.py --solo S2",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/comprobacion_real",
+    "declarado": "Reproducir escenas oscuras con y sin HUD brillante mientras se mide el ciclo PWM del LED de fondo con osciloscopio/derivacion INA219 y la luminancia real con fotometro/colorimetro (p. ej. CS-200 o i1Display Pro).",
+    "recalculado": "Reproducir escenas oscuras con y sin HUD brillante mientras se mide el ciclo PWM del LED de fondo con osciloscopio/derivacion INA219 y la luminancia real con fotometro/colorimetro (p. ej. CS-200 o i1Display Pro).",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/efecto",
+    "declarado": "En juego pasar de p100 (0.000 W ahorrados) a p99 desbloquea 1.2923 W (49.3% de la luz de fondo) con solo 0.41% de pixeles > 2 L*; en video p100->p99 salta de 0.3181 W a 0.9769 W (+0.6588 W); en texto y desplazamiento el ahorro CABL es 0.000 W incluso en p98.",
+    "recalculado": "En juego pasar de p100 (0.000 W ahorrados) a p99 desbloquea 1.2923 W (49.3% de la luz de fondo) con solo 0.41% de pixeles > 2 L*; en video p100->p99 salta de 0.3181 W a 0.9769 W (+0.6588 W); en texto y desplazamiento el ahorro CABL es 0.000 W incluso en p98.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/efecto_W",
+    "declarado": 1.2923,
+    "recalculado": 1.2923,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/enunciado",
+    "declarado": "La trampa del pixel pico: un 0.65% de pixeles brillantes del HUD en juego (y el destello en video) paraliza la atenuacion de luz de fondo si se exige cero recorte (p100), mientras el 84-89% blanco la bloquea en texto/desplazamiento.",
+    "recalculado": "La trampa del pixel pico: un 0.65% de pixeles brillantes del HUD en juego (y el destello en video) paraliza la atenuacion de luz de fondo si se exige cero recorte (p100), mientras el 84-89% blanco la bloquea en texto/desplazamiento.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/id",
+    "declarado": "S2",
+    "recalculado": "S2",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/1/tipo",
+    "declarado": "MEDIDO",
+    "recalculado": "MEDIDO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/comando",
+    "declarado": "python simulador/candidatos.py --solo S3",
+    "recalculado": "python simulador/candidatos.py --solo S3",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/comprobacion_real",
+    "declarado": "Barrer el control de brillo de Windows (0% a 100% en pasos de 10%) midiendo simultaneamente luminancia (colorimetro) y potencia real del carril de retroiluminacion + descarga de bateria en DC (vatimetro o pinza amperimetrica DC).",
+    "recalculado": "Barrer el control de brillo de Windows (0% a 100% en pasos de 10%) midiendo simultaneamente luminancia (colorimetro) y potencia real del carril de retroiluminacion + descarga de bateria en DC (vatimetro o pinza amperimetrica DC).",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/efecto",
+    "declarado": "Bajar brillo 90%->50% ahorra 1.164 W en los 4 escenarios (+8.44 min de bateria) frente a +1.34 min de DRRS o +3.23 min de DRRS+PSR ideal; si 90% en Windows sigue curva gamma 2.2 en vez de lineal, P_luz base cambia en 0.311 W.",
+    "recalculado": "Bajar brillo 90%->50% ahorra 1.164 W en los 4 escenarios (+8.44 min de bateria) frente a +1.34 min de DRRS o +3.23 min de DRRS+PSR ideal; si 90% en Windows sigue curva gamma 2.2 en vez de lineal, P_luz base cambia en 0.311 W.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/efecto_W",
+    "declarado": 1.164,
+    "recalculado": 1.164,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/enunciado",
+    "declarado": "Bajar el brillo global de Windows (hoy al 90%, ~198 cd/m2) aprovechando la adaptacion perceptual y la posible no linealidad brillo-potencia pesa mas que todas las mejoras algoritmicas juntas en una laptop de 15 W con bateria de 25.08 Wh.",
+    "recalculado": "Bajar el brillo global de Windows (hoy al 90%, ~198 cd/m2) aprovechando la adaptacion perceptual y la posible no linealidad brillo-potencia pesa mas que todas las mejoras algoritmicas juntas en una laptop de 15 W con bateria de 25.08 Wh.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/id",
+    "declarado": "S3",
+    "recalculado": "S3",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/2/tipo",
+    "declarado": "SUPOSICION",
+    "recalculado": "SUPOSICION",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/comando",
+    "declarado": "python simulador/candidatos.py --solo S4",
+    "recalculado": "python simulador/candidatos.py --solo S4",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/comprobacion_real",
+    "declarado": "Medir espectro y coordenadas xy de R, G, B y blanco con espectrofotometro (i1Pro/CS-2000) y medir corriente del carril 3.3 V de logica con derivacion/osciloscopio mostrando blanco uniforme frente a tablero de ajedrez 1x1.",
+    "recalculado": "Medir espectro y coordenadas xy de R, G, B y blanco con espectrofotometro (i1Pro/CS-2000) y medir corriente del carril 3.3 V de logica con derivacion/osciloscopio mostrando blanco uniforme frente a tablero de ajedrez 1x1.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/efecto",
+    "declarado": "Error colorimetrico propio del modelo base frente al EDID real: 47.04% de pixeles > 2 L* en juego (media 1.96 L*) y 14.85 L* max en desplazamiento; usar valores maximos de hoja de familia en vez de tipicos desplaza la linea base ~0.630 W.",
+    "recalculado": "Error colorimetrico propio del modelo base frente al EDID real: 47.04% de pixeles > 2 L* en juego (media 1.96 L*) y 14.85 L* max en desplazamiento; usar valores maximos de hoja de familia en vez de tipicos desplaza la linea base ~0.630 W.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/efecto_W",
+    "declarado": 0.6305,
+    "recalculado": 0.6305,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/enunciado",
+    "declarado": "Las primarias reales del EDID del CMN1541 (66.6% sRGB, azul 2.41x mas pesado en Y) desvian L* > 2 en 47.0% de juego, y los valores maximos de hoja de familia (tablero 1x1) sobrestiman la actividad vertical real (0.1%-1.3%).",
+    "recalculado": "Las primarias reales del EDID del CMN1541 (66.6% sRGB, azul 2.41x mas pesado en Y) desvian L* > 2 en 47.0% de juego, y los valores maximos de hoja de familia (tablero 1x1) sobrestiman la actividad vertical real (0.1%-1.3%).",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/id",
+    "declarado": "S4",
+    "recalculado": "S4",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/3/tipo",
+    "declarado": "MEDIDO",
+    "recalculado": "MEDIDO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/comando",
+    "declarado": "python simulador/candidatos.py --solo S5",
+    "recalculado": "python simulador/candidatos.py --solo S5",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/comprobacion_real",
+    "declarado": "Leer los registros DPCD del enlace eDP (0x00070-0x00074 para PSR/PSR2 y rango de refresco) mediante herramienta de diagnostico Intel/Linux o analizador de canal AUX eDP, y medir potencia del carril 3.3 V al conmutar 60 Hz <-> 40 Hz.",
+    "recalculado": "Leer los registros DPCD del enlace eDP (0x00070-0x00074 para PSR/PSR2 y rango de refresco) mediante herramienta de diagnostico Intel/Linux o analizador de canal AUX eDP, y medir potencia del carril 3.3 V al conmutar 60 Hz <-> 40 Hz.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/efecto",
+    "declarado": "Techo algoritmico total <= 0.468 W (0.198 W de DRRS 60->40 Hz + 0.270 W de PSR si existiera; 0.198 W sin PSR), mientras forzar 40 Hz en juego perderia ~190 cuadros distintos. El Registro Intel ya muestra PowerDpstAggressivenessLevel=0 y Psr2DrrsEnable=1.",
+    "recalculado": "Techo algoritmico total <= 0.468 W (0.198 W de DRRS 60->40 Hz + 0.270 W de PSR si existiera; 0.198 W sin PSR), mientras forzar 40 Hz en juego perderia ~190 cuadros distintos. El Registro Intel ya muestra PowerDpstAggressivenessLevel=0 y Psr2DrrsEnable=1.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/efecto_W",
+    "declarado": 0.468,
+    "recalculado": 0.468,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/enunciado",
+    "declarado": "En el panel real CMN1541 (EDID con solo 60 y 40 Hz fijos, sin VRR y PSR desconocido), la ley P = C*V^2*f mueve como maximo 0.198 W (4.8% del panel, 1.3% de la laptop, 0 W en juego) frente a 2.619 W (63.8%) de la luz de fondo.",
+    "recalculado": "En el panel real CMN1541 (EDID con solo 60 y 40 Hz fijos, sin VRR y PSR desconocido), la ley P = C*V^2*f mueve como maximo 0.198 W (4.8% del panel, 1.3% de la laptop, 0 W en juego) frente a 2.619 W (63.8%) de la luz de fondo.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/id",
+    "declarado": "S5",
+    "recalculado": "S5",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/4/tipo",
+    "declarado": "MODELO",
+    "recalculado": "MODELO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/comando",
+    "declarado": "python simulador/candidatos.py --solo S6",
+    "recalculado": "python simulador/candidatos.py --solo S6",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/comprobacion_real",
+    "declarado": "Capturar trafico del carril eDP / contadores de residencia PSR del controlador Intel en texto con cursor y video 24 fps, y medir tiempos reales de cuadro con fotodiodo + osciloscopio o camara de alta velocidad (>= 240 fps).",
+    "recalculado": "Capturar trafico del carril eDP / contadores de residencia PSR del controlador Intel en texto con cursor y video 24 fps, y medir tiempos reales de cuadro con fotodiodo + osciloscopio o camara de alta velocidad (>= 240 fps).",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/efecto",
+    "declarado": "En video el ahorro PSR cae de 0.162 W (ingenuo) a 0.000 W (-100%, racha quieta maxima de 2 cuadros); en texto cae de 0.261 W a 0.234 W (19 despertares por 36 px); bajar video 24 fps a 40 Hz eleva la desviacion de duracion de cuadro en +41.4%.",
+    "recalculado": "En video el ahorro PSR cae de 0.162 W (ingenuo) a 0.000 W (-100%, racha quieta maxima de 2 cuadros); en texto cae de 0.261 W a 0.234 W (19 despertares por 36 px); bajar video 24 fps a 40 Hz eleva la desviacion de duracion de cuadro en +41.4%.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/efecto_W",
+    "declarado": 0.162,
+    "recalculado": 0.162,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/enunciado",
+    "declarado": "La histeresis real de PSR (k=4) anula el ahorro de enlace en video (0.000 W pese a 60% de cuadros repetidos), el cursor de 36 pixeles despierta texto 19 veces, el grano impide actualizaciones parciales y 40 Hz empeora 41.4% el judder de 24 fps.",
+    "recalculado": "La histeresis real de PSR (k=4) anula el ahorro de enlace en video (0.000 W pese a 60% de cuadros repetidos), el cursor de 36 pixeles despierta texto 19 veces, el grano impide actualizaciones parciales y 40 Hz empeora 41.4% el judder de 24 fps.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/id",
+    "declarado": "S6",
+    "recalculado": "S6",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/5/tipo",
+    "declarado": "MEDIDO",
+    "recalculado": "MEDIDO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/comando",
+    "declarado": "python simulador/candidatos.py --solo S7",
+    "recalculado": "python simulador/candidatos.py --solo S7",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/comprobacion_real",
+    "declarado": "Mostrar rampas de gris de 8 bits a 60 Hz y 40 Hz observando bandas y modulacion temporal con fotodiodo rapido + osciloscopio (espectro FFT a 10 Hz y 15 Hz) o camara macro de alta velocidad.",
+    "recalculado": "Mostrar rampas de gris de 8 bits a 60 Hz y 40 Hz observando bandas y modulacion temporal con fotodiodo rapido + osciloscopio (espectro FFT a 10 Hz y 15 Hz) o camara macro de alta velocidad.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/efecto",
+    "declarado": "0.0 W directos; en panel fisico de 6 bits sin tramado, el driver normal ya tiene hasta 0.88 L* de error; al atenuar luz de fondo y estirar pixeles en la cueva de juego (de 20 a 63 niveles nativos), el error 6-bit baja un 61.2% (37.4% en video oscuro), pero bajar a 40 Hz desplaza FRC-4 de 15 Hz a 10 Hz.",
+    "recalculado": "0.0 W directos; en panel fisico de 6 bits sin tramado, el driver normal ya tiene hasta 0.88 L* de error; al atenuar luz de fondo y estirar pixeles en la cueva de juego (de 20 a 63 niveles nativos), el error 6-bit baja un 61.2% (37.4% en video oscuro), pero bajar a 40 Hz desplaza FRC-4 de 15 Hz a 10 Hz.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/efecto_W",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/enunciado",
+    "declarado": "El modelo base omite que CMN1541 es 6 bits nativo (64 niveles): bajar a 40 Hz reduce el FRC de 4 cuadros a 10 Hz (parpadeo visible), mientras que atenuar la luz de fondo en escenas oscuras reduce hasta 61.2% el error de cuantizacion de 6 bits.",
+    "recalculado": "El modelo base omite que CMN1541 es 6 bits nativo (64 niveles): bajar a 40 Hz reduce el FRC de 4 cuadros a 10 Hz (parpadeo visible), mientras que atenuar la luz de fondo en escenas oscuras reduce hasta 61.2% el error de cuantizacion de 6 bits.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/id",
+    "declarado": "S7",
+    "recalculado": "S7",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/6/tipo",
+    "declarado": "MODELO",
+    "recalculado": "MODELO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/comando",
+    "declarado": "python simulador/candidatos.py --solo S8",
+    "recalculado": "python simulador/candidatos.py --solo S8",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/comprobacion_real",
+    "declarado": "Medir luminancia de negro (v=0) y blanco (v=255) con fotometro de baja luminancia (capaz de <0.05 cd/m2) a brillo normal y atenuado en cuarto oscuro para obtener el contraste estatico y dinamico real.",
+    "recalculado": "Medir luminancia de negro (v=0) y blanco (v=255) con fotometro de baja luminancia (capaz de <0.05 cd/m2) a brillo normal y atenuado en cuarto oscuro para obtener el contraste estatico y dinamico real.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/efecto",
+    "declarado": "0.0 W directos; en video oscuro (25.5% de franjas negras), el negro pasa de L*=1.81 a L*=0.52 (contraste efectivo 1724:1), pero la metrica lo castiga con 1.28 L*, elevando error_L_medio 10x (0.076 -> 0.769) salvo que se levante artificialmente v=0 a v'=23.",
+    "recalculado": "0.0 W directos; en video oscuro (25.5% de franjas negras), el negro pasa de L*=1.81 a L*=0.52 (contraste efectivo 1724:1), pero la metrica lo castiga con 1.28 L*, elevando error_L_medio 10x (0.076 -> 0.769) salvo que se levante artificialmente v=0 a v'=23.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/efecto_W",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/enunciado",
+    "declarado": "Con contraste 500:1, atenuar la luz de fondo reduce el sangrado de negro y multiplica el contraste real (1724:1-4167:1), pero la metrica de modelo-base.md penaliza ese negro mas profundo como error de L*.",
+    "recalculado": "Con contraste 500:1, atenuar la luz de fondo reduce el sangrado de negro y multiplica el contraste real (1724:1-4167:1), pero la metrica de modelo-base.md penaliza ese negro mas profundo como error de L*.",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/id",
+    "declarado": "S8",
+    "recalculado": "S8",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/candidatos/7/tipo",
+    "declarado": "MODELO",
+    "recalculado": "MODELO",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/descripcion",
+    "declarado": "Driver asistido por hardware (Intel Display Engine LUT + PWM) disenado contra S1 y S2: (1) control CABL submuestreado 16x16 (1/256 pixeles) cada 2 cuadros distintos usando percentil p99 (evita la trampa del HUD/destello) con suavizado temporal asimetrico y preservacion de negro puro; (2) DRRS selectivo 60<->40 Hz con cola VSync (0 cuadros perdidos) solo en contenido quieto/lento (texto y pausas de desplazamiento, manteniendo 60 Hz en video para evitar +41.4% judder y 10 Hz FRC); (3) PSR1 condicional con histeresis realista k=4 vblanks (reportado aparte el caso sin PSR dado que panel_admite_PSR=null).",
+    "recalculado": "Driver asistido por hardware (Intel Display Engine LUT + PWM) disenado contra S1 y S2: (1) control CABL submuestreado 16x16 (1/256 pixeles) cada 2 cuadros distintos usando percentil p99 (evita la trampa del HUD/destello) con suavizado temporal asimetrico y preservacion de negro puro; (2) DRRS selectivo 60<->40 Hz con cola VSync (0 cuadros perdidos) solo en contenido quieto/lento (texto y pausas de desplazamiento, manteniendo 60 Hz en video para evitar +41.4% judder y 10 Hz FRC); (3) PSR1 condicional con histeresis realista k=4 vblanks (reportado aparte el caso sin PSR dado que panel_admite_PSR=null).",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/ahorro_pct",
+    "declarado": 5.76,
+    "recalculado": 5.83,
+    "diferencia": 0.07000000000000028,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/calidad/error_L_max",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/calidad/error_L_medio",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/calidad/error_L_p99",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/calidad/muestra",
+    "declarado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "recalculado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/calidad/pct_pixeles_error_mayor_2",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/computo_J",
+    "declarado": 0.2772,
+    "recalculado": 0.2468,
+    "diferencia": -0.03040000000000001,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/cuadros_enviados",
+    "declarado": 248,
+    "recalculado": 248,
+    "diferencia": 0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/enlace_J",
+    "declarado": 1.4227,
+    "recalculado": 1.4227,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/hipotetico_J",
+    "declarado": 38.704,
+    "recalculado": 38.6737,
+    "diferencia": -0.03030000000000399,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/hz_medio",
+    "declarado": 49.3,
+    "recalculado": 49.3,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/logica_J",
+    "declarado": 10.8141,
+    "recalculado": 10.8141,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/luz_J",
+    "declarado": 26.19,
+    "recalculado": 26.19,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/desplazamiento/normal_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/ahorro_pct",
+    "declarado": 29.26,
+    "recalculado": 29.4,
+    "diferencia": 0.13999999999999702,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/calidad/error_L_max",
+    "declarado": 65.2683,
+    "recalculado": 65.2683,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/calidad/error_L_medio",
+    "declarado": 0.3653,
+    "recalculado": 0.3653,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/calidad/error_L_p99",
+    "declarado": 1.675,
+    "recalculado": 1.675,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/calidad/muestra",
+    "declarado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "recalculado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/calidad/pct_pixeles_error_mayor_2",
+    "declarado": 0.6343,
+    "recalculado": 0.6343,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/computo_J",
+    "declarado": 1.1849,
+    "recalculado": 1.1274,
+    "diferencia": -0.05750000000000011,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/cuadros_enviados",
+    "declarado": 600,
+    "recalculado": 600,
+    "diferencia": 0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/enlace_J",
+    "declarado": 3.0,
+    "recalculado": 3.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/hipotetico_J",
+    "declarado": 29.0541,
+    "recalculado": 28.9967,
+    "diferencia": -0.057399999999997675,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/hz_medio",
+    "declarado": 60.0,
+    "recalculado": 60.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/logica_J",
+    "declarado": 11.88,
+    "recalculado": 11.88,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/luz_J",
+    "declarado": 12.9893,
+    "recalculado": 12.9893,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/juego/normal_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/ahorro_pct",
+    "declarado": 9.95,
+    "recalculado": 9.94,
+    "diferencia": -0.009999999999999787,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/calidad/error_L_max",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/calidad/error_L_medio",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/calidad/error_L_p99",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/calidad/muestra",
+    "declarado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "recalculado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/calidad/pct_pixeles_error_mayor_2",
+    "declarado": 0.0,
+    "recalculado": 0.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/computo_J",
+    "declarado": 0.0214,
+    "recalculado": 0.0234,
+    "diferencia": 0.0020000000000000018,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/cuadros_enviados",
+    "declarado": 80,
+    "recalculado": 80,
+    "diferencia": 0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/enlace_J",
+    "declarado": 0.831,
+    "recalculado": 0.831,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/hipotetico_J",
+    "declarado": 36.9853,
+    "recalculado": 36.9873,
+    "diferencia": 0.001999999999995339,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/hz_medio",
+    "declarado": 40.5,
+    "recalculado": 40.5,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/logica_J",
+    "declarado": 9.9429,
+    "recalculado": 9.9429,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/luz_J",
+    "declarado": 26.19,
+    "recalculado": 26.19,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/texto/normal_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/ahorro_pct",
+    "declarado": 21.72,
+    "recalculado": 21.81,
+    "diferencia": 0.08999999999999986,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/calidad/error_L_max",
+    "declarado": 38.277,
+    "recalculado": 38.277,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/calidad/error_L_medio",
+    "declarado": 0.4196,
+    "recalculado": 0.4196,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/calidad/error_L_p99",
+    "declarado": 1.315,
+    "recalculado": 1.315,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/calidad/muestra",
+    "declarado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "recalculado": "100% de los 600 cuadros y 100% de los pixeles (629,452,800 pixeles/escenario)",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/calidad/pct_pixeles_error_mayor_2",
+    "declarado": 0.1696,
+    "recalculado": 0.1696,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/computo_J",
+    "declarado": 0.4409,
+    "recalculado": 0.4043,
+    "diferencia": -0.03660000000000002,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/cuadros_enviados",
+    "declarado": 600,
+    "recalculado": 600,
+    "diferencia": 0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/enlace_J",
+    "declarado": 3.0,
+    "recalculado": 3.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/hipotetico_J",
+    "declarado": 32.1501,
+    "recalculado": 32.1136,
+    "diferencia": -0.03650000000000375,
+    "coincide": false,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/hz_medio",
+    "declarado": 60.0,
+    "recalculado": 60.0,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/logica_J",
+    "declarado": 11.88,
+    "recalculado": 11.88,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/luz_J",
+    "declarado": 16.8293,
+    "recalculado": 16.8293,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/driver/escenarios/video/normal_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/formula_F/aporta",
+    "declarado": "no",
+    "recalculado": "no",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/formula_F/numero",
+    "declarado": "Reversibilidad exacta verificada (0 errores en 65536 palabras de 16 bits), pero en tramado 6-bit Toroide C-4 es 4.13x mas lento que Bayer 4x4 (167.0 vs 40.4 ms/cuadro) con 1.41x peor error L* 2x2 (0.2326 vs 0.1655), y en deteccion de cambios (submuestra 1/64) es 125x mas lento que array_equal (0.7860 vs 0.0063 ms).",
+    "recalculado": "Reversibilidad exacta verificada (0 errores en 65536 palabras de 16 bits), pero en tramado 6-bit Toroide C-4 es 4.18x mas lento que Bayer 4x4 (164.1 vs 39.2 ms/cuadro) con 1.41x peor error L* 2x2 (0.2326 vs 0.1655), y en deteccion de cambios (submuestra 1/64) es 118x mas lento que array_equal (0.6721 vs 0.0057 ms).",
+    "diferencia": "",
+    "coincide": false,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/formula_F/usada",
+    "declarado": false,
+    "recalculado": false,
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/limites",
+    "declarado": "1) Si panel_admite_PSR es falso (desconocido en CMN1541), el ahorro cae de 9.95% a 4.66% en texto y de 5.76% a 1.94% en desplazamiento (video y juego no cambian). 2) Si P_luz_max o P_logica_max (hoja de familia N156BGE-L41) o fraccion_dinamica_logica (suposicion) variaran x0.5-x2.0, los watts absolutos escalan pero la luz de fondo sigue dominando el ahorro en video/juego (0.65-2.58 W vs 0.10-0.40 W de DRRS). 3) Si P_nucleo_ocupado (suposicion 10 W) fuera la mitad (5 W), el procesamiento por pixel en CPU seguiria costando ~4.0-5.0 W y arruinando el ahorro (umbral DRRS+PSR sube de 4.68% a 9.36% de 1 nucleo), por lo que S1 se sostiene. 4) Si contraste (suposicion 500:1) fuera la mitad (250:1), el negro normal tendria L*=3.61 y al atenuar luz de fondo las franjas negras de video (25.5%) cruzarian |Delta L*|>2 por mejorar el negro, rompiendo la metrica de calidad si no se corrige el modelo.",
+    "recalculado": "1) Si panel_admite_PSR es falso (desconocido en CMN1541), el ahorro cae de 9.94% a 4.65% en texto y de 5.83% a 1.97% en desplazamiento (video y juego no cambian). 2) Si P_luz_max o P_logica_max (hoja de familia N156BGE-L41) o fraccion_dinamica_logica (suposicion) variaran x0.5-x2.0, los watts absolutos escalan pero la luz de fondo sigue dominando el ahorro en video/juego (0.65-2.58 W vs 0.10-0.40 W de DRRS). 3) Si P_nucleo_ocupado (suposicion 10 W) fuera la mitad (5 W), el procesamiento por pixel en CPU seguiria costando ~4.0-5.0 W y arruinando el ahorro (umbral DRRS+PSR sube de 4.68% a 9.36% de 1 nucleo), por lo que S1 se sostiene. 4) Si contraste (suposicion 500:1) fuera la mitad (250:1), el negro normal tendria L*=3.61 y al atenuar luz de fondo las franjas negras de video (25.5%) cruzarian |Delta L*|>2 por mejorar el negro, rompiendo la metrica de calidad si no se corrige el modelo.",
+    "diferencia": "",
+    "coincide": false,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/desplazamiento/P_enlace_W",
+    "declarado": 0.3,
+    "recalculado": 0.3,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/desplazamiento/P_logica_W",
+    "declarado": 1.188,
+    "recalculado": 1.188,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/desplazamiento/P_luz_W",
+    "declarado": 2.619,
+    "recalculado": 2.619,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/desplazamiento/energia_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/juego/P_enlace_W",
+    "declarado": 0.3,
+    "recalculado": 0.3,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/juego/P_logica_W",
+    "declarado": 1.188,
+    "recalculado": 1.188,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/juego/P_luz_W",
+    "declarado": 2.619,
+    "recalculado": 2.619,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/juego/energia_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/texto/P_enlace_W",
+    "declarado": 0.3,
+    "recalculado": 0.3,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/texto/P_logica_W",
+    "declarado": 1.188,
+    "recalculado": 1.188,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/texto/P_luz_W",
+    "declarado": 2.619,
+    "recalculado": 2.619,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/texto/energia_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/video/P_enlace_W",
+    "declarado": 0.3,
+    "recalculado": 0.3,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/video/P_logica_W",
+    "declarado": 1.188,
+    "recalculado": 1.188,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/video/P_luz_W",
+    "declarado": 2.619,
+    "recalculado": 2.619,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/linea_base/video/energia_J",
+    "declarado": 41.07,
+    "recalculado": 41.07,
+    "diferencia": 0.0,
+    "coincide": true,
+    "numerico": true,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/sorpresa_principal/enunciado",
+    "declarado": "La variable oculta que invierte la respuesta es el costo de computo del propio driver (P_computo con P_nucleo_ocupado = 10 W): procesar pixeles por software en CPU quema 7.94-10.0 W (e incluso un memcpy C puro cuesta 0.62 W), superando todo el ahorro algoritmico (<=0.468 W) y convirtiendo el ahorro en sobrecosto (+55% a +160% en video/juego). Un driver solo ahorra energia neta si corre el analisis submuestreado (<0.1 ms) y delega LUT, luz de fondo, DRRS y PSR al hardware fijo del controlador grafico.",
+    "recalculado": "La variable oculta que invierte la respuesta es el costo de computo del propio driver (P_computo con P_nucleo_ocupado = 10 W): procesar pixeles por software en CPU quema 8.36-10.0 W (e incluso un memcpy C puro cuesta 0.65 W), superando todo el ahorro algoritmico (<=0.468 W) y convirtiendo el ahorro en sobrecosto (+55% a +161% en video/juego). Un driver solo ahorra energia neta si corre el analisis submuestreado (<0.1 ms) y delega LUT, luz de fondo, DRRS y PSR al hardware fijo del controlador grafico.",
+    "diferencia": "",
+    "coincide": false,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/sorpresa_principal/id",
+    "declarado": "S1",
+    "recalculado": "S1",
+    "diferencia": "",
+    "coincide": true,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  },
+  {
+    "ruta": "/sorpresa_principal/numero",
+    "declarado": "P_computo por pixel = 7.94-10.0 W (memcpy C solo = 0.62 W) vs techo DRRS+PSR = 0.468 W (equilibrio: 0.78 ms/cuadro); en juego el mismo driver pasa de +29.3% (LUT HW) a -159.9% (LUT CPU)",
+    "recalculado": "P_computo por pixel = 8.36-10.0 W (memcpy C solo = 0.65 W) vs techo DRRS+PSR = 0.468 W (equilibrio: 0.78 ms/cuadro); en juego el mismo driver pasa de +29.4% (LUT HW) a -160.6% (LUT CPU)",
+    "diferencia": "",
+    "coincide": false,
+    "numerico": false,
+    "procedencia": "regenerado por simulador"
+  }
+]

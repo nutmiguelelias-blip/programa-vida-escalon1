@@ -1,0 +1,53 @@
+# Encargo — La sorpresa: lo que nadie pidió
+
+Lee y cumple estrictamente PACTO.md. Confirma en la primera línea de RESULTADO.md que encontraste cada archivo de material/ listado abajo.
+
+## Reglas de esta caja
+R1. Trabaja ÚNICAMENTE dentro de esta carpeta. No leas ningún archivo de fuera de ella.
+R2. No uses internet ni ningún servicio externo.
+R3. No modifiques nada dentro de material/. Si necesitas ejecutar algo de material/, impórtalo o cópialo a una carpeta tuya.
+R4. Solo puedes ejecutar python (biblioteca estándar, numpy y Pillow, ya instalados). No instales nada.
+R5. PROHIBIDO tocar el equipo: no cambies brillo, resolución, frecuencia, planes de energía, Registro ni controladores; no leas sensores; no captures la pantalla; no abras ventanas ni muestres imágenes en pantalla. Todo es un simulador que lee la grabación sintética y escribe archivos.
+R6. Carga ligera: un solo proceso de python a la vez, menos de 1,5 GB de memoria, sin hilos ni procesos en paralelo. Cada corrida completa debe tardar menos de 10 minutos.
+R7. Antes de calcular o probar cualquier cosa escribe HIPOTESIS-SELLADAS.md y su huella HIPOTESIS-SELLADAS.md.sha256 (SHA-256 del archivo), y no los cambies después.
+R8. No inventes resultados. Lo que no logres, dilo tal cual. Separa siempre lo MEDIDO en la grabación, lo que es del MODELO y lo que es SUPOSICIÓN.
+R9. Al terminar deben existir RESULTADO.md y resultado.json en esta carpeta. Crea RESULTADO.md desde el principio como borrador.
+
+## Qué hay en material/
+- ficha-panel.json — ficha del panel leída del equipo en solo lectura (EDID decodificado, modos, brillo, batería, valores crudos del Registro del controlador de video).
+- constantes.json — constantes eléctricas del punto de partida, cada una con su fuente (leído, familia, suposición).
+- modelo-base.md — el modelo común: driver normal, fórmulas de energía, luz por pixel y luminosidad percibida L*.
+- grabacion/grabacion.py, grabacion/recursos.npz, grabacion/manifiesto.json — grabación sintética de 1366×768 a 60 Hz: cuatro escenarios de 10 s (texto, desplazamiento, video, juego). `python grabacion.py --verificar` comprueba que es idéntica al manifiesto. `import grabacion; grabacion.cuadros("video")` entrega (i, cuadro uint8 de 768×1366×3).
+- herramientas/formula.py — opcional: la familia reversible F(h) = (((2c+1)·h + c) mod 2^k) XOR (h >> 1) y el Toroide C-4. No es obligatorio usarla; si no aporta nada aquí, dilo con el número que lo muestra.
+- entorno.txt — versiones instaladas.
+
+## La pregunta que otros están respondiendo
+«¿Se puede mejorar la pantalla de esta laptop con un driver mejor, usando ideas logarítmicas (el ojo percibe el brillo en una escala parecida a la logarítmica: gamma, atenuar la luz de fondo y compensar en los pixeles) e ideas algorítmicas (no redibujar lo que no cambió, bajar la frecuencia cuando la imagen está quieta, tramado para ganar tonos)?» Se mide con cuatro variables: electricidad (voltaje, corriente, potencia, la regla P = C·V²·f), energía (joules o watts-hora por minuto), pixelaje (pixeles que de verdad cambian) y frecuencia de renderizado (Hz y cuadros realmente distintos).
+
+## Tu tarea: la sorpresa
+No se te pide solo responder esa pregunta. Se te pide encontrar LO QUE NADIE PIDIÓ: la variable escondida o el supuesto falso que cambia la respuesta.
+
+1. Línea base. Calcula la energía del driver normal en cada escenario con el modelo base (joules en 10 s, watts medios y reparto por componente).
+2. Candidatos a sorpresa. Propón al menos 6 candidatos distintos: una variable que el modelo base no tiene, o un supuesto del modelo, de las constantes o de la propia pregunta que sea falso o dudoso. Para cada uno entrega: (a) enunciado en una línea; (b) su efecto en watts o en porcentaje sobre la respuesta, calculado con un programa tuyo o medido en la grabación; (c) tipo: MEDIDO, MODELO o SUPOSICIÓN; (d) cómo se comprobaría en el panel real y qué instrumento haría falta.
+3. La sorpresa principal. Elige el candidato que más cambia la respuesta y enúncialo en no más de cinco líneas, con su número.
+4. Tu mejor driver hipotético. Construye en simulador/ el driver que tú harías a la luz de tu sorpresa (eres libre en el diseño) y mide, por escenario: energía contra el driver normal, por componente; Hz medios de barrido; cuadros enviados; y la calidad de imagen según modelo-base.md (error de L* medio, percentil 99, máximo y porcentaje de pixeles con error mayor que 2). Si mides la calidad sobre una muestra de pixeles o de cuadros, di cuál.
+5. Límites. Di qué parte de tu resultado no se sostendría si una constante marcada como «suposición» o «familia» estuviera equivocada en un factor de 2.
+
+## Entregables
+- HIPOTESIS-SELLADAS.md (+ .sha256), antes de calcular nada.
+- SORPRESA.md — la tabla de candidatos ordenada por efecto, y la sorpresa principal.
+- simulador/ — tus programas. Debe existir `simulador/correr.py`, que sin argumentos regenere todos tus números y los imprima.
+- resultado.json, con este esquema exacto:
+  {"caja":"SORPRESA",
+   "linea_base":{"texto":{"energia_J":0,"P_luz_W":0,"P_logica_W":0,"P_enlace_W":0},"desplazamiento":{},"video":{},"juego":{}},
+   "candidatos":[{"id":"S1","enunciado":"...","efecto":"...","efecto_W":0,"tipo":"MEDIDO|MODELO|SUPOSICION","comprobacion_real":"...","comando":"orden exacta de consola"}],
+   "sorpresa_principal":{"id":"S1","enunciado":"...","numero":"..."},
+   "driver":{"descripcion":"...",
+     "escenarios":{"texto":{"normal_J":0,"hipotetico_J":0,"ahorro_pct":0,"luz_J":0,"logica_J":0,"enlace_J":0,"computo_J":0,"hz_medio":0,"cuadros_enviados":0,
+        "calidad":{"error_L_medio":0,"error_L_p99":0,"error_L_max":0,"pct_pixeles_error_mayor_2":0,"muestra":"..."}},"desplazamiento":{},"video":{},"juego":{}}},
+   "formula_F":{"usada":true,"aporta":"si|no|depende","numero":"..."},
+   "limites":"..."}
+- RESULTADO.md, marcando cada afirmación como MEDIDO, MODELO o SUPOSICIÓN.
+
+## Criterio de aceptación
+Un tercero ejecutará `python simulador/correr.py` y cada `comando` de resultado.json. Lo que no se reproduzca no cuenta. Se aprecia más una sorpresa pequeña y bien medida que una grande sin número.
