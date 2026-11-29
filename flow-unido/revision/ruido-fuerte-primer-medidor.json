@@ -1,0 +1,13 @@
+{
+  "pico_de_muestra_dbfs": -4.37,
+  "medidor_del_codec_dbfs": -1.08,
+  "ffmpeg_pico_real_dbfs": -0.9,
+  "reconstruccion_ideal_dbfs": -0.18,
+  "techo_prometido_dbfs": -1.0,
+  "lectura_del_medidor_segun_el_largo_del_filtro": {
+    "32 muestras por lado": -1.08,
+    "64 muestras por lado": -0.63,
+    "128 muestras por lado": -0.46,
+    "256 muestras por lado": -0.3
+  }
+}

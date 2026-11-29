@@ -1,0 +1,7 @@
+{
+  "pico_de_muestra_dbfs": -4.8,
+  "medidor_del_codec_dbfs": -1.07,
+  "ffmpeg_pico_real_dbfs": -1.1,
+  "reconstruccion_ideal_dbfs": -1.07,
+  "techo_prometido_dbfs": -1.0
+}

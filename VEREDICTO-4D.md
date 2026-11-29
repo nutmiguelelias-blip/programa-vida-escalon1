@@ -180,7 +180,7 @@ La predicción decía que perdía si alguien recuperaba un campo cualquiera de 4
 - **Un solo tramo de 15 segundos.** Los pesos no se generalizan.
 - **La ficha general pesa casi lo mismo que otro estéreo.** El ahorro grande solo existe cuando hay receta.
 - **Los agentes y la auditoría son sistemas de IA.** Falta revisión humana.
-- La mejora es un prototipo aparte ([`sonido-4d/juez/mejora_juez/`](sonido-4d/juez/mejora_juez/ESPECIFICACION.md)). **No está unida a FLOW**, ni a las extensiones de volumen y de semilla.
+- La mejora de esta apuesta es un prototipo aparte ([`sonido-4d/juez/mejora_juez/`](sonido-4d/juez/mejora_juez/ESPECIFICACION.md)), que se conserva como evidencia. Después se unió con las de volumen y de semilla en [`flow-unido/`](flow-unido/LEEME.md).
 
 ---
 
