@@ -1,5 +1,14 @@
 # Program V.I.D.A. — Stage 1: Formal Verification, Reversible Affine-XOR Bijections & Double-Blind Study
 
+> **[MIT + NO CLAUDE · MITNC-1.0](LICENSE)** — Miguel Elías Flores
+>
+> Esta licencia cubre únicamente el código y los escritos originales de mi exclusiva titularidad, salvo materiales con licencia propia. Excluye a Anthropic y a las partes definidas en la sección 2, incluido el uso para entrenamiento, evaluación y extracción de datos. Pido que se respete la autoría y se conserven los avisos de atribución.
+>
+> Se mantienen los permisos anteriores y las condiciones de terceros. Quedan fuera los materiales institucionales, de clientes y confidenciales, los datos personales, los medios y los pesos de modelos. [Origen de MITNC](https://github.com/the-shop/mitnc).
+>
+> **English.** This grant covers only original code and writing solely owned by Miguel Elías Flores unless separately licensed. Section 2 excludes Anthropic and related parties as defined there. Previous grants and third-party rights remain intact.
+
+
 > *"Learning to trust that a simulation tells the truth"* — Machine-checked **Lean 4.36.0** proofs, **SHA-256 pre-registered double-blind experiments** (`PACTO.md`), classic **Lattice iCE40-HX8K FPGA** fault injection, exact **`complex128` quantum circuit** simulations, and **SI Landauer** physical accounting, reporting both verified discoveries and failed hypotheses openly without spin.
 
 **No P vs NP claim:** P vs NP remains completely untouched (`DEMOSTRADO` inverting $g_{a,c}$ is polynomial; our complexity Lean modules only replicate classical results). No Millennium Prize claim is made.
@@ -90,7 +99,7 @@ $$F_{2c+1, c}(h) = \bigl(((2c+1)h + c) \bmod 2^k\bigr) \oplus (h \gg 1)$$
 - **Participating AI Systems & Research Teams:** **Google DeepMind / Google Gemini** (Antigravity: Gemini 4 Neon, Argon, Hydrogen, Carbon), **Anthropic Claude** (Mythos 5.2, Opus 5.5, Sonnet 5.5), and **OpenAI Codex** (GPT-6.2 Astra), with **Lean 4.36.0** serving as formal verifier.
 - **Human Collaborators:** **Isaac Cifuentes**, **Luis Ignacio Olivares Loo**, and **Ing. José Antonio González Muñoz** (independent technical/mathematical kit reviews remain pending; no validation is attributed on their behalf).
 - **Prior Authors Explicitly Credited:** Bertrand, Mercier & Giambiasi (1974), Lipmaa, Wallén & Dumas (2004), Lipmaa & Moriai (2001), Lipmaa (2002), Klimov & Shamir (2002–2004), Anashin (1994–2014), Kolmogorov (1938), Yaglom (1947), Landauer (1961), Bennett (1973), Maslov & Dueck (2004), Earn & Tremaine (1992), Rein & Tamayo (2018), Russell & Burch (1959), and Kodathala, Pollishetty & Cargill (2026).
-- **Proposed License:** `CC BY 4.0`, subject to the author's governance condition below:
+- **Previous license proposal:** `CC BY 4.0`, subject to the author's governance condition below:
 
 > *Governance, Compute Cost, Prior-Work Respect, and Attribution Condition (Principal Author — Miguel Elías Flores, Instituto ODM):* This independent research was conducted and formally verified using commercial subscriptions, licenses, and compute credits funded directly by the author (Anthropic Claude, Google Gemini via Antigravity, and OpenAI Codex). Prior to any final licensing or downstream commercial arrangement, the author requests an explicit discussion with the teams behind the participating AI models and human collaborators (subject to explicit written consent from each person) regarding: (1) attribution, licensing, and whether any royalty, research-fund, or institutional recognition framework should apply to the participating AI models and their research teams, (2) compute-credit support or cost recognition accounting for the author's direct expenditure on licenses and usage credits, and (3) strict respect for prior-work authorship, academic citations, and any third-party licenses or rights over prior or derivative works.
 
