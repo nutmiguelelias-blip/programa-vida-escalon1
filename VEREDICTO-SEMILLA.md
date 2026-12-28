@@ -1,7 +1,7 @@
 # Veredicto — ¿Una semilla puede reconstruirlo todo?
 
 **Fecha de cierre:** 2026-11-28
-**Orquestador y auditor:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores (Instituto ODM)
+**Orquestador y auditor:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores
 **Negativa:** GPT-6 Astra, razonamiento máximo (Codex) · **Juez y armador:** Gemini Neon en modo orquestador (`gemini-pro-orchestrator-neon`, Antigravity) · **Verificador formal:** Lean 4.36.0, sin Mathlib
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (postura sellada con SHA-256, agentes que sellan sus hipótesis antes de medir, auditoría que recalcula todo).
 **Regla de honestidad:** nada se maquilla, y cada cifra dice de dónde sale: `EXACTO` (la auditoría la rehízo y dio lo mismo), `DEMOSTRADO` (teorema de Lean recompilado) o `DEL JUEZ` (lo hizo el juez y la auditoría no lo repitió).
