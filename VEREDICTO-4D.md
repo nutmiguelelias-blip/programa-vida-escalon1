@@ -1,7 +1,7 @@
 # Veredicto — ¿Se puede construir un sonido 4D?
 
 **Fecha de cierre:** 2026-11-28
-**Orquestador y auditor:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores (Instituto ODM)
+**Orquestador y auditor:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores
 **Hipótesis oculta y prototipo:** Gemini 4 Neon XHigh (Antigravity) · **Juez:** GPT-6 Astra en modo ultra (Codex) · **Verificador formal:** Lean 4.36.0, sin Mathlib
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (predicción sellada con SHA-256, agentes que sellan sus hipótesis antes de medir, auditoría que recalcula todo).
 **Regla de honestidad:** nada se maquilla, y cada cifra dice de dónde sale: `EXACTO` (la auditoría la rehízo y dio lo mismo), `DEMOSTRADO` (teorema de Lean recompilado), `DEL EQUIPO` (lo midió un agente y la auditoría no lo repitió) o `SIN PROBAR` (nadie lo ha comprobado).

@@ -1,7 +1,7 @@
 # Veredicto Final — Experimento Toroide (`T1-lean`, `T2-mecanismo`, `T3-flow`)
 
 **Fecha de cierre:** 2026-11-27  
-**Orquestador:** Pathfinder (Antigravity) · **Solicitante:** Miguel Elías Flores (Instituto ODM)  
+**Orquestador:** Pathfinder (Antigravity) · **Solicitante:** Miguel Elías Flores  
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (verificación formal + cajas ciegas con controles duros sobre `FLOW_VIDA_Milenario.zip` y el teorema $F_{2c+1,c}$).  
 **Regla de honestidad:** ningún resultado se maquilla ni se exagera; toda predicción refutada o límite frente a un control duro se marca explícitamente.
 

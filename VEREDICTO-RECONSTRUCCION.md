@@ -1,7 +1,7 @@
 # Veredicto — ¿Se puede reconstruir el original a partir de un códec de peor calidad?
 
 **Fecha de cierre:** 2026-11-28
-**Orquestador:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores (Instituto ODM)
+**Orquestador:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (apuesta con predicción sellada, dos equipos a ciegas, auditoría que recalcula todo y juez con pregunta neutral).
 **Regla de honestidad:** nada se maquilla. Lo que falló, lo que quedó incompleto y lo que no se comprobó va marcado como tal.
 
