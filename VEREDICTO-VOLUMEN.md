@@ -1,7 +1,7 @@
 # Veredicto — ¿FLOW también sirve para subir el volumen de forma limpia?
 
 **Fecha de cierre:** 2026-11-28
-**Orquestador y auditor:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores (Instituto ODM)
+**Orquestador y auditor:** Claude (Anthropic, sesión de Claude Code) · **Solicitante:** Miguel Elías Flores
 **Juez y constructor:** Gemini 4 Neon XHigh (Antigravity) · **Verificador formal:** Lean 4.36.0, sin Mathlib
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (postura sellada con SHA-256, juez que sella sus hipótesis antes de medir, auditoría que recalcula todo).
 **Regla de honestidad:** nada se maquilla, y cada cifra dice de dónde sale: `EXACTO` (la auditoría la rehízo y dio lo mismo), `DEMOSTRADO` (teorema de Lean recompilado), `MEDIDO` (medida con ffmpeg por el juez y otra vez por la auditoría) o `DEL JUEZ` (la midió el juez y la auditoría no la repitió).

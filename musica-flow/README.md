@@ -28,12 +28,12 @@ Todos los archivos de audio reproducibles (`.mp3`, `.m4a` ALAC, `.flac`), los ar
 ## 1. Licencias verificadas y créditos explícitos
 
 1. **Pista 4 — *«Regalo V.I.D.A. para la Humanidad»*** (`160.03 s` / `2:40`, Re bemol mayor, `48 kHz / 16-bit` estéreo PCM, `30 725 094 B` WAV, `mean = -17.0 dB`, `max = -0.7 dB`):
-   - **Créditos y transparencia:** Dirección artística y dedicatoria por **Miguel Elías Flores & Pathfinder** (Instituto ODM — Programa V.I.D.A.), bajo licencia **CC BY 4.0**. Síntesis instrumental generada con **ElevenLabs Music v2.5** (Higgsfield CLI), convertida a WAV maestro `48 kHz / 16-bit`, verificada bit a bit con `FLOW V.I.D.A.` y firmada con huella Toroide `C-4`.
+   - **Créditos y transparencia:** Dirección artística y dedicatoria por **Miguel Elías Flores & Pathfinder** (Programa V.I.D.A.), bajo licencia **CC BY 4.0**. Síntesis instrumental generada con **ElevenLabs Music v2.5** (Higgsfield CLI), convertida a WAV maestro `48 kHz / 16-bit`, verificada bit a bit con `FLOW V.I.D.A.` y firmada con huella Toroide `C-4`.
 2. **Pista 3 — *«Clair de lune»*** (*Suite bergamasque*, No. 3, `1905`, `304.09 s` / `5:04`, `48 kHz / 16-bit` estéreo PCM, `58 385 078 B` WAV, `mean = -26.0 dB`, `max = -0.9 dB`):
    - **Autores y licencia:** Composición de **Claude Debussy** (`1862–1918`, **Dominio Público** `PD-old-auto-expired`); interpretación al piano de concierto por **Laurens Goedhart** (`2011`), bajo **CC BY 3.0**.
    - **Fuente:** [Wikimedia Commons — *Clair de lune (Claude Debussy) Suite bergamasque.ogg*](https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg).
 3. **Pista 2 — *«Original Toroide V.I.D.A.»*** (`30 s`, `48 kHz / 16-bit` estéreo PCM, `5 760 078 B` WAV):
-   - **Autor y licencia:** **Miguel Elías Flores** (Instituto ODM — Programa V.I.D.A.), **CC BY 4.0**. Progresión armónica (`Am – Fmaj7 – C – G`) con arpegio pentatónico y paneo estéreo impulsados determinísticamente por las órbitas biyectivas sin ancillas $F_{3,1}$ y $F_{73,36}$ sobre $\operatorname{Fin}(2^{16})$.
+   - **Autor y licencia:** **Miguel Elías Flores** (Programa V.I.D.A.), **CC BY 4.0**. Progresión armónica (`Am – Fmaj7 – C – G`) con arpegio pentatónico y paneo estéreo impulsados determinísticamente por las órbitas biyectivas sin ancillas $F_{3,1}$ y $F_{73,36}$ sobre $\operatorname{Fin}(2^{16})$.
 4. **Pista 1 — *«Monkeys Spinning Monkeys»*** (fragmento de `30 s`, `48 kHz / 16-bit` estéreo PCM, `5 760 078 B` WAV):
    - **Autor y licencia:** **Kevin MacLeod** (`incompetech.com`), bajo **CC BY 4.0**.
 
