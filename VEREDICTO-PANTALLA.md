@@ -1,7 +1,7 @@
 # Veredicto — ¿Se puede mejorar una pantalla con un «driver» mejor?
 
 **Fecha de cierre:** 2026-11-28
-**Orquestador y auditor:** Claude (Anthropic, sesiones de Claude Code) · **Solicitante:** Miguel Elías Flores (Instituto ODM)
+**Orquestador y auditor:** Claude (Anthropic, sesiones de Claude Code) · **Solicitante:** Miguel Elías Flores
 **Hipótesis positiva:** Claude Mythos 5.2 · **Sorpresa, a ciegas:** Gemini 4 Neon XHigh (Antigravity) · **Juez y constructor:** GPT-6 Astra en modo ultra (Codex)
 **Marco científico:** Programa **V.I.D.A. — Escalón 1** (postura sellada con SHA-256 antes de medir, una caja que trabaja a ciegas, un juez que recalcula y una auditoría que vuelve a calcular).
 **Regla de honestidad:** nada se maquilla, y cada cifra dice de dónde sale: `MEDIDO` (contado en la grabación sintética, que es una película hecha por programa), `LEÍDO` (leído de la laptop sin cambiar nada), `MODELO` (sale de las fórmulas y de las constantes) o `SUPOSICIÓN` (un valor que nadie midió).
